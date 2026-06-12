@@ -17,4 +17,7 @@ export type Profile = {
   level: number
   gems: number
   streak_freezes: number
+  avatar_url?: string | null
+  is_public?: boolean
+  is_email_verified?: boolean
 }

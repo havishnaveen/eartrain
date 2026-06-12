@@ -1,68 +1,31 @@
 const fs = require('fs');
 
-let content = fs.readFileSync('src/lib/useAuth.tsx', 'utf8');
+let code = fs.readFileSync('src/components/AuthModal.tsx', 'utf8');
 
-// 1. Add profilePic to AuthContext
-content = content.replace(
-  'profile: Profile | null',
-  'profile: Profile | null\n  profilePic: string | null\n  setProfilePic: (pic: string | null) => void'
-);
-
-content = content.replace(
-  'const [profile, setProfile] = useState<Profile | null>(null)',
-  'const [profile, setProfile] = useState<Profile | null>(null)\n  const [profilePic, setProfilePic] = useState<string | null>(null)'
+code = code.replace(
+  'const [password, setPassword] = useState("")',
+  'const [password, setPassword] = useState("")\n  const [confirmPassword, setConfirmPassword] = useState("")'
 );
 
-// 2. Load profilePic when user is set
-content = content.replace(
-  'if (session?.user) fetchProfile(session.user.id)',
-  'if (session?.user) { fetchProfile(session.user.id); setProfilePic(localStorage.getItem(`profile_pic_${session.user.id}`)); }'
-);
-content = content.replace(
-  'if (session?.user) {\n        fetchProfile(session.user.id)',
-  'if (session?.user) {\n        fetchProfile(session.user.id)\n        setProfilePic(localStorage.getItem(`profile_pic_${session.user.id}`));'
-);
-content = content.replace(
-  'localStorage.setItem(`mock_profile_${id}`, JSON.stringify(newProfile));\n      setProfile(newProfile);',
-  'localStorage.setItem(`mock_profile_${id}`, JSON.stringify(newProfile));\n      setProfile(newProfile);\n      setProfilePic(localStorage.getItem(`profile_pic_${id}`));'
-);
-content = content.replace(
-  '} else {\n      setProfile(JSON.parse(profileStr));\n    }',
-  '} else {\n      setProfile(JSON.parse(profileStr));\n      setProfilePic(localStorage.getItem(`profile_pic_${id}`));\n    }'
+code = code.replace(
+  'if (action === \'signup\' && !username) {\n      toast.error("Please enter a username");\n      return;\n    }',
+  `if (action === 'signup' && !username) {\n      toast.error("Please enter a username");\n      return;\n    }\n    if (action === 'signup' && password !== confirmPassword) {\n      toast.error("Passwords do not match");\n      return;\n    }`
 );
 
-// 3. Auto level up logic in updateProfile
-content = content.replace(
-  'const newProfile = { ...profile, ...updates };',
-  `let newProfile = { ...profile, ...updates };
-    if (newProfile.xp !== undefined) {
-      let calcLevel = 1;
-      while (newProfile.xp >= calcLevel * 50) {
-        calcLevel++;
-      }
-      newProfile.level = calcLevel;
-      updates.level = calcLevel;
-    }`
+code = code.replace(
+  `if (action === 'signup') {\n        const { error } = await supabase.auth.signUp(`,
+  `if (action === 'signup') {\n        if (!IS_MOCK) {\n          const { data: existingUser } = await supabase.from('profiles').select('id').ilike('display_name', username).maybeSingle();\n          if (existingUser) {\n            toast.error("That username is taken!");\n            setIsLoading(false);\n            return;\n          }\n        }\n        const { error } = await supabase.auth.signUp(`
 );
 
-// 4. Update provider value
-content = content.replace(
-  'value={{ session, user, profile, signOut',
-  'value={{ session, user, profile, profilePic, setProfilePic, signOut'
+code = code.replace(
+  `if (error) throw error\n        toast.success("Successfully signed up!")`,
+  `if (error) {\n          if (error.message.toLowerCase().includes("already registered") || error.message.toLowerCase().includes("already exists")) {\n            throw new Error("That user already exists, sign in!");\n          }\n          throw error;\n        }\n        toast.success("Successfully signed up!")`
 );
 
-// 5. Update AccountSettingsModal to use useAuth setProfilePic
-let accountModal = fs.readFileSync('src/components/AccountSettingsModal.tsx', 'utf8');
-accountModal = accountModal.replace(
-  'const [profilePic, setProfilePic] = useState<string | null>(',
-  'const { profilePic, setProfilePic } = useAuth(); // useAuth provides global profile pic\n  // useState<string | null>('
+code = code.replace(
+  `              <div className="space-y-2">\n                <Label htmlFor="password">Password</Label>\n                <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} />\n              </div>\n              <Button className="w-full mt-4" variant="premium" disabled={isLoading} onClick={() => handleAuth('signup')}>`,
+  `              <div className="space-y-2">\n                <Label htmlFor="signup-password">Password</Label>\n                <Input id="signup-password" type="password" value={password} onChange={e => setPassword(e.target.value)} />\n              </div>\n              <div className="space-y-2">\n                <Label htmlFor="confirmPassword">Confirm Password</Label>\n                <Input id="confirmPassword" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />\n              </div>\n              <Button className="w-full mt-4" variant="premium" disabled={isLoading} onClick={() => handleAuth('signup')}>`
 );
-accountModal = accountModal.replace(
-  'user ? localStorage.getItem(`profile_pic_${user.id}`) : null\n  );',
-  ''
-);
-// It already does setProfilePic and localStorage.setItem, which is fine!
-fs.writeFileSync('src/components/AccountSettingsModal.tsx', accountModal);
-fs.writeFileSync('src/lib/useAuth.tsx', content);
 
-console.log("Auth & Settings Patched");
+fs.writeFileSync('src/components/AuthModal.tsx', code);
+console.log("AuthModal patched successfully!");

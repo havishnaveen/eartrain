@@ -73,7 +73,7 @@ export function SeventhChordsExercise({ onAnswer, showHint }: any) {
       <button 
         onClick={playSequence}
         disabled={isPlaying}
-        className="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-12 disabled:opacity-50"
+        className="w-32 h-32 rounded-full bg-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-12 disabled:opacity-50"
       >
         <Music className={`w-12 h-12 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>

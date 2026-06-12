@@ -80,7 +80,7 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false }: a
     0.25: "Sixteenth Note (1/4 beat)"
   };
 
-  const gradient = extended ? "from-emerald-500 to-teal-500" : "from-cyan-500 to-blue-500";
+  const gradient = extended ? "bg-emerald-500" : "from-cyan-500 to-blue-500";
   const shadow = extended ? "shadow-emerald-500/30" : "shadow-cyan-500/30";
 
   return (

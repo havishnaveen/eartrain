@@ -16,19 +16,56 @@ export function AuthModal({ customTrigger }: { customTrigger?: React.ReactNode }
   const [isLoading, setIsLoading] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [confirmPassword, setConfirmPassword] = useState("")
+  const [username, setUsername] = useState("")
 
   const IS_MOCK = import.meta.env.VITE_SUPABASE_URL === undefined || import.meta.env.VITE_SUPABASE_URL === 'https://placeholder.supabase.co';
 
   const handleAuth = async (action: 'signin' | 'signup') => {
-    if (!email) {
-      toast.error("Please enter an email");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      toast.error("Please enter a valid email address");
       return;
     }
+
+
+    if (action === 'signup') {
+      if (!username) {
+        toast.error("Please enter a username");
+        return;
+      }
+      if (password !== confirmPassword) {
+        toast.error("Passwords do not match");
+        return;
+      }
+      if (password.length < 8) {
+        toast.error("Password must be at least 8 characters long");
+        return;
+      }
+      if (!/[A-Z]/.test(password)) {
+        toast.error("Password must contain at least one uppercase letter");
+        return;
+      }
+      if (!/[a-z]/.test(password)) {
+        toast.error("Password must contain at least one lowercase letter");
+        return;
+      }
+      if (!/[0-9]/.test(password)) {
+        toast.error("Password must contain at least one number");
+        return;
+      }
+      if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        toast.error("Password must contain at least one special character");
+        return;
+      }
+    }
+
     setIsLoading(true)
     try {
       if (IS_MOCK) {
         if (action === 'signup') {
-          mockSignUp(email);
+          mockSignUp(email, username);
           toast.success("Successfully signed up (Local Sandbox)!");
         } else {
           mockSignIn(email);
@@ -38,12 +75,33 @@ export function AuthModal({ customTrigger }: { customTrigger?: React.ReactNode }
         return;
       }
       if (action === 'signup') {
-        const { error } = await supabase.auth.signUp({
+        if (!IS_MOCK) {
+          const { data: existingUser } = await supabase.from('profiles').select('id').ilike('display_name', username).maybeSingle();
+          if (existingUser) {
+            toast.error("That username is taken!");
+            setIsLoading(false);
+            return;
+          }
+        }
+        const { data: signUpData, error } = await supabase.auth.signUp({
           email,
           password,
+          options: {
+            data: {
+              display_name: username
+            }
+          }
         })
-        if (error) throw error
-        toast.success("Check your email to confirm sign up!")
+        if ((signUpData && !signUpData.user) || (signUpData?.user && signUpData.user.identities && signUpData.user.identities.length === 0)) {
+          throw new Error("That email is already in use, if it is you, sign in!");
+        }
+        if (error) {
+          if (error.message.toLowerCase().includes("already registered") || error.message.toLowerCase().includes("already exists")) {
+            throw new Error("That user already exists, sign in!");
+          }
+          throw error;
+        }
+        toast.success("Successfully signed up!")
         setIsOpen(false)
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -60,6 +118,29 @@ export function AuthModal({ customTrigger }: { customTrigger?: React.ReactNode }
       setIsLoading(false)
     }
   }
+
+  const handleForgotPassword = async () => {
+    if (!email) {
+      toast.error("Please enter your email address first.");
+      return;
+    }
+    try {
+      setIsLoading(true);
+      if (IS_MOCK) {
+        toast.success("Password reset is not available in sandbox mode.");
+        return;
+      }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin,
+      });
+      if (error) throw error;
+      toast.success("Password reset email sent! Check your inbox.");
+    } catch (error: any) {
+      toast.error(error.message || "Failed to send reset email.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -95,20 +176,35 @@ export function AuthModal({ customTrigger }: { customTrigger?: React.ReactNode }
                 <Label htmlFor="password">Password</Label>
                 <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} />
               </div>
-              <Button className="w-full mt-4" variant="premium" disabled={isLoading} onClick={() => handleAuth('signin')}>
+              <Button className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white shadow-md dark:bg-orange-600 dark:hover:bg-orange-700" disabled={isLoading} onClick={() => handleAuth('signin')}>
                 {isLoading ? "Signing in..." : "Sign In"}
               </Button>
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                className="w-full text-center text-sm text-muted-foreground hover:text-orange-500 transition-colors cursor-pointer mt-2 font-medium"
+              >
+                Forgot your password?
+              </button>
             </TabsContent>
             <TabsContent value="signup" className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="username">Username</Label>
+                <Input id="username" type="text" placeholder="Beethoven" value={username} onChange={e => setUsername(e.target.value)} />
+              </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" type="email" placeholder="m@example.com" value={email} onChange={e => setEmail(e.target.value)} />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} />
+                <Label htmlFor="signup-password">Password</Label>
+                <Input id="signup-password" type="password" value={password} onChange={e => setPassword(e.target.value)} />
               </div>
-              <Button className="w-full mt-4" variant="premium" disabled={isLoading} onClick={() => handleAuth('signup')}>
+              <div className="space-y-2">
+                <Label htmlFor="confirmPassword">Confirm Password</Label>
+                <Input id="confirmPassword" type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
+              </div>
+              <Button className="w-full mt-4 bg-orange-500 hover:bg-orange-600 text-white shadow-md dark:bg-orange-600 dark:hover:bg-orange-700" disabled={isLoading} onClick={() => handleAuth('signup')}>
                 {isLoading ? "Signing up..." : "Sign Up"}
               </Button>
             </TabsContent>

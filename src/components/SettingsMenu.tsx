@@ -1,16 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { LogOut, Sun, Moon, Settings, Shield } from "lucide-react";
+import { LogOut, Settings, SlidersHorizontal } from "lucide-react";
 import { useAuth } from "@/lib/useAuth";
 import { AccountSettingsModal } from "./AccountSettingsModal";
+import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
 
 export function SettingsMenu() {
   const { user, profile, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [settingsModalTab, setSettingsModalTab] = useState<'account' | 'preferences' | 'help' | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  
-  const [isDark, setIsDark] = useState(document.documentElement.classList.contains('dark'));
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -22,54 +21,71 @@ export function SettingsMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const toggleTheme = () => {
-    document.documentElement.classList.toggle('dark');
-    setIsDark(document.documentElement.classList.contains('dark'));
-  };
-
   if (!user || !profile) return null;
+
+  const rankData = getRankForXP(profile.xp);
+  const overlay = getRankTierOverlay(rankData.id);
 
   return (
     <div className="relative" ref={menuRef}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 pl-3 pr-1 py-1 rounded-full bg-white/60 dark:bg-white/5 border border-border hover:bg-white/80 dark:hover:bg-white/10 shadow-sm transition-colors"
+        className={`flex items-center gap-2 pl-3 pr-1 py-1 rounded-full ${overlay.bgClass} border ${overlay.border} hover:opacity-90 transition-all shadow-sm`}
       >
-        <span className="text-sm font-semibold max-w-[100px] truncate text-orange-950 dark:text-white">{profile.display_name || user.email?.split('@')[0]}</span>
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-800 flex items-center justify-center text-slate-600 dark:text-white shadow-sm border border-slate-300 dark:border-slate-600">
-          <Settings className="w-4 h-4" />
-        </div>
+        <span className={`inline-block text-sm font-bold max-w-[100px] truncate ${overlay.name}`}>
+          {profile.display_name || user.email?.split('@')[0]}
+        </span>
+        {profile.avatar_url ? (
+          <img src={profile.avatar_url} alt="Profile" className={`w-8 h-8 rounded-full object-cover ${overlay.avatarInner}`} />
+        ) : (
+          <div className={`w-8 h-8 rounded-full bg-black/20 flex items-center justify-center ${overlay.name} ${overlay.avatarInner}`}>
+            <Settings className="w-4 h-4" />
+          </div>
+        )}
       </button>
 
       {isOpen && (
         <div className="absolute right-0 mt-3 w-72 bg-card border border-border rounded-xl shadow-2xl overflow-hidden z-50 animate-in fade-in slide-in-from-top-2">
-          <div className="p-4 border-b border-border bg-black/5 dark:bg-white/5">
-            <p className="text-base font-bold text-foreground truncate">{profile.display_name || 'User'}</p>
-            <p className="text-sm text-muted-foreground truncate mb-3">{user.email}</p>
-            <div className="flex items-center gap-2 text-xs font-mono bg-background border border-border rounded-lg p-2 shadow-inner">
-              <Shield className="w-3.5 h-3.5 text-orange-500" />
-              <span className="truncate text-muted-foreground">Password: **********</span>
+          <div className={`p-4 border-b border-border ${overlay.bgClass} relative overflow-hidden`}>
+            <div className={`absolute inset-0 opacity-20 pointer-events-none ${overlay.avatarOuter}`}></div>
+            <span className={`inline-block text-base font-bold truncate relative z-10 ${overlay.name}`}>{profile.display_name || 'User'}</span>
+            <p className="text-sm text-foreground/70 dark:text-white/70 font-semibold truncate mb-1 relative z-10">{user.email}</p>
+            <div className="mt-2 relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10">
+              <rankData.icon className={`w-3.5 h-3.5 ${overlay.name}`} />
+              <p className={`text-[10px] font-black uppercase tracking-widest ${overlay.name}`}>{rankData.name} RANK</p>
             </div>
           </div>
           
           <div className="p-2 space-y-1">
             <button 
-              onClick={toggleTheme}
-              className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-foreground rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
-            >
-              {isDark ? <Sun className="w-4 h-4 text-orange-400" /> : <Moon className="w-4 h-4 text-slate-500" />}
-              {isDark ? 'Light Mode' : 'Dark Mode'}
-            </button>
-            
-            <button 
               onClick={() => {
                 setIsOpen(false);
-                setShowSettingsModal(true);
+                setSettingsModalTab('account');
               }}
               className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-foreground rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
             >
-              <Settings className="w-4 h-4 text-muted-foreground" />
+              <Settings className="w-4 h-4" />
               Account Settings
+            </button>
+            <button 
+              onClick={() => {
+                setIsOpen(false);
+                setSettingsModalTab('preferences');
+              }}
+              className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-foreground rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              User Preferences
+            </button>
+            <button 
+              onClick={() => {
+                setIsOpen(false);
+                setSettingsModalTab('help');
+              }}
+              className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-foreground rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              Help & Support
             </button>
           </div>
           
@@ -88,8 +104,8 @@ export function SettingsMenu() {
         </div>
       )}
       
-      {showSettingsModal && createPortal(
-        <AccountSettingsModal onClose={() => setShowSettingsModal(false)} />,
+      {settingsModalTab && createPortal(
+        <AccountSettingsModal tab={settingsModalTab} onClose={() => setSettingsModalTab(null)} />,
         document.body
       )}
     </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/useAuth";
 import { toast } from "sonner";
 import { X, Shield, Diamond, Store } from "lucide-react";
@@ -7,6 +7,13 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
   const { profile, updateProfile } = useAuth();
   const [isBuying, setIsBuying] = useState(false);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
   const handleBuyStreakFreeze = async () => {
     if (!profile) return;
     if (profile.gems < 100) {
@@ -35,7 +42,7 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
       <div className="relative w-full max-w-md bg-white dark:bg-[#1a1210] rounded-3xl shadow-2xl overflow-hidden border border-orange-200 dark:border-orange-900/50 flex flex-col max-h-[90vh]">
         
         {/* Header */}
-        <div className="relative h-32 bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center">
+        <div className="relative h-32 bg-orange-500 bg-gradient-to-r from-orange-400 to-amber-500 flex items-center justify-center">
           <button 
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-full bg-black/20 text-white hover:bg-black/40 transition-colors"

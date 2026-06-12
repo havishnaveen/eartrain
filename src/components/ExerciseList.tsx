@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card } from "./ui/card";
 import { useAuth } from "@/lib/useAuth";
-import { ArrowUpDown, Music, Timer, Piano, Target, Compass, Rainbow, Home, ChevronDown, ChevronUp, BarChart, TrendingUp } from "lucide-react";
+import { ArrowUpDown, Music, Timer, Piano, Target, Compass, Rainbow, Home, ChevronDown, ChevronUp, BarChart, TrendingUp, Brain, Activity } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer } from "recharts";
 
 type ExerciseListProps = {
@@ -10,14 +10,19 @@ type ExerciseListProps = {
   onSelectExercise: (id: string, name: string) => void;
 }
 
-const EXERCISES = [
+export const EXERCISES = [
   // Stage 1
   { id: "direction", stage: 1, name: "Note Direction", desc: "Determine if sequence moves up or down.", icon: ArrowUpDown },
+  { id: "melodic-contour", stage: 1, name: "Melodic Contour", desc: "Determine if melody goes Up-Down or Down-Up.", icon: ArrowUpDown },
+  { id: "single-chord", stage: 1, name: "Single vs Chord", desc: "Identify a single note or a chord.", icon: Music },
+  { id: "pitch-memory", stage: 1, name: "Pitch Memory", desc: "Internalize and remember a target note.", icon: Brain },
   { id: "interval-2-3", stage: 1, name: "Seconds vs Thirds", desc: "Identify 2nd vs 3rd interval.", icon: Music },
   { id: "note-duration-basic", stage: 1, name: "Note Duration (Basic)", desc: "Whole, Half, or Quarter note.", icon: Timer },
   
   // Stage 2
   { id: "major-minor", stage: 2, name: "Major vs Minor", desc: "Identify major or minor scale melody.", icon: Piano },
+  { id: "consonance-dissonance", stage: 2, name: "Consonance vs Dissonance", desc: "Identify consonant or dissonant intervals.", icon: Activity },
+  { id: "tuning", stage: 2, name: "Tuning", desc: "Identify if note is in tune, sharp, or flat.", icon: Target },
   { id: "note-duration-extended", stage: 2, name: "Note Duration (Extended)", desc: "Includes eighth and sixteenth notes.", icon: Timer },
   { id: "interval-4-5", stage: 2, name: "Fourths vs Fifths", desc: "Identify 4th vs 5th interval.", icon: Music },
   
@@ -40,12 +45,38 @@ const EXERCISES = [
   { id: "very-wide-intervals", stage: 4, name: "Very Wide Intervals", desc: "Intervals across 3 octaves.", icon: ArrowUpDown },
 ];
 
+const STAGE_1_2_4_QUIZZES = [1, 2, 4].map(stage => ({
+    id: `stage-${stage}-quiz`,
+    stage,
+    name: `Stage ${stage} Quiz`,
+    desc: "Test your mastery of all topics in this stage! 20 questions, XP rewards.",
+    icon: Target,
+    isQuiz: true,
+}));
+
+const STAGE_3_QUIZZES = [6, 7, 8, 9, 10].map(level => ({
+    id: `stage-3-level-${level}-quiz`,
+    stage: 3,
+    level,
+    name: `Level ${level} Quiz`,
+    desc: `Test your mastery of all Level ${level} topics! 20 questions, XP rewards.`,
+    icon: Target,
+    isQuiz: true,
+}));
+
+const ALL_EXERCISES = [
+  ...STAGE_1_2_4_QUIZZES,
+  ...STAGE_3_QUIZZES,
+  ...EXERCISES
+];
+
 export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListProps) {
-  const filtered = EXERCISES.filter(ex => {
+  const filtered = ALL_EXERCISES.filter(ex => {
     if (ex.stage !== stage) return false;
-    if (stage === 3 && ex.level && ex.level > level) return false;
+    if (stage === 3 && (ex as any).level && (ex as any).level > level) return false;
+    if (stage === 3 && (ex as any).isQuiz && (ex as any).level !== level) return false;
     return true;
-  });
+  }).sort((a: any, b: any) => (b.level || 0) - (a.level || 0));
 
   // Light mode: vibrant gradients per stage. Dark mode: warm dark base with unique accent glow per stage.
   const getStageClasses = (s: number) => {
@@ -122,8 +153,9 @@ export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListPro
         {filtered.map((ex) => {
           const Icon = ex.icon;
           return (
-            <Card key={ex.id} onClick={() => onSelectExercise(ex.id, ex.name)} className={`group cursor-pointer border flex flex-col justify-between min-h-[240px] transition-all duration-500 relative overflow-hidden hover:scale-[1.02] ${glowClass} ${lightBorder}`}>
+            <Card key={ex.id} onClick={() => onSelectExercise(ex.id, ex.name)} className={`group cursor-pointer border flex flex-col justify-between min-h-[240px] transition-all duration-500 relative overflow-hidden hover:scale-[1.02] ${glowClass} ${lightBorder} ${(ex as any).isQuiz ? 'ring-2 ring-orange-500 shadow-xl shadow-orange-500/20' : ''}`}>
               {/* Light mode: white bg */}
+              {(ex as any).isQuiz && <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-amber-500/10 dark:from-orange-500/20 dark:to-amber-500/20" />}
               <div className={lightBg} />
               {/* Dark mode: warm dark base + subtle colored accent blobs */}
               <div className={darkBg} />
@@ -133,6 +165,12 @@ export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListPro
               <div className="absolute inset-0 bg-transparent group-hover:bg-black/5 dark:group-hover:bg-transparent transition-colors" />
               {/* Top accent line */}
               <div className={topAccent} />
+              
+              {(ex as any).isQuiz && (
+                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] font-black tracking-widest shadow-md z-30 animate-pulse">
+                  QUIZ
+                </div>
+              )}
               
               <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-orange-500/10 dark:bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all group-hover:scale-110 border border-orange-200 dark:border-white/10 z-20">
                 <div className={`w-0 h-0 border-t-[6px] border-t-transparent border-l-[10px] border-l-orange-500 dark:border-l-white border-b-[6px] border-b-transparent ml-1`}></div>
@@ -146,9 +184,9 @@ export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListPro
                 <h4 className="font-serif text-2xl font-bold text-orange-950 dark:text-white mb-3 tracking-tight leading-tight group-hover:text-orange-900 dark:group-hover:text-white transition-colors">{ex.name}</h4>
                 <p className="text-sm text-orange-800/70 dark:text-white/60 mb-5 font-semibold leading-relaxed">{ex.desc}</p>
                 
-                {ex.level && (
+                {(ex as any).level && (
                   <span className="inline-block px-3 py-1.5 rounded-md text-xs font-extrabold text-orange-500 bg-orange-500/10">
-                    Level {ex.level}+
+                    Level {(ex as any).level}+
                   </span>
                 )}
               </div>
@@ -175,7 +213,7 @@ export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListPro
                         <div className="p-6 border-t border-black/5 dark:border-white/5 animate-in slide-in-from-top-2 relative overflow-hidden" onClick={e => e.stopPropagation()}>
                           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/5 dark:bg-white/5 backdrop-blur-md">
                             <span className="px-4 py-2 bg-white/80 dark:bg-black/60 rounded-xl font-black text-orange-900 dark:text-orange-200 shadow-xl border border-orange-200 dark:border-orange-500/30">
-                              0 {ex.name} exercises done
+                              You haven't done this exercise yet.
                             </span>
                           </div>
                           <div className="opacity-20 pointer-events-none select-none filter blur-sm">

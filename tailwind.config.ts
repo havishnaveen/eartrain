@@ -1,6 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
+  safelist: [
+    "animate-spin-slow", "animate-spin-slow-reverse", "animate-pulse", "animate-float", "animate-pulse-glow", "animate-gradient-xy",
+    { pattern: /from-(indigo|blue|violet|purple|fuchsia|pink|rose|red|orange|yellow|amber|cyan|sky)-(400|500|600)(\/(50|70|80|90))?/ },
+    { pattern: /to-(indigo|blue|violet|purple|fuchsia|pink|rose|red|orange|yellow|amber|cyan|sky)-(400|500|600)(\/(50|70|80|90))?/ },
+    { pattern: /via-(indigo|blue|violet|purple|fuchsia|pink|rose|red|orange|yellow|amber|cyan|sky)-(400|500|600)(\/(50|70|80|90))?/ },
+    { pattern: /bg-(indigo|blue|violet|purple|fuchsia|pink|rose|red|orange|yellow|amber|cyan|sky)-(400|500|600)(\/(50|70|80|90))?/ },
+    { pattern: /border-(indigo|blue|violet|purple|fuchsia|pink|rose|red|orange|yellow|amber|cyan|sky)-(400|500|600)(\/(50|70|80|90))?/ },
+  ],
   content: [
     './pages/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -60,7 +68,40 @@ export default {
         sans: ["Inter", "sans-serif"],
         serif: ["Playfair Display", "serif"],
       },
+      keyframes: {
+        'gradient-xy': {
+          '0%, 100%': {
+            'background-size': '400% 400%',
+            'background-position': 'left center'
+          },
+          '50%': {
+            'background-size': '200% 200%',
+            'background-position': 'right center'
+          }
+        },
+        'shimmer': {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(100%)' },
+        },
+        'float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-5px)' },
+        },
+        'pulse-glow': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.7', transform: 'scale(1.02)' },
+        }
+      },
+      animation: {
+        'spin-slow': 'spin 8s linear infinite',
+        'spin-slow-reverse': 'spin 12s linear infinite reverse',
+        'gradient-xy': 'gradient-xy 3s ease infinite',
+        'shimmer': 'shimmer 2s infinite linear',
+        'float': 'float 3s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      }
     },
   },
   plugins: [require("tailwindcss-animate")],
 }
+// Cache bust 1

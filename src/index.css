@@ -104,3 +104,17 @@
 .animate-blob {
   animation: blob 15s infinite alternate ease-in-out;
 }
+
+
+.quiz-incorrect-state .eartrain-ui-btn:not(.quiz-continue-btn) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Quiz Incorrect State: Hide answer options */
+.quiz-incorrect-state button[variant="outline"],
+.quiz-incorrect-state button.variant-outline,
+.quiz-incorrect-state .grid > button,
+.quiz-incorrect-state .flex > button:not(.rounded-full):not(.quiz-continue-btn) {
+  display: none !important;
+}

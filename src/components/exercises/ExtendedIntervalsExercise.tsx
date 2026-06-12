@@ -92,7 +92,7 @@ export function ExtendedIntervalsExercise({ onAnswer, showHint, maxOctaveSpan = 
       <button 
         onClick={playSequence}
         disabled={isPlaying}
-        className="w-24 h-24 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-8 disabled:opacity-50"
+        className="w-24 h-24 rounded-full bg-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-8 disabled:opacity-50"
       >
         <Music className={`w-10 h-10 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>
