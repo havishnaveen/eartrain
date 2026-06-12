@@ -5,12 +5,19 @@ import { Music } from "lucide-react";
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
-export function ExactNoteExercise({ onAnswer, showHint }: any) {
+export function ExactNoteExercise({ onAnswer, showHint , onNext}: any) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showNext, setShowNext] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
   const [isRetry, setIsRetry] = useState(false);
   
   const currentNote = useRef<{note: string, octave: number} | null>(null);
+
+  const handleNext = () => {
+    setShowNext(false);
+    generateQuestion();
+    setTimeout(playSequence, 500);
+  };
 
   const generateQuestion = () => {
     const note = NOTE_NAMES[Math.floor(Math.random() * NOTE_NAMES.length)];
@@ -41,8 +48,7 @@ export function ExactNoteExercise({ onAnswer, showHint }: any) {
     const isCorrect = guessNote === currentNote.current.note;
     if (isCorrect) {
       onAnswer(true);
-      generateQuestion();
-      setTimeout(playSequence, 1000);
+      if (!onNext) setShowNext(true);
     } else {
       setIsRetry(true);
       onAnswer(false);
@@ -50,7 +56,13 @@ export function ExactNoteExercise({ onAnswer, showHint }: any) {
   };
 
   return (
-    <div className="p-8 flex flex-col items-center">
+    <div className="p-8 flex flex-col items-center relative overflow-hidden">
+
+      {showNext && !onNext && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm rounded-xl animate-in fade-in duration-300">
+          <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
+        </div>
+      )}
       {isRetry && currentNote.current && (
         <div className="w-full bg-orange-500/10 border border-orange-500/50 text-orange-400 p-4 rounded-xl text-center font-bold mb-8">
           ⚠ Incorrect. The correct note was {currentNote.current.note}.

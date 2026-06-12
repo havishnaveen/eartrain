@@ -4,8 +4,9 @@ import { playNote, playMetronomeClick, stopAllAudio } from "@/lib/audio";
 import { Timer } from "lucide-react";
 
 
-export function NoteDurationExercise({ onAnswer, showHint, extended = false }: any) {
+export function NoteDurationExercise({ onAnswer, showHint, extended = false , onNext}: any) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showNext, setShowNext] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
   const [isRetry, setIsRetry] = useState(false);
   const [activeStep, setActiveStep] = useState<number>(-1);
@@ -14,6 +15,12 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false }: a
   // 4, 2, 1, 0.5, 0.25 beats
   const options = extended ? [4, 2, 1, 0.5, 0.25] : [4, 2, 1];
   const currentDuration = useRef<number>(4);
+
+  const handleNext = () => {
+    setShowNext(false);
+    generateQuestion();
+    setTimeout(playSequence, 500);
+  };
 
   const generateQuestion = () => {
     currentDuration.current = options[Math.floor(Math.random() * options.length)];
@@ -64,8 +71,7 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false }: a
     const isCorrect = guess === currentDuration.current;
     if (isCorrect) {
       onAnswer(true);
-      generateQuestion();
-      setTimeout(playSequence, 1000);
+      if (!onNext) setShowNext(true);
     } else {
       setIsRetry(true);
       onAnswer(false);
@@ -84,7 +90,13 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false }: a
   const shadow = extended ? "shadow-emerald-500/30" : "shadow-cyan-500/30";
 
   return (
-    <div className="p-8 flex flex-col items-center">
+    <div className="p-8 flex flex-col items-center relative overflow-hidden">
+
+      {showNext && !onNext && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm rounded-xl animate-in fade-in duration-300">
+          <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
+        </div>
+      )}
       {isRetry && (
         <div className="w-full bg-orange-500/10 border border-orange-500/50 text-orange-400 p-4 rounded-xl text-center font-bold mb-8">
           ⚠ Try again! Listen carefully and select a different answer.
@@ -92,7 +104,7 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false }: a
       )}
 
       {isRetry && (
-        <div className="bg-[#1a1c23] border border-border rounded-xl p-8 my-6 w-full text-center">
+        <div className="bg-orange-50 dark:bg-orange-50 dark:bg-[#1a1c23] border border-orange-200 dark:border-stone-800 rounded-xl p-8 my-6 w-full text-center">
            <p className="text-orange-400 font-bold tracking-wide">
              The note was a {labelMap[currentDuration.current]}
            </p>

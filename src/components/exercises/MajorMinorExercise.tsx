@@ -4,13 +4,20 @@ import { playNote, stopAllAudio, getRandomNote, SCALE_PATTERNS, waitAudio } from
 import { Piano } from "lucide-react";
 import { MusicStaff } from "../MusicStaff";
 
-export function MajorMinorExercise({ onAnswer, showHint }: any) {
+export function MajorMinorExercise({ onAnswer, showHint , onNext}: any) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showNext, setShowNext] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
   const [isRetry, setIsRetry] = useState(false);
   
   const currentMelody = useRef<{note: string, octave: number}[]>([]);
   const isMajor = useRef<boolean>(true);
+
+  const handleNext = () => {
+    setShowNext(false);
+    generateQuestion();
+    setTimeout(playSequence, 500);
+  };
 
   const generateQuestion = () => {
     const root = getRandomNote(3, 4);
@@ -60,8 +67,7 @@ export function MajorMinorExercise({ onAnswer, showHint }: any) {
     const isCorrect = guessIsMajor === isMajor.current;
     if (isCorrect) {
       onAnswer(true);
-      generateQuestion();
-      setTimeout(playSequence, 1000);
+      if (!onNext) setShowNext(true);
     } else {
       setIsRetry(true);
       onAnswer(false);
@@ -69,7 +75,13 @@ export function MajorMinorExercise({ onAnswer, showHint }: any) {
   };
 
   return (
-    <div className="p-8 flex flex-col items-center">
+    <div className="p-8 flex flex-col items-center relative overflow-hidden">
+
+      {showNext && !onNext && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm rounded-xl animate-in fade-in duration-300">
+          <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
+        </div>
+      )}
       {isRetry && (
         <div className="w-full bg-orange-500/10 border border-orange-500/50 text-orange-400 p-4 rounded-xl text-center font-bold mb-8">
           ⚠ Try again! Listen carefully and select a different answer.

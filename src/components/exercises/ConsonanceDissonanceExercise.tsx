@@ -106,6 +106,8 @@ export function ConsonanceDissonanceExercise({ onAnswer, onNext, showHint }: Con
           <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
         </div>
       )}
+
+      
       {isRetry && (
         <div className="w-full bg-orange-500/10 border border-orange-500/50 text-orange-400 p-4 rounded-xl text-center font-bold mb-8">
           ⚠ Try again! Listen carefully and select a different answer.

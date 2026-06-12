@@ -13,12 +13,19 @@ const MODES = [
   { name: "Locrian", pattern: [0,1,3,5,6,8,10,12] },
 ];
 
-export function ModeClassificationExercise({ onAnswer, showHint }: any) {
+export function ModeClassificationExercise({ onAnswer, showHint , onNext}: any) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [showNext, setShowNext] = useState(false);
   const [hasPlayed, setHasPlayed] = useState(false);
   const [isRetry, setIsRetry] = useState(false);
   
   const currentMode = useRef<{root: {note: string, octave: number}, modeObj: typeof MODES[0]} | null>(null);
+
+  const handleNext = () => {
+    setShowNext(false);
+    generateQuestion();
+    setTimeout(playSequence, 500);
+  };
 
   const generateQuestion = () => {
     const root = getRandomNote(3, 4, true); 
@@ -55,8 +62,7 @@ export function ModeClassificationExercise({ onAnswer, showHint }: any) {
     const isCorrect = guessName === currentMode.current.modeObj.name;
     if (isCorrect) {
       onAnswer(true);
-      generateQuestion();
-      setTimeout(playSequence, 1000);
+      if (!onNext) setShowNext(true);
     } else {
       setIsRetry(true);
       onAnswer(false);
@@ -64,7 +70,13 @@ export function ModeClassificationExercise({ onAnswer, showHint }: any) {
   };
 
   return (
-    <div className="p-8 flex flex-col items-center">
+    <div className="p-8 flex flex-col items-center relative overflow-hidden">
+
+      {showNext && !onNext && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm rounded-xl animate-in fade-in duration-300">
+          <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
+        </div>
+      )}
       {isRetry && (
         <div className="w-full bg-orange-500/10 border border-orange-500/50 text-orange-400 p-4 rounded-xl text-center font-bold mb-8">
           ⚠ Incorrect. Listen carefully to the flavor of the scale and try again!

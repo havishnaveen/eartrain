@@ -101,13 +101,15 @@ export function PitchMemoryExercise({ onAnswer, onNext, showHint }: PitchMemoryE
   };
 
     return (
-    <div className="flex flex-col items-center p-8 bg-card rounded-xl min-h-[400px] relative overflow-hidden">
+    <div className="flex flex-col items-center p-8 bg-orange-50 dark:bg-card rounded-xl min-h-[400px] relative overflow-hidden">
 
       {showNext && !onNext && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm rounded-xl animate-in fade-in duration-300">
           <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
         </div>
       )}
+
+      
       {isRetry && (
         <div className="w-full bg-orange-500/10 border border-orange-500/50 text-orange-400 p-4 rounded-xl text-center font-bold mb-8">
           ⚠ Try again! Listen carefully and select a different answer.

@@ -130,8 +130,10 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
           <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
         </div>
       )}
+
+      
       {isRetry && currentSequence.current.length > 0 && (
-        <div className="bg-[#1a1c23] border border-border rounded-xl p-8 my-6 w-full text-center flex flex-col items-center gap-6">
+        <div className="bg-orange-50 dark:bg-orange-50 dark:bg-[#1a1c23] border border-orange-200 dark:border-stone-800 rounded-xl p-8 my-6 w-full text-center flex flex-col items-center gap-6">
           <MusicStaff notes={currentSequence.current} 
             caption={`The melody was moving ${isUpDown.current ? "Up then Down" : "Down then Up"}`} 
           />
