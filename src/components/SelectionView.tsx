@@ -13,6 +13,8 @@ import { ActiveExerciseRouter } from "./ActiveExerciseRouter";
 import { ActiveLessonRouter } from "./ActiveLessonRouter";
 import { AppTour } from "./AppTour";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ALL_EXERCISES } from "./ExerciseList";
+import { LESSONS } from "@/lib/lessons";
 
 export function SelectionView() {
   const { user, profile } = useAuth();
@@ -26,11 +28,28 @@ export function SelectionView() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (location.pathname === "/exercises") {
+    if (location.pathname === "/") {
+      setActiveLesson(null);
+      setActiveExercise(null);
+    } else if (location.pathname === "/exercises") {
       setActiveLesson(null);
       setActiveExercise(null);
       setActiveTab("exercises");
       navigate("/", { replace: true });
+    } else if (location.pathname.startsWith('/exercises/')) {
+      const id = location.pathname.split('/')[2];
+      const ex = ALL_EXERCISES.find(e => e.id === id);
+      if (ex) {
+        setActiveExercise({id: ex.id, name: ex.name});
+        setActiveLesson(null);
+      }
+    } else if (location.pathname.startsWith('/lessons/')) {
+      const id = location.pathname.split('/')[2];
+      const lesson = LESSONS.find(l => l.id === id);
+      if (lesson) {
+        setActiveLesson({id: lesson.id, name: lesson.name});
+        setActiveExercise(null);
+      }
     }
   }, [location, navigate]);
 
@@ -87,16 +106,15 @@ export function SelectionView() {
   };
 
   const selectExercise = (id: string, name: string) => {
-    setActiveExercise({id, name});
+    navigate('/exercises/' + id);
   };
 
   const selectLesson = (id: string, name: string) => {
-    setActiveLesson({id, name});
+    navigate('/lessons/' + id);
   };
 
   const exitExerciseOrLesson = () => {
-    setActiveExercise(null);
-    setActiveLesson(null);
+    navigate('/');
   };
 
   useEffect(() => {

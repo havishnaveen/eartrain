@@ -106,7 +106,7 @@ export function SingleOrChordExercise({ onAnswer, onNext, showHint }: SingleOrCh
       )}
 
       {showHint && (
-        <p className="text-cyan-400 bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: A single note sounds thin and pure. A chord sounds rich and thick.
         </p>
       )}

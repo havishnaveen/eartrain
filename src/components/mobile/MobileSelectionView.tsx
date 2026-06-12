@@ -1,19 +1,39 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/useAuth";
-import { BookOpen, Lightbulb, BarChart3 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { BookOpen, Lightbulb, BarChart3, GraduationCap } from "lucide-react";
 import { motion, } from "framer-motion";
 import { StageSelector } from "../StageSelector";
 import { ExerciseList } from "../ExerciseList";
 import { ProgressTab } from "../ProgressTab";
 import { TipsTab } from "../TipsTab";
 import { ActiveExerciseRouter } from "../ActiveExerciseRouter";
+import { ALL_EXERCISES } from "../ExerciseList";
 
 export function MobileSelectionView() {
   const { user } = useAuth();
   const [activeStage, setActiveStage] = useState(1);
   const [activeLevel, setActiveLevel] = useState(1);
   const [activeExercise, setActiveExercise] = useState<{id: string, name: string} | null>(null);
-  const [activeTab, setActiveTab] = useState<"exercises" | "tips" | "progress">("exercises");
+  const [activeTab, setActiveTab] = useState<"exercises" | "tips" | "progress" | "lessons">("exercises");
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname === "/") {
+      setActiveExercise(null);
+    } else if (location.pathname === "/exercises") {
+      setActiveExercise(null);
+      setActiveTab("exercises");
+      navigate("/", { replace: true });
+    } else if (location.pathname.startsWith('/exercises/')) {
+      const id = location.pathname.split('/')[2];
+      const ex = ALL_EXERCISES.find(e => e.id === id);
+      if (ex) {
+        setActiveExercise({id: ex.id, name: ex.name});
+      }
+    }
+  }, [location, navigate]);
 
   useEffect(() => {
     const savedStage = localStorage.getItem('eartrain_active_stage');
@@ -38,11 +58,11 @@ export function MobileSelectionView() {
   };
 
   const selectExercise = (id: string, name: string) => {
-    setActiveExercise({id, name});
+    navigate('/exercises/' + id);
   };
 
   const exitExercise = () => {
-    setActiveExercise(null);
+    navigate('/');
   };
 
   return (

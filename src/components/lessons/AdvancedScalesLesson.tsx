@@ -117,7 +117,7 @@ export function AdvancedScalesLesson() {
         <div className="flex flex-wrap gap-4 mb-8">
           <Button
             size="lg"
-            className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-full px-8"
+            className="bg-orange-500 dark:bg-indigo-600 hover:bg-orange-600 dark:hover:bg-indigo-700 text-white rounded-full px-8"
             onClick={playQuiz}
             disabled={isPlaying}
           >

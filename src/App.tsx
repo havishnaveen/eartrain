@@ -57,6 +57,9 @@ function App() {
       <Routes>
         <Route path="/" element={<MainLayout />} />
         <Route path="/exercises" element={<MainLayout />} />
+        <Route path="/exercises/:id" element={<MainLayout />} />
+        <Route path="/lessons" element={<MainLayout />} />
+        <Route path="/lessons/:id" element={<MainLayout />} />
         <Route path="/verify" element={<VerifyEmailRoute />} />
       </Routes>
       <Toaster theme="dark" position="top-center" />

@@ -83,7 +83,7 @@ export function AdvancedScalesExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <p className="text-cyan-400 bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Major = happy. Natural Minor = sad. Harmonic Minor = exotic raised 7th. Pentatonic = simple/Asian (5 notes). Blues = jazzy/gritty with flat 5. Whole Tone = dreamy/floating, no resolution.
         </p>
       )}

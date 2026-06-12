@@ -81,7 +81,7 @@ export function ScaleTypeExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <p className="text-cyan-400 bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Major sounds bright and happy. Natural Minor sounds sad throughout. Harmonic Minor has a distinctive exotic/Eastern raised 7th at the end.
         </p>
       )}

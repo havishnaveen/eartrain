@@ -77,7 +77,7 @@ export function ChordQualityExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <p className="text-cyan-400 bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Major sounds happy/bright. Minor sounds sad/dark. Augmented sounds dreamy/unresolved/floating. Diminished sounds tense/scary/crunchy.
         </p>
       )}

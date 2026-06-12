@@ -169,7 +169,7 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
       )}
 
       {showHint && (
-        <p className="text-cyan-400 bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Try to visualize the shape of the notes. Does it peak in the middle or dip in the middle?
         </p>
       )}

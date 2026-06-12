@@ -81,7 +81,7 @@ export function SecondsThirdsExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <p className="text-cyan-400 bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: 2nds sound very dissonant and close together (like Jaws or Happy Birthday). 3rds sound more consonant and pleasing.
         </p>
       )}

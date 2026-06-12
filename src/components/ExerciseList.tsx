@@ -64,7 +64,7 @@ const STAGE_3_QUIZZES = [6, 7, 8, 9, 10].map(level => ({
     isQuiz: true,
 }));
 
-const ALL_EXERCISES = [
+export const ALL_EXERCISES = [
   ...STAGE_1_2_4_QUIZZES,
   ...STAGE_3_QUIZZES,
   ...EXERCISES
