@@ -123,7 +123,13 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
   };
 
     return (
-    <div className="p-8 flex flex-col items-center">
+    <div className="p-8 flex flex-col items-center relative overflow-hidden">
+
+      {showNext && !onNext && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm rounded-xl animate-in fade-in duration-300">
+          <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-xl shadow-emerald-500/20" onClick={handleNext}>CONTINUE</Button>
+        </div>
+      )}
       {isRetry && currentSequence.current.length > 0 && (
         <div className="bg-[#1a1c23] border border-border rounded-xl p-8 my-6 w-full text-center flex flex-col items-center gap-6">
           <MusicStaff notes={currentSequence.current} 
@@ -150,9 +156,9 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
       <button 
         onClick={playSequence}
         disabled={isPlaying}
-        className="w-32 h-32 rounded-full bg-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-8 disabled:opacity-50"
+        className="w-32 h-32 rounded-full bg-white dark:bg-orange-500 border-4 border-orange-500 dark:border-orange-400 flex items-center justify-center shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all mb-12 disabled:opacity-50"
       >
-        <ArrowUpDown className={`w-12 h-12 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
+        <ArrowUpDown className={`w-12 h-12 text-orange-500 dark:text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>
 
       {!hasPlayed && <p className="text-muted-foreground font-medium mb-8 animate-pulse">Press play to hear the melody</p>}
@@ -177,19 +183,11 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
           Down-Up
         </Button>
       
-      {showNext && !onNext && (
-        <div className="mt-8 flex justify-center w-full animate-in fade-in zoom-in duration-300">
-          <Button size="lg" className="px-8 text-lg font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg" onClick={handleNext}>Next Question</Button>
-        </div>
-      )}
+      
     </div>
     
       
-      {showNext && !onNext && (
-        <div className="mt-8 flex justify-center w-full animate-in fade-in zoom-in duration-300">
-          <Button size="lg" className="px-8 text-lg font-bold bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg" onClick={handleNext}>Next Question</Button>
-        </div>
-      )}
+      
     </div>
   );
 }

@@ -110,7 +110,7 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false }: a
         disabled={isPlaying}
         className={`w-32 h-32 rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center shadow-lg ${shadow} hover:scale-105 active:scale-95 transition-all mb-8 disabled:opacity-50`}
       >
-        <Timer className={`w-12 h-12 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
+        <Timer className={`w-12 h-12 text-orange-500 dark:text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>
 
       {/* Rhythmic Counting Visualizer */}

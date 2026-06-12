@@ -93,7 +93,7 @@ export function MajorMinorExercise({ onAnswer, showHint }: any) {
         disabled={isPlaying}
         className="w-32 h-32 rounded-full bg-gradient-to-br bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-105 active:scale-95 transition-all mb-12 disabled:opacity-50"
       >
-        <Piano className={`w-12 h-12 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
+        <Piano className={`w-12 h-12 text-orange-500 dark:text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>
 
       {!hasPlayed && <p className="text-muted-foreground font-medium mb-8 animate-pulse">Press the play button to hear the melody</p>}

@@ -87,9 +87,9 @@ export function CadencesExercise({ onAnswer, showHint, extended }: any) {
       <button 
         onClick={playSequence}
         disabled={isPlaying}
-        className="w-32 h-32 rounded-full bg-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-12 disabled:opacity-50"
+        className="w-32 h-32 rounded-full bg-white dark:bg-orange-500 border-4 border-orange-500 dark:border-orange-400 flex items-center justify-center shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all mb-12 disabled:opacity-50"
       >
-        <Music className={`w-12 h-12 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
+        <Music className={`w-12 h-12 text-orange-500 dark:text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>
 
       {!hasPlayed && <p className="text-muted-foreground font-medium mb-8 animate-pulse">Press the play button to hear the {extended ? "progression" : "cadence"}</p>}
