@@ -64,23 +64,42 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
     
     currentSequence.current = seq;
 
-    // Calc bounds
+        // Calc bounds ensuring it is at least 10 white keys wide (to fill mobile screen)
     let minNoteStr = seq[0].note;
     let minOct = seq[0].octave;
     let maxNoteStr = seq[0].note;
     let maxOct = seq[0].octave;
-    
-    const noteVal = (n: string, o: number) => o * 12 + DIATONIC_NOTES.indexOf(n);
-    let minVal = noteVal(minNoteStr, minOct);
-    let maxVal = noteVal(maxNoteStr, maxOct);
+
+    const diatonicIndex = (n, o) => o * 7 + DIATONIC_NOTES.indexOf(n);
+    let minIdx = diatonicIndex(minNoteStr, minOct);
+    let maxIdx = diatonicIndex(maxNoteStr, maxOct);
 
     for (const n of seq) {
-      const v = noteVal(n.note, n.octave);
-      if (v < minVal) { minVal = v; minNoteStr = n.note; minOct = n.octave; }
-      if (v > maxVal) { maxVal = v; maxNoteStr = n.note; maxOct = n.octave; }
+      const idx = diatonicIndex(n.note, n.octave);
+      if (idx < minIdx) { minIdx = idx; minNoteStr = n.note; minOct = n.octave; }
+      if (idx > maxIdx) { maxIdx = idx; maxNoteStr = n.note; maxOct = n.octave; }
     }
 
-    setPianoBounds({ start: `${minNoteStr}${minOct}`, end: `${maxNoteStr}${maxOct}` });
+    const range = maxIdx - minIdx + 1;
+    const TARGET_WIDTH = 12; // 12 white keys is about 480px, good size.
+
+    if (range < TARGET_WIDTH) {
+      const pad = TARGET_WIDTH - range;
+      minIdx -= Math.floor(pad / 2);
+      maxIdx += Math.ceil(pad / 2);
+    }
+
+    const getNoteFromIdx = (idx) => {
+      let o = Math.floor(idx / 7);
+      let n = idx % 7;
+      if (n < 0) { n += 7; o -= 1; }
+      return { note: DIATONIC_NOTES[n], octave: o };
+    };
+
+    const minBound = getNoteFromIdx(minIdx);
+    const maxBound = getNoteFromIdx(maxIdx);
+
+    setPianoBounds({ start: `${minBound.note}${minBound.octave}`, end: `${maxBound.note}${maxBound.octave}` });
   };
 
   useEffect(() => {
