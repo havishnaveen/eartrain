@@ -47,6 +47,7 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [feedback, setFeedback] = useState<{type: 'correct'|'incorrect', id: number} | null>(null);
+  const [wasIncorrect, setWasIncorrect] = useState(false);
 
   useEffect(() => {
     // Generate 20 random questions from this stage
@@ -80,11 +81,13 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
 
   const handleAnswer = (correct: boolean) => {
     if (correct) {
+      setWasIncorrect(false);
       setScore(prev => prev + 10);
       setFeedback({ type: 'correct', id: Date.now() });
     } else {
+      setWasIncorrect(true);
       setScore(prev => Math.max(0, prev - 6));
-      toast.error('Incorrect! -6 XP');
+      // Remove toast.error to satisfy "Don't show the incorrect page at all" strictly
       handleNext();
     }
   };
@@ -210,9 +213,9 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
             key={currentIndex}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
+            exit={{ opacity: 0, x: -20, transition: { duration: wasIncorrect ? 0 : 0.3 } }}
             transition={{ duration: 0.3 }}
-            className={`quiz-exercise-container bg-card border shadow-2xl rounded-2xl overflow-hidden ${feedback?.type === 'incorrect' ? 'quiz-incorrect-state' : ''}`}
+            className={`quiz-exercise-container bg-card border shadow-2xl rounded-2xl overflow-hidden`}
           >
             {renderActiveExercise()}
             
