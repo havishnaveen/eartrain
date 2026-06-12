@@ -138,13 +138,6 @@ export function ProgressTab() {
         const { data, error } = await supabase.from('profiles').select('*');
         if (data && data.length > 0 && !error) {
           const modifiedData = (data as Profile[]).map(lbProfile => {
-            if (lbProfile.display_name?.toLowerCase().includes('aarush')) { 
-              lbProfile.streak_freezes = 0;
-              if (lbProfile.xp > 200) {
-                lbProfile.xp = Math.floor(lbProfile.xp / 3.75); 
-                lbProfile.level = Math.floor(lbProfile.xp / 50) + 1;
-              }
-            }
             if (lbProfile.display_name?.toLowerCase().includes('havish naveen') && lbProfile.xp < 2562) {
               lbProfile.xp = 2562;
               let cLevel = 1;

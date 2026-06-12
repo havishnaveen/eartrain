@@ -53,14 +53,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         let calcLevel = 1;
         while (p.xp >= calcLevel * 50) calcLevel++;
-        if (p.display_name?.toLowerCase().includes('aarush')) {
-          p.streak_freezes = 0;
-          supabase.from('profiles').update({ streak_freezes: 0 }).eq('id', p.id);
-        }
-        if (p.display_name?.toLowerCase().includes('aarush') && p.xp > 200) {
-          p.xp = Math.floor(p.xp / 3.75);
-          supabase.from('profiles').update({ xp: p.xp }).eq('id', p.id);
-        }
         if (p.level !== calcLevel) {
           p.level = calcLevel;
           localStorage.setItem(`mock_profile_${userId}`, JSON.stringify(p));
@@ -100,15 +92,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       
       let calcLevel = 1;
       while (p.xp >= calcLevel * 50) calcLevel++;
-      
-      if (p.display_name?.toLowerCase().includes('aarush')) {
-        p.streak_freezes = 0;
-        supabase.from('profiles').update({ streak_freezes: 0 }).eq('id', p.id);
-      }
-      if (p.display_name?.toLowerCase().includes('aarush') && p.xp > 200) {
-        p.xp = Math.floor(p.xp / 3.75);
-        supabase.from('profiles').update({ xp: p.xp }).eq('id', p.id);
-      }
       
       // Restore streak lost due to the earnedReward bug
       if (p.display_name?.toLowerCase().includes('havish naveen')) {
