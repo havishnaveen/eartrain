@@ -149,7 +149,7 @@ export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListPro
   return (
     <div>
       <h3 className="text-muted-foreground text-sm font-bold uppercase tracking-widest mb-5 ml-1">Available Exercises</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         {filtered.map((ex) => {
           const Icon = ex.icon;
           return (

@@ -72,7 +72,6 @@ export function SelectionView() {
   const handleStageChange = (stage: number) => {
     setActiveStage(stage);
     localStorage.setItem('eartrain_active_stage', stage.toString());
-    localStorage.setItem('eartrain_preferred_stage', stage.toString());
     setActiveLevel(prev => {
       if (stage === 3 && (prev < 6 || prev > 10)) {
         localStorage.setItem('eartrain_active_level', '6');
