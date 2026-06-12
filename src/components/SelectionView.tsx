@@ -35,20 +35,51 @@ export function SelectionView() {
   }, [location, navigate]);
 
   useEffect(() => {
+    const prefStage = localStorage.getItem('eartrain_preferred_stage');
     const savedStage = localStorage.getItem('eartrain_active_stage');
     const savedLevel = localStorage.getItem('eartrain_active_level');
     
-    if (savedStage) setActiveStage(parseInt(savedStage, 10));
+    let initialStage = 1;
+    if (prefStage) {
+      initialStage = parseInt(prefStage, 10);
+    } else if (savedStage) {
+      initialStage = parseInt(savedStage, 10);
+    }
+    
+    setActiveStage(initialStage);
     if (savedLevel) setActiveLevel(parseInt(savedLevel, 10));
+
+    const handleStageChanged = (e: any) => {
+      const newStage = e.detail;
+      setActiveStage(newStage);
+      localStorage.setItem('eartrain_active_stage', newStage.toString());
+      
+      setActiveLevel(prev => {
+        if (newStage === 3 && (prev < 6 || prev > 10)) {
+          localStorage.setItem('eartrain_active_level', '6');
+          return 6;
+        }
+        return prev;
+      });
+    };
+
+    window.addEventListener('stage_changed', handleStageChanged);
+    return () => {
+      window.removeEventListener('stage_changed', handleStageChanged);
+    };
   }, []);
 
   const handleStageChange = (stage: number) => {
     setActiveStage(stage);
     localStorage.setItem('eartrain_active_stage', stage.toString());
-    if (stage === 3 && (activeLevel < 6 || activeLevel > 10)) {
-      setActiveLevel(6);
-      localStorage.setItem('eartrain_active_level', '6');
-    }
+    localStorage.setItem('eartrain_preferred_stage', stage.toString());
+    setActiveLevel(prev => {
+      if (stage === 3 && (prev < 6 || prev > 10)) {
+        localStorage.setItem('eartrain_active_level', '6');
+        return 6;
+      }
+      return prev;
+    });
   };
 
   const handleLevelChange = (level: number) => {
