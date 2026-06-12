@@ -70,7 +70,7 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
     let maxNoteStr = seq[0].note;
     let maxOct = seq[0].octave;
 
-    const diatonicIndex = (n, o) => o * 7 + DIATONIC_NOTES.indexOf(n);
+    const diatonicIndex = (n: string, o: number) => o * 7 + DIATONIC_NOTES.indexOf(n);
     let minIdx = diatonicIndex(minNoteStr, minOct);
     let maxIdx = diatonicIndex(maxNoteStr, maxOct);
 
@@ -89,7 +89,7 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
       maxIdx += Math.ceil(pad / 2);
     }
 
-    const getNoteFromIdx = (idx) => {
+    const getNoteFromIdx = (idx: number) => {
       let o = Math.floor(idx / 7);
       let n = idx % 7;
       if (n < 0) { n += 7; o -= 1; }
