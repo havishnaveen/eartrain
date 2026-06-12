@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Info, X } from "lucide-react";
 import { RANKS } from "@/lib/ranks";
 
@@ -15,7 +16,7 @@ export function RankInfoModal({ customTrigger }: RankInfoModalProps) {
         {customTrigger || <Info className="w-5 h-5 text-muted-foreground hover:text-foreground transition-colors ml-2" />}
       </div>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in" onClick={() => setIsOpen(false)}>
           <div className="w-full max-w-lg bg-card border-2 border-border rounded-[2rem] shadow-2xl relative flex flex-col animate-in zoom-in-95 duration-300 max-h-[90vh]" onClick={e => e.stopPropagation()}>
             
@@ -55,7 +56,8 @@ export function RankInfoModal({ customTrigger }: RankInfoModalProps) {
             </div>
             
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

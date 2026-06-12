@@ -1,4 +1,4 @@
-import { Trophy, Flame, Gem, Shield, TrendingUp, BarChart2, Target, Sparkles, Store } from "lucide-react";
+import { Trophy, Flame, Gem, Shield, TrendingUp, BarChart2, Target, Sparkles, Store, Info } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -276,8 +276,17 @@ export function ProgressTab() {
             <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-rose-50 dark:hidden" />
             <div className="absolute inset-0 bg-gradient-to-br from-rose-950 via-red-950/60 to-orange-950/40 hidden dark:block" />
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-rose-400 dark:from-red-500/30 dark:to-orange-500/10" />
-            <div className="relative z-10 flex items-center gap-3 mb-8 text-orange-950 dark:text-white font-serif text-2xl font-bold drop-shadow-md">
-              <TrendingUp className="w-6 h-6 text-orange-500 dark:text-white" /> Overall Growth <RankInfoModal />
+            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+              <div className="flex items-center gap-3 text-orange-950 dark:text-white font-serif text-2xl font-bold drop-shadow-md">
+                <TrendingUp className="w-6 h-6 text-orange-500 dark:text-white" /> Overall Growth
+              </div>
+              <RankInfoModal 
+                customTrigger={
+                  <button className="flex items-center gap-2 px-4 py-2 rounded-xl bg-orange-100 dark:bg-orange-500/10 text-orange-600 dark:text-orange-300 font-bold border border-orange-200 dark:border-orange-500/20 hover:bg-orange-200 dark:hover:bg-orange-500/20 transition-colors shadow-sm text-sm whitespace-nowrap">
+                    <Info className="w-4 h-4" /> View Tier Info
+                  </button>
+                }
+              />
             </div>
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <Card className="p-8 text-center flex flex-col items-center border border-orange-200 dark:border-white/10 shadow-xl bg-white/60 dark:bg-black/20 backdrop-blur-md hover:bg-white/80 dark:hover:bg-black/30 transition-colors">
