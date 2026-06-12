@@ -1,4 +1,4 @@
-import { Trophy, Flame, Gem, Shield, TrendingUp, BarChart2, Target, Store, Info, Headphones } from "lucide-react";
+import { Trophy, Flame, Gem, Shield, TrendingUp, BarChart2, Target, Store, Info, Sparkles } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -443,7 +443,7 @@ export function ProgressTab() {
                         {isCurrentUser && <span className="text-[10px] uppercase tracking-wider bg-amber-500 text-white px-2 py-0.5 rounded-full">You</span>}
                         {(isCurrentUser && user?.email === 'havish.naveen@gmail.com' || lbProfile.display_name?.toLowerCase().includes('havish')) && (
                           <span className="group relative w-5 h-5 rounded-full bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.4)] border border-indigo-400/50 flex items-center justify-center text-white cursor-help">
-                            <Headphones className="w-3 h-3" />
+                            <Sparkles className="w-3 h-3" />
                             <span className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 px-2 py-1 bg-indigo-900 text-indigo-100 text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Producer</span>
                           </span>
                         )}

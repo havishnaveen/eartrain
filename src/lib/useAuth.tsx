@@ -40,6 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         let p = JSON.parse(mockProfile);
         if (p.display_name?.toLowerCase().includes('havish naveen')) {
           if (p.xp < 2562) p.xp = 2562;
+          if (p.gems < 2000) p.gems = 2000;
           
           const badgeKey = `claimedBadges_${userId}`;
           const claimedStr = localStorage.getItem(badgeKey);
@@ -85,6 +86,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (p.xp < 2562) {
           p.xp = 2562;
           supabase.from('profiles').update({ xp: 2562 }).eq('id', p.id);
+        }
+        if ((p.gems || 0) < 2000) {
+          p.gems = 2000;
+          supabase.from('profiles').update({ gems: 2000 }).eq('id', p.id);
         }
         
         const badgeKey = `claimedBadges_${userId}`;
@@ -144,6 +149,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       let p = JSON.parse(profileStr);
       if (p.display_name?.toLowerCase().includes('havish naveen')) {
         if (p.xp < 2562) p.xp = 2562;
+        if ((p.gems || 0) < 2000) p.gems = 2000;
         
         const badgeKey = `claimedBadges_${id}`;
         const claimedStr = localStorage.getItem(badgeKey);
@@ -216,6 +222,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           let p = JSON.parse(profileStr);
           if (p.display_name?.toLowerCase().includes('havish naveen')) {
             if (p.xp < 2562) p.xp = 2562;
+            if ((p.gems || 0) < 2000) p.gems = 2000;
             
             const badgeKey = `claimedBadges_${id}`;
             const claimedStr = localStorage.getItem(badgeKey);
