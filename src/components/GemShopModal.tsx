@@ -103,9 +103,9 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
 
           <div className="space-y-4">
             {/* Item: Streak Freeze */}
-            <div className="group relative p-4 rounded-2xl border-2 border-amber-200 dark:border-amber-900/30 hover:border-amber-400 dark:hover:border-amber-600/50 transition-colors bg-white dark:bg-black/20 flex flex-col gap-4">
+            <div className="group relative p-4 rounded-2xl border-2 border-orange-200 dark:border-orange-900/30 hover:border-orange-400 dark:hover:border-orange-600/50 transition-colors bg-white dark:bg-black/20 flex flex-col gap-4">
               <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-500">
+                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-900/40 text-orange-500">
                   <Shield className="w-6 h-6" />
                 </div>
                 <div className="flex-1">
@@ -119,7 +119,7 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
                 onClick={handleBuyStreakFreeze}
                 disabled={isBuying || (profile?.gems || 0) < 100}
                 className="w-full py-3 rounded-xl font-bold text-sm tracking-wide uppercase transition-all
-                  bg-amber-500 hover:bg-amber-400 text-white shadow-md disabled:opacity-50 disabled:cursor-not-allowed
+                  bg-orange-500 hover:bg-orange-400 text-white shadow-md disabled:opacity-50 disabled:cursor-not-allowed
                   flex justify-center items-center gap-2"
               >
                 <Diamond className="w-4 h-4 fill-current" /> 100

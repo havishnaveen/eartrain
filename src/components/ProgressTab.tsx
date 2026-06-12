@@ -241,7 +241,7 @@ export function ProgressTab() {
             <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-300 font-bold border border-orange-500/20">
               <Gem className="w-5 h-5" /> {profile.gems}
             </div>
-            <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-300 font-bold border border-amber-500/20">
+            <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-300 font-bold border border-orange-500/20">
               <Shield className="w-5 h-5" /> {profile.streak_freezes}
             </div>
           </div>
@@ -279,7 +279,7 @@ export function ProgressTab() {
                 <div className="text-sm text-orange-700 dark:text-white/80 font-bold uppercase mb-3">Current Streak</div>
               </div>
               <div className="bg-white/60 dark:bg-black/20 backdrop-blur-sm border border-orange-200 dark:border-white/10 rounded-2xl p-6 text-center shadow-xl">
-                <div className="text-7xl font-serif font-black text-amber-600 dark:text-white mb-4 tracking-tighter drop-shadow-md">{profile.longest_streak}</div>
+                <div className="text-7xl font-serif font-black text-orange-600 dark:text-white mb-4 tracking-tighter drop-shadow-md">{profile.longest_streak}</div>
                 <div className="text-sm text-orange-700 dark:text-white/80 font-bold uppercase mb-3">Best Streak</div>
               </div>
             </div>
@@ -293,10 +293,10 @@ export function ProgressTab() {
           </Card>
 
           {/* Overall Growth Card */}
-          <Card id="tour-overall-growth" className="p-8 relative overflow-hidden shadow-2xl border border-orange-200 dark:border-red-500/20 transition-all duration-300">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-rose-50 dark:hidden" />
-            <div className="absolute inset-0 bg-gradient-to-br from-rose-950 via-red-950/60 to-orange-950/40 hidden dark:block" />
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-rose-400 dark:from-red-500/30 dark:to-orange-500/10" />
+          <Card id="tour-overall-growth" className="p-8 relative overflow-hidden shadow-2xl border border-orange-200 dark:border-orange-500/20 transition-all duration-300">
+            <div className="absolute inset-0 bg-gradient-to-br from-orange-50 to-orange-100 dark:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-br from-orange-950 via-red-950/60 to-orange-950/40 hidden dark:block" />
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-orange-500 dark:from-orange-500/30 dark:to-orange-500/10" />
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
               <div className="flex items-center gap-3 text-orange-950 dark:text-white font-serif text-2xl font-bold drop-shadow-md">
                 <TrendingUp className="w-6 h-6 text-orange-500 dark:text-white" /> Overall Growth
@@ -319,19 +319,19 @@ export function ProgressTab() {
               </Card>
               
               <Card className="p-8 text-center flex flex-col items-center border border-orange-200 dark:border-white/10 shadow-xl bg-white/60 dark:bg-black/20 backdrop-blur-md hover:bg-white/80 dark:hover:bg-black/30 transition-colors">
-                <div className="w-16 h-16 rounded-full bg-amber-500/10 dark:bg-white/10 flex items-center justify-center mb-4 border border-amber-400/30 dark:border-white/20">
-                  <Trophy className="w-8 h-8 text-amber-500 dark:text-white" />
+                <div className="w-16 h-16 rounded-full bg-orange-400/10 dark:bg-white/10 flex items-center justify-center mb-4 border border-orange-400/30 dark:border-white/20">
+                  <Trophy className="w-8 h-8 text-orange-400 dark:text-white" />
                 </div>
                 <h3 className="text-3xl font-bold mb-1 text-orange-950 dark:text-white">{profile.xp.toLocaleString()} XP</h3>
-                <p className="text-amber-600 dark:text-white/80 font-bold uppercase text-xs">Total Experience</p>
+                <p className="text-orange-600 dark:text-white/80 font-bold uppercase text-xs">Total Experience</p>
               </Card>
 
               <Card className="p-8 text-center flex flex-col items-center border border-orange-200 dark:border-white/10 shadow-xl bg-white/60 dark:bg-black/20 backdrop-blur-md hover:bg-white/80 dark:hover:bg-black/30 transition-colors">
-                <div className="w-16 h-16 rounded-full bg-rose-500/10 dark:bg-white/10 flex items-center justify-center mb-4 border border-rose-400/30 dark:border-white/20">
-                  <Target className="w-8 h-8 text-rose-500 dark:text-white" />
+                <div className="w-16 h-16 rounded-full bg-orange-600/10 dark:bg-white/10 flex items-center justify-center mb-4 border border-orange-600/30 dark:border-white/20">
+                  <Target className="w-8 h-8 text-orange-600 dark:text-white" />
                 </div>
                 <h3 className="text-3xl font-bold mb-1 text-orange-950 dark:text-white">Level {profile.level}</h3>
-                <p className="text-rose-600 dark:text-white/80 font-bold uppercase text-xs">Current Rank</p>
+                <p className="text-orange-600 dark:text-white/80 font-bold uppercase text-xs">Current Rank</p>
               </Card>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6 relative z-10">
@@ -363,7 +363,7 @@ export function ProgressTab() {
               </button>
               <button 
                 onClick={() => setActiveGraph("exercises")} 
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeGraph === "exercises" ? 'bg-amber-500 text-white shadow-sm' : 'text-orange-900/60 dark:text-white/50 hover:text-orange-900 dark:hover:text-white'}`}
+                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${activeGraph === "exercises" ? 'bg-orange-400 text-white shadow-sm' : 'text-orange-900/60 dark:text-white/50 hover:text-orange-900 dark:hover:text-white'}`}
               >
                 Exercises
               </button>
@@ -378,8 +378,8 @@ export function ProgressTab() {
                       <stop offset="95%" stopColor="#f97316" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorEx" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#fbbf24" stopOpacity={0.3}/>
-                      <stop offset="95%" stopColor="#fbbf24" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#fb923c" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#fb923c" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fontSize: 12, fill: '#888', fontWeight: 600}} dy={10} />
@@ -391,7 +391,7 @@ export function ProgressTab() {
                   />
                   <Legend verticalAlign="top" height={36} wrapperStyle={{ fontSize: '12px', fontWeight: 'bold', color: '#888' }} />
                   <Area yAxisId="left" type="monotone" dataKey="xp" name="Total XP Gained" stroke="#f97316" strokeWidth={activeGraph === 'xp' ? 4 : 2} strokeDasharray={activeGraph === 'xp' ? "0" : "5 5"} fillOpacity={activeGraph === 'xp' ? 1 : 0.2} fill="url(#colorXp)" />
-                  <Area yAxisId="right" type="monotone" dataKey="exercises" name="Exercises Completed" stroke="#fbbf24" strokeWidth={activeGraph === 'exercises' ? 4 : 2} strokeDasharray={activeGraph === 'exercises' ? "0" : "5 5"} fillOpacity={activeGraph === 'exercises' ? 1 : 0.2} fill="url(#colorEx)" />
+                  <Area yAxisId="right" type="monotone" dataKey="exercises" name="Exercises Completed" stroke="#fb923c" strokeWidth={activeGraph === 'exercises' ? 4 : 2} strokeDasharray={activeGraph === 'exercises' ? "0" : "5 5"} fillOpacity={activeGraph === 'exercises' ? 1 : 0.2} fill="url(#colorEx)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>

@@ -35,7 +35,7 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
       <div className="w-full max-w-lg bg-card border-2 border-border rounded-[2rem] shadow-2xl relative flex flex-col animate-in zoom-in-95 duration-300 max-h-[90vh] overflow-y-auto overflow-x-hidden scrollbar-hide" onClick={e => e.stopPropagation()}>
         
         {/* Header / Avatar Section */}
-        <div className={`relative pt-12 pb-6 px-8 flex flex-col items-center text-center ${overlay.bgClass}`}>
+        <div className={`relative pt-12 pb-6 px-8 flex flex-col items-center text-center flex-shrink-0 ${overlay.bgClass}`}>
           <div className={`absolute inset-0 opacity-20 pointer-events-none ${overlay.avatarOuter}`}></div>
           <button onClick={onClose} className="absolute top-4 right-4 z-50 p-2 rounded-full text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
             <X className="w-6 h-6" />
@@ -82,12 +82,12 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
           </div>
           <h2 className={`text-3xl font-bold tracking-tight relative z-10 inline-block ${overlay.name}`}>{profile.display_name || "Anonymous"}</h2>
           {profile.display_name?.toLowerCase().includes('havish') && (
-            <div className="relative z-10 mt-2 px-3 py-1 rounded-full bg-indigo-500 text-white font-bold tracking-widest uppercase text-xs shadow-[0_0_15px_rgba(99,102,241,0.6)] border border-indigo-400/50 flex items-center gap-2">
+            <div className="relative z-10 mt-2 px-3 py-1 rounded-full bg-orange-500 text-white font-bold tracking-widest uppercase text-xs shadow-[0_0_15px_rgba(249,115,22,0.6)] border border-orange-400/50 flex items-center gap-2">
               <Sparkles className="w-4 h-4" />
               PRODUCER
             </div>
           )}
-          <p className="text-muted-foreground font-semibold mt-1 relative z-10">Level {profile.level}</p>
+          <p className="text-orange-900/60 dark:text-white/50 font-semibold mt-1 relative z-10">Level {profile.level}</p>
         </div>
         
         <div className="w-full h-px bg-border my-2" />
@@ -121,7 +121,7 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
                 </div>
                 
                 <div className="border-2 border-border rounded-2xl p-4 flex items-center gap-4 bg-card hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <Trophy className="w-8 h-8 text-amber-500 flex-shrink-0" />
+                  <Trophy className="w-8 h-8 text-orange-500 flex-shrink-0" />
                   <div className="flex flex-col">
                     <span className="text-2xl font-bold text-foreground leading-none">{profile.longest_streak}</span>
                     <span className="text-sm text-muted-foreground font-semibold mt-1">Best Streak</span>
@@ -129,7 +129,7 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
                 </div>
                 
                 <div className="border-2 border-border rounded-2xl p-4 flex items-center gap-4 bg-card hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <Star className="w-8 h-8 text-yellow-500 flex-shrink-0" />
+                  <Star className="w-8 h-8 text-orange-400 flex-shrink-0" />
                   <div className="flex flex-col">
                     <span className="text-2xl font-bold text-foreground leading-none">{profile.xp}</span>
                     <span className="text-sm text-muted-foreground font-semibold mt-1">Total XP</span>
@@ -137,7 +137,7 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
                 </div>
 
                 <div className="border-2 border-border rounded-2xl p-4 flex items-center gap-4 bg-card hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <Gem className="w-8 h-8 text-emerald-500 flex-shrink-0" />
+                  <Gem className="w-8 h-8 text-orange-500 flex-shrink-0" />
                   <div className="flex flex-col">
                     <span className="text-2xl font-bold text-foreground leading-none">{profile.gems}</span>
                     <span className="text-sm text-muted-foreground font-semibold mt-1">Gems</span>
@@ -145,7 +145,7 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
                 </div>
 
                 <div className="border-2 border-border rounded-2xl p-4 flex items-center gap-4 bg-card hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <Shield className="w-8 h-8 text-indigo-500 flex-shrink-0" />
+                  <Shield className="w-8 h-8 text-orange-600 flex-shrink-0" />
                   <div className="flex flex-col">
                     <span className="text-2xl font-bold text-foreground leading-none">{profile.streak_freezes}</span>
                     <span className="text-sm text-muted-foreground font-semibold mt-1">Freezes</span>
