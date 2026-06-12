@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/useAuth";
 import { useLocation, useNavigate } from "react-router-dom";
-import { BookOpen, Lightbulb, BarChart3, GraduationCap } from "lucide-react";
+import { BookOpen, Lightbulb, BarChart3 } from "lucide-react";
 import { motion, } from "framer-motion";
 import { StageSelector } from "../StageSelector";
 import { ExerciseList } from "../ExerciseList";
@@ -57,7 +57,7 @@ export function MobileSelectionView() {
     localStorage.setItem('eartrain_active_level', level.toString());
   };
 
-  const selectExercise = (id: string, name: string) => {
+  const selectExercise = (id: string, _name: string) => {
     navigate('/exercises/' + id);
   };
 

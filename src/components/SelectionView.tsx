@@ -105,11 +105,11 @@ export function SelectionView() {
     localStorage.setItem('eartrain_active_level', level.toString());
   };
 
-  const selectExercise = (id: string, name: string) => {
+  const selectExercise = (id: string, _name: string) => {
     navigate('/exercises/' + id);
   };
 
-  const selectLesson = (id: string, name: string) => {
+  const selectLesson = (id: string, _name: string) => {
     navigate('/lessons/' + id);
   };
 
