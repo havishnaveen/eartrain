@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, CheckCircle, XCircle, Trophy } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, Trophy, Gem } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/useAuth";
 import { toast } from "sonner";
@@ -49,6 +49,8 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
   const [feedback, setFeedback] = useState<{type: 'correct'|'incorrect', id: number} | null>(null);
   const [wasIncorrect, setWasIncorrect] = useState(false);
 
+  const [gemsEarned, setGemsEarned] = useState(0);
+
   useEffect(() => {
     // Generate 20 random questions from this stage
     let available: string[] = [];
@@ -83,11 +85,13 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
     if (correct) {
       setWasIncorrect(false);
       setScore(prev => prev + 10);
+      setGemsEarned(prev => prev + 3);
       setFeedback({ type: 'correct', id: Date.now() });
     } else {
       setWasIncorrect(true);
       setScore(prev => Math.max(0, prev - 6));
-      // Remove toast.error to satisfy "Don't show the incorrect page at all" strictly
+      setGemsEarned(prev => Math.max(0, prev - 1));
+      toast.error('Incorrect! -6 XP, -1 Gem', { icon: '❌' });
       handleNext();
     }
   };
@@ -103,14 +107,17 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
 
   const finishQuiz = () => {
     setIsFinished(true);
-    if (profile && score > 0) {
-      let profileUpdates: any = { xp: (profile.xp || 0) + score };
+    if (profile && (score > 0 || gemsEarned > 0)) {
+      let profileUpdates: any = { 
+        xp: (profile.xp || 0) + score,
+        gems: (profile.gems || 0) + gemsEarned
+      };
       
       const { updates: streakUpdates, toastMessage } = getStreakUpdates(profile, user?.id);
       profileUpdates = { ...profileUpdates, ...streakUpdates };
       
       updateProfile(profileUpdates);
-      toast.success(`+${score} XP Earned!`, { icon: '🏆' });
+      toast.success(`+${score} XP and +${gemsEarned} Gems Earned!`, { icon: '🏆' });
       
       if (toastMessage) {
         setTimeout(() => {
@@ -182,7 +189,9 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
       <div className="max-w-2xl mx-auto py-20 px-6 text-center animate-in fade-in zoom-in">
         <Trophy className="w-24 h-24 text-yellow-400 mx-auto mb-8 animate-bounce" />
         <h2 className="text-4xl font-serif font-bold mb-4">Quiz Complete!</h2>
-        <p className="text-xl text-muted-foreground mb-8">You earned <strong className="text-orange-500">{score} XP</strong> for completing the {name}.</p>
+        <p className="text-xl text-muted-foreground mb-8">
+          You earned <strong className="text-orange-500">{score} XP</strong> and <strong className="text-pink-500">{gemsEarned} Gems</strong> for completing the {name}.
+        </p>
         <Button size="lg" className="w-full sm:w-auto px-12 h-14 text-lg rounded-full bg-orange-500 hover:bg-orange-600 text-white" onClick={onExit}>
           Return to Stage {stage}
         </Button>
@@ -203,6 +212,9 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
           </div>
           <div className="px-4 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 font-bold flex items-center gap-2">
             <Trophy className="w-4 h-4" /> {score} XP
+          </div>
+          <div className="px-4 py-2 rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-500 font-bold flex items-center gap-2">
+            <Gem className="w-4 h-4" /> {gemsEarned}
           </div>
         </div>
       </div>
