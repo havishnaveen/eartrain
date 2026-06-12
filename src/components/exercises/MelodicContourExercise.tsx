@@ -136,7 +136,7 @@ export function MelodicContourExercise({ onAnswer, onNext, showHint }: MelodicCo
         setShowNext(true);
       }
     } else {
-      setIsRetry(true);
+      if (!onNext) setIsRetry(true);
       onAnswer(false);
     }
   };

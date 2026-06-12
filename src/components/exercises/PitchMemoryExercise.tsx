@@ -95,7 +95,7 @@ export function PitchMemoryExercise({ onAnswer, onNext, showHint }: PitchMemoryE
         setShowNext(true);
       }
     } else {
-      setIsRetry(true);
+      if (!onNext) setIsRetry(true);
       onAnswer(false);
     }
   };

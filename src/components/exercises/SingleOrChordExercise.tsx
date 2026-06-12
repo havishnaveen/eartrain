@@ -84,7 +84,7 @@ export function SingleOrChordExercise({ onAnswer, onNext, showHint }: SingleOrCh
         setShowNext(true);
       }
     } else {
-      setIsRetry(true);
+      if (!onNext) setIsRetry(true);
       onAnswer(false);
     }
   };

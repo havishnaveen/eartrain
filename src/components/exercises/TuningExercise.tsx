@@ -79,7 +79,7 @@ export function TuningExercise({ onAnswer, onNext, showHint }: TuningExercisePro
         setShowNext(true);
       }
     } else {
-      setIsRetry(true);
+      if (!onNext) setIsRetry(true);
       onAnswer(false);
     }
   };

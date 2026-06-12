@@ -63,7 +63,7 @@ export function ChordInversionsExercise({ onAnswer, showHint , onNext}: any) {
       onAnswer(true);
       if (!onNext) setShowNext(true);
     } else {
-      setIsRetry(true);
+      if (!onNext) setIsRetry(true);
       onAnswer(false);
     }
   };

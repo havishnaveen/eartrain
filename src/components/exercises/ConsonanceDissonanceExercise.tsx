@@ -93,7 +93,7 @@ export function ConsonanceDissonanceExercise({ onAnswer, onNext, showHint }: Con
         setShowNext(true);
       }
     } else {
-      setIsRetry(true);
+      if (!onNext) setIsRetry(true);
       onAnswer(false);
     }
   };
