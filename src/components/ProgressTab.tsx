@@ -421,13 +421,13 @@ export function ProgressTab() {
                 <div 
                   key={lbProfile.id + idx} 
                   onClick={() => setSelectedProfile(isCurrentUser ? profile : lbProfile)}
-                  className={`flex items-center justify-between p-4 rounded-2xl border transition-all cursor-pointer ${isCurrentUser ? 'bg-amber-100/50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/30 shadow-md scale-[1.02]' : 'bg-white/40 dark:bg-black/20 border-orange-200 dark:border-white/5 hover:bg-white/60 dark:hover:bg-black/30'}`}
+                  className={`flex items-center p-4 rounded-2xl border transition-all cursor-pointer ${isCurrentUser ? 'bg-amber-100/50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/30 shadow-md scale-[1.02]' : 'bg-white/40 dark:bg-black/20 border-orange-200 dark:border-white/5 hover:bg-white/60 dark:hover:bg-black/30'}`}
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-4 flex-1">
                     <div className="font-black text-lg text-orange-800/50 dark:text-white/30 w-6 text-center">
                       #{idx + 1}
                     </div>
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm border ${lbOverlay.bgClass} ${lbOverlay.border} ${lbOverlay.avatarOuter}`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-sm border flex-shrink-0 ${lbOverlay.bgClass} ${lbOverlay.border} ${lbOverlay.avatarOuter}`}>
                       {(() => {
                         const pic = lbProfile.avatar_url || (lbProfile.id === profile?.id ? profilePic : null);
                         if (pic) return <img src={pic} alt="Profile" className={`w-full h-full object-cover rounded-xl ${lbOverlay.avatarInner}`} />;
@@ -437,19 +437,22 @@ export function ProgressTab() {
                     <div>
                       <div className={`font-bold text-base flex flex-wrap items-center gap-2 ${lbOverlay.name}`}>
                         {lbProfile.display_name || 'Anonymous'}
-                        
-                        {getTitleName(lbProfile.id) && (
-                          <span className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-current font-black opacity-80 ${lbOverlay.name}`}>
-                            {getTitleName(lbProfile.id)}
-                          </span>
-                        )}
-
-                        {isCurrentUser && <span className="text-[10px] uppercase tracking-wider bg-amber-500 text-white px-2 py-0.5 rounded-full">You</span>}
                       </div>
                       <div className="text-xs font-semibold text-orange-700/60 dark:text-white/50">{rankData.name} • Lvl {lbProfile.level}</div>
                     </div>
                   </div>
-                  <div className="font-bold text-orange-900 dark:text-white tabular-nums tracking-tight">
+
+                  <div className="flex items-center gap-2 px-3 flex-shrink-0">
+                    {getTitleName(lbProfile.id) && (
+                      <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border-2 border-current font-black opacity-80 ${lbOverlay.name}`}>
+                        {getTitleName(lbProfile.id)}
+                      </span>
+                    )}
+
+                    {isCurrentUser && <span className="text-[10px] font-black uppercase tracking-widest bg-amber-500 text-white px-2 py-0.5 rounded-full shadow-sm">You</span>}
+                  </div>
+
+                  <div className="font-bold text-orange-900 dark:text-white tabular-nums tracking-tight min-w-[80px] text-right flex-shrink-0">
                     {lbProfile.xp.toLocaleString()} <span className="text-orange-500/60 dark:text-white/40 text-xs">XP</span>
                   </div>
                 </div>
