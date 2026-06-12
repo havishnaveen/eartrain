@@ -84,8 +84,8 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
       setFeedback({ type: 'correct', id: Date.now() });
     } else {
       setScore(prev => Math.max(0, prev - 6));
-      setFeedback({ type: 'incorrect', id: Date.now() });
-      
+      toast.error('Incorrect! -6 XP');
+      handleNext();
     }
   };
 
