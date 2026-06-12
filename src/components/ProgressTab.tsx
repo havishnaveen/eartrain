@@ -364,7 +364,7 @@ export function ProgressTab() {
             </div>
             <div className="relative z-10 h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={getGraphData()} margin={{ top: 5, right: 0, left: -20, bottom: 0 }}>
+                <AreaChart data={getGraphData()} margin={{ top: 5, right: 0, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorXp" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#f97316" stopOpacity={0.3}/>
@@ -376,7 +376,7 @@ export function ProgressTab() {
                     </linearGradient>
                   </defs>
                   <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fontSize: 12, fill: '#888', fontWeight: 600}} dy={10} />
-                  <YAxis yAxisId="left" axisLine={false} tickLine={false} tick={{fontSize: 12, fill: '#888', fontWeight: 600}} dx={-10} />
+                  <YAxis yAxisId="left" axisLine={false} tickLine={false} tick={{fontSize: 12, fill: '#888', fontWeight: 600}} dx={0} />
                   <YAxis yAxisId="right" orientation="right" axisLine={false} tickLine={false} tick={{fontSize: 12, fill: '#888', fontWeight: 600}} dx={10} />
                   <Tooltip 
                     contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: 'none', borderRadius: '8px', color: '#fff', fontWeight: 'bold' }}
