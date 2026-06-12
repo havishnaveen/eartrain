@@ -219,7 +219,7 @@ export function ProgressTab() {
                     {profile.display_name || "User"}
                   </div>
                   {getTitleName(user.id) && (
-                    <div className={`text-sm px-3 py-1 rounded-full border bg-black/5 dark:bg-white/5 font-bold ${currentUserOverlay.name} ${currentUserOverlay.border}`}>
+                    <div className={`text-xs uppercase tracking-widest px-2.5 py-0.5 rounded-md border-2 border-current font-black opacity-80 ${currentUserOverlay.name}`}>
                       {getTitleName(user.id)}
                     </div>
                   )}
@@ -435,7 +435,7 @@ export function ProgressTab() {
                         {lbProfile.display_name || 'Anonymous'}
                         
                         {getTitleName(lbProfile.id) && (
-                          <span className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border bg-black/5 dark:bg-white/5 ${lbOverlay.name} ${lbOverlay.border}`}>
+                          <span className={`text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-current font-black opacity-80 ${lbOverlay.name}`}>
                             {getTitleName(lbProfile.id)}
                           </span>
                         )}
