@@ -4,6 +4,7 @@ import { ArrowLeft, CheckCircle, XCircle, Trophy } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/useAuth";
 import { toast } from "sonner";
+import { getStreakUpdates } from "@/lib/streak";
 
 // Import all exercises
 import { NoteDirectionExercise } from "./exercises/NoteDirectionExercise";
@@ -40,7 +41,7 @@ type StageQuizExerciseProps = {
 };
 
 export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerciseProps) {
-  const { updateProfile, profile } = useAuth();
+  const { updateProfile, profile, user } = useAuth();
   const [questions, setQuestions] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -100,8 +101,19 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
   const finishQuiz = () => {
     setIsFinished(true);
     if (profile && score > 0) {
-      updateProfile({ xp: (profile.xp || 0) + score });
+      let profileUpdates: any = { xp: (profile.xp || 0) + score };
+      
+      const { updates: streakUpdates, toastMessage } = getStreakUpdates(profile, user?.id);
+      profileUpdates = { ...profileUpdates, ...streakUpdates };
+      
+      updateProfile(profileUpdates);
       toast.success(`+${score} XP Earned!`, { icon: '🏆' });
+      
+      if (toastMessage) {
+        setTimeout(() => {
+          toast.success(toastMessage);
+        }, 1500);
+      }
     }
     
     // Save quiz stats

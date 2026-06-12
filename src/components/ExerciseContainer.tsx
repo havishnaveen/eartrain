@@ -7,6 +7,7 @@ import { stopAllAudio, initAudio, preloadAllNotes } from "@/lib/audio";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/useAuth";
+import { getStreakUpdates } from "@/lib/streak";
 
 export type ExerciseContainerProps = {
   id: string;
@@ -90,60 +91,18 @@ export function ExerciseContainer({ id, name, stage, onExit, children }: Exercis
       const earnedReward = !failedCurrentAttempt;
       
       if (profile) {
-        const now = new Date();
-        const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-        
-        let newStreak = profile.current_streak;
-        let newLongest = profile.longest_streak;
-        let lastDate = profile.last_practice_date;
         let profileUpdates: Partial<typeof profile> = {};
         
         setIsTransitioning(true);
         setTimeout(() => setIsTransitioning(false), 500);
 
-        const localStreakKey = `eartrain_last_streak_date_${user?.id || "guest"}`;
-        const localLastStreakDate = localStorage.getItem(localStreakKey);
-
-        if (user && lastDate !== today && localLastStreakDate !== today) {
-          localStorage.setItem(localStreakKey, today);
-          let streakUpdated = false;
-          let freezesUsed = 0;
-          
-          if (lastDate) {
-            const todayD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const lastDParts = lastDate.split('-').map(Number);
-            const lastD = new Date(lastDParts[0], lastDParts[1] - 1, lastDParts[2]);
-            const diffTime = Math.abs(todayD.getTime() - lastD.getTime());
-            const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)); 
-            
-            if (diffDays === 1) {
-              newStreak += 1;
-              streakUpdated = true;
-            } else if (diffDays > 1 && (profile.streak_freezes || 0) >= diffDays - 1) {
-              newStreak += 1;
-              streakUpdated = true;
-              freezesUsed = diffDays - 1;
-            } else if (diffDays > 0) {
-              newStreak = 1;
-              streakUpdated = true;
-            }
-          } else {
-            newStreak = 1;
-            streakUpdated = true;
-          }
-          
-          if (newStreak > newLongest) newLongest = newStreak;
-          
-          if (streakUpdated && newStreak > 1 && freezesUsed === 0) {
-            toast.success(`Streak increased to ${newStreak} days!`);
-          } else if (freezesUsed > 0) {
-            toast.success(`${freezesUsed} Streak Freeze${freezesUsed > 1 ? 's' : ''} used! You're now on a ${newStreak} day streak! ❄️`);
-            profileUpdates.streak_freezes = (profile.streak_freezes || 0) - freezesUsed;
-          }
-          
-          profileUpdates.current_streak = newStreak;
-          profileUpdates.longest_streak = newLongest;
-          profileUpdates.last_practice_date = today;
+        const { updates: streakUpdates, toastMessage } = getStreakUpdates(profile, user?.id);
+        profileUpdates = { ...profileUpdates, ...streakUpdates };
+        
+        if (toastMessage) {
+          setTimeout(() => {
+            toast.success(toastMessage);
+          }, 500);
         }
 
         if (earnedReward && mode === "performance") {
