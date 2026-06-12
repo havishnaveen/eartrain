@@ -3,10 +3,10 @@ import { useState, useRef } from "react";
 import { PianoKeyboard } from "./PianoKeyboard";
 import { Button } from "@/components/ui/button";
 import { Play, Check, X, ChevronRight } from "lucide-react";
-import { playSequenceWithUI, SequenceEvent, stopAllAudio } from "@/lib/audio";
+import { playSequenceWithUI, SequenceEvent } from "@/lib/audio";
 import { Link } from "react-router-dom";
 
-export function ConsonanceDissonanceLesson() {
+export function ConsonanceDissonanceLesson(_props: any) {
   const [activeNotes, setActiveNotes] = useState<string[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
   
