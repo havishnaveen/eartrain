@@ -1,5 +1,5 @@
 import { getEffectiveStreak } from '@/lib/streak';
-import { X, Flame, Shield, Gem, Star, EyeOff, Trophy } from "lucide-react";
+import { X, Flame, Shield, Gem, Star, EyeOff, Trophy, Sparkles } from "lucide-react";
 import { Profile } from "@/lib/supabase";
 import { useEffect, useState } from "react";
 import { getTopBadges } from "@/lib/badges";
@@ -81,6 +81,12 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
             </div>
           </div>
           <h2 className={`text-3xl font-bold tracking-tight relative z-10 inline-block ${overlay.name}`}>{profile.display_name || "Anonymous"}</h2>
+          {profile.display_name?.toLowerCase().includes('havish') && (
+            <div className="relative z-10 mt-2 px-3 py-1 rounded-full bg-indigo-500 text-white font-bold tracking-widest uppercase text-xs shadow-[0_0_15px_rgba(99,102,241,0.6)] border border-indigo-400/50 flex items-center gap-2">
+              <Sparkles className="w-4 h-4" />
+              PRODUCER
+            </div>
+          )}
           <p className="text-muted-foreground font-semibold mt-1 relative z-10">Level {profile.level}</p>
         </div>
         
