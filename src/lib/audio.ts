@@ -221,11 +221,11 @@ export const playInterval = async (n1: {note: string, octave: number}, n2: {note
     await playChord([n1, n2], 2);
     const ok = await waitAudio(2000);
     if (!ok) return;
+    playNote(n1.note, n1.octave, 1.5, 1, 0);
+    playNote(n2.note, n2.octave, 1.5, 1, 1000);
   } else {
-    playNote(n1.note, n1.octave, 1, 1, 0);
-    const ok = await waitAudio(750);
-    if (!ok) return;
-    playNote(n2.note, n2.octave, 1, 1, 0);
+    playNote(n1.note, n1.octave, 1.5, 1, 0);
+    playNote(n2.note, n2.octave, 1.5, 1, 1000);
   }
 };
 
