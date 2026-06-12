@@ -10,6 +10,7 @@ import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
 import { AuthModal } from "./AuthModal";
 import { GemShopModal } from "./GemShopModal";
 import { PublicProfileModal } from "./PublicProfileModal";
+import { RankInfoModal } from "./RankInfoModal";
 
 import { useState, useEffect } from "react";
 
@@ -276,7 +277,7 @@ export function ProgressTab() {
             <div className="absolute inset-0 bg-gradient-to-br from-rose-950 via-red-950/60 to-orange-950/40 hidden dark:block" />
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-rose-400 dark:from-red-500/30 dark:to-orange-500/10" />
             <div className="relative z-10 flex items-center gap-3 mb-8 text-orange-950 dark:text-white font-serif text-2xl font-bold drop-shadow-md">
-              <TrendingUp className="w-6 h-6 text-orange-500 dark:text-white" /> Overall Growth
+              <TrendingUp className="w-6 h-6 text-orange-500 dark:text-white" /> Overall Growth <RankInfoModal />
             </div>
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <Card className="p-8 text-center flex flex-col items-center border border-orange-200 dark:border-white/10 shadow-xl bg-white/60 dark:bg-black/20 backdrop-blur-md hover:bg-white/80 dark:hover:bg-black/30 transition-colors">
