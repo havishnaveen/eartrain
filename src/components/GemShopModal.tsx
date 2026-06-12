@@ -1,11 +1,49 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "@/lib/useAuth";
 import { toast } from "sonner";
-import { X, Shield, Diamond, Store } from "lucide-react";
+import { X, Shield, Diamond, Store, Tag } from "lucide-react";
+import { PROFILE_TITLES } from "@/lib/titles";
 
 export function GemShopModal({ onClose }: { onClose: () => void }) {
-  const { profile, updateProfile } = useAuth();
+  const { profile, updateProfile, user } = useAuth();
   const [isBuying, setIsBuying] = useState(false);
+  const [unlockedTitles, setUnlockedTitles] = useState<string[]>([]);
+  const [activeTitle, setActiveTitle] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (user?.id) {
+      const titles = JSON.parse(localStorage.getItem(`eartrain_unlocked_titles_${user.id}`) || '[]');
+      setUnlockedTitles(titles);
+      const active = localStorage.getItem(`eartrain_active_title_${user.id}`);
+      setActiveTitle(active);
+    }
+  }, [user?.id]);
+
+  const handleBuyTitle = async (id: string, price: number) => {
+    if (!profile || !user?.id) return;
+    if (profile.gems < price) {
+      toast.error("Not enough gems!");
+      return;
+    }
+    
+    setIsBuying(true);
+    await updateProfile({ gems: profile.gems - price });
+    
+    const newUnlocked = [...unlockedTitles, id];
+    setUnlockedTitles(newUnlocked);
+    localStorage.setItem(`eartrain_unlocked_titles_${user.id}`, JSON.stringify(newUnlocked));
+    
+    setIsBuying(false);
+    toast.success("Title purchased!");
+  };
+
+  const handleEquipTitle = (id: string) => {
+    if (!user?.id) return;
+    setActiveTitle(id);
+    localStorage.setItem(`eartrain_active_title_${user.id}`, id);
+    toast.success("Title equipped!");
+    window.dispatchEvent(new Event('titleUpdate'));
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -88,7 +126,53 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
               </button>
             </div>
             
-            {/* Future items can be added here */}
+            <div className="pt-4 pb-2">
+              <h3 className="font-bold text-xl text-orange-900 dark:text-orange-200 uppercase tracking-wide flex items-center gap-2">
+                <Tag className="w-5 h-5" /> Profile Titles
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1 mb-4">
+                Show off your dedication. Titles scale with your design tier!
+              </p>
+              
+              <div className="grid gap-3">
+                {PROFILE_TITLES.map(title => {
+                  const isUnlocked = unlockedTitles.includes(title.id);
+                  const isActive = activeTitle === title.id;
+                  return (
+                    <div key={title.id} className={`p-3 rounded-xl border-2 transition-colors flex items-center justify-between gap-4 ${
+                      isActive 
+                        ? "border-orange-500 bg-orange-50 dark:bg-orange-900/20" 
+                        : isUnlocked 
+                          ? "border-orange-200 dark:border-orange-900/50 bg-white dark:bg-black/20" 
+                          : "border-border bg-card/50 opacity-80"
+                    }`}>
+                      <span className="font-bold text-base truncate flex-1">{title.name}</span>
+                      
+                      {isActive ? (
+                        <button className="px-4 py-2 rounded-lg font-bold text-xs uppercase bg-orange-500 text-white" disabled>
+                          Equipped
+                        </button>
+                      ) : isUnlocked ? (
+                        <button 
+                          onClick={() => handleEquipTitle(title.id)}
+                          className="px-4 py-2 rounded-lg font-bold text-xs uppercase bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400 hover:bg-orange-200 dark:hover:bg-orange-900/60 transition-colors"
+                        >
+                          Equip
+                        </button>
+                      ) : (
+                        <button 
+                          onClick={() => handleBuyTitle(title.id, title.price)}
+                          disabled={isBuying || (profile?.gems || 0) < title.price}
+                          className="px-4 py-2 rounded-lg font-bold text-xs uppercase bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors disabled:opacity-50 flex items-center gap-1"
+                        >
+                          <Diamond className="w-3 h-3 fill-current" /> {title.price}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

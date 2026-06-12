@@ -73,7 +73,7 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
   }, [stage]);
 
   useEffect(() => {
-    if (feedback?.type === 'correct') {
+    if (feedback) {
       const timer = setTimeout(() => {
         handleNext();
       }, 1500);
@@ -90,9 +90,8 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
     } else {
       setWasIncorrect(true);
       setScore(prev => Math.max(0, prev - 6));
-      setGemsEarned(prev => Math.max(0, prev - 1));
-      toast.error('Incorrect! -6 XP, -1 Gem', { icon: '❌' });
-      handleNext();
+      setGemsEarned(prev => prev - 1); // Can be negative during quiz
+      setFeedback({ type: 'incorrect', id: Date.now() });
     }
   };
 
@@ -107,17 +106,18 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
 
   const finishQuiz = () => {
     setIsFinished(true);
-    if (profile && (score > 0 || gemsEarned > 0)) {
+    const finalGems = Math.max(0, gemsEarned);
+    if (profile && (score > 0 || finalGems > 0)) {
       let profileUpdates: any = { 
         xp: (profile.xp || 0) + score,
-        gems: (profile.gems || 0) + gemsEarned
+        gems: (profile.gems || 0) + finalGems
       };
       
       const { updates: streakUpdates, toastMessage } = getStreakUpdates(profile, user?.id);
       profileUpdates = { ...profileUpdates, ...streakUpdates };
       
       updateProfile(profileUpdates);
-      toast.success(`+${score} XP and +${gemsEarned} Gems Earned!`, { icon: '🏆' });
+      toast.success(`+${score} XP and +${finalGems} Gems Earned!`, { icon: '🏆' });
       
       if (toastMessage) {
         setTimeout(() => {
@@ -190,7 +190,7 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
         <Trophy className="w-24 h-24 text-yellow-400 mx-auto mb-8 animate-bounce" />
         <h2 className="text-4xl font-serif font-bold mb-4">Quiz Complete!</h2>
         <p className="text-xl text-muted-foreground mb-8">
-          You earned <strong className="text-orange-500">{score} XP</strong> and <strong className="text-pink-500">{gemsEarned} Gems</strong> for completing the {name}.
+          You earned <strong className="text-orange-500">{score} XP</strong> and <strong className="text-pink-500">{Math.max(0, gemsEarned)} Gems</strong> for completing the {name}.
         </p>
         <Button size="lg" className="w-full sm:w-auto px-12 h-14 text-lg rounded-full bg-orange-500 hover:bg-orange-600 text-white" onClick={onExit}>
           Return to Stage {stage}
@@ -234,11 +234,6 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
             {/* Prevent answering twice if feedback is showing */}
             {feedback && (
                 <div className="absolute inset-0 z-[40] bg-transparent cursor-not-allowed flex flex-col items-center justify-end pb-12">
-                   {feedback.type === 'incorrect' && (
-                       <Button size="lg" className="quiz-continue-btn text-xl px-8 py-6 bg-red-500 hover:bg-red-600 text-white font-bold rounded-2xl shadow-xl shadow-red-500/20 pointer-events-auto" onClick={handleNext}>
-                           Continue
-                       </Button>
-                   )}
                 </div>
             )}
           </motion.div>

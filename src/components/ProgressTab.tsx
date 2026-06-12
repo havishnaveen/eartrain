@@ -1,4 +1,4 @@
-import { Trophy, Flame, Gem, Shield, TrendingUp, BarChart2, Target, Sparkles, Store, Info } from "lucide-react";
+import { Trophy, Flame, Gem, Shield, TrendingUp, BarChart2, Target, Store, Info, Headphones } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend } from "recharts";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/useAuth";
 import { supabase, type Profile } from "@/lib/supabase";
 import { motion } from "framer-motion";
 import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
+import { PROFILE_TITLES } from "@/lib/titles";
 
 import { AuthModal } from "./AuthModal";
 import { GemShopModal } from "./GemShopModal";
@@ -21,11 +22,20 @@ export function ProgressTab() {
   const [selectedProfile, setSelectedProfile] = useState<Profile | null>(null);
   const [timeRange, setTimeRange] = useState<"7d"|"30d"|"60d"|"90d"|"1y"|"all">("7d");
   const [activeGraph, setActiveGraph] = useState<"xp" | "exercises">("xp");
+  const [, setUpdateTrigger] = useState(0);
 
+  useEffect(() => {
+    const handleUpdate = () => setUpdateTrigger(prev => prev + 1);
+    window.addEventListener('titleUpdate', handleUpdate);
+    return () => window.removeEventListener('titleUpdate', handleUpdate);
+  }, []);
 
-
-
-
+  const getTitleName = (userId: string) => {
+    const activeId = localStorage.getItem(`eartrain_active_title_${userId}`);
+    if (!activeId) return null;
+    const t = PROFILE_TITLES.find(t => t.id === activeId);
+    return t ? t.name : null;
+  };
   const getGraphData = () => {
     const data = [];
     let days = timeRange === "7d" ? 7 : timeRange === "30d" ? 30 : timeRange === "60d" ? 60 : timeRange === "90d" ? 90 : timeRange === "1y" ? 365 : 730;
@@ -204,8 +214,15 @@ export function ProgressTab() {
                 )}
               </div>
               <div className="flex flex-col justify-center">
-                <div className={`text-2xl font-black tracking-tight mb-0.5 ${currentUserOverlay.name}`}>
-                  {profile.display_name || "User"}
+                <div className="flex items-center gap-3 mb-0.5">
+                  <div className={`text-2xl font-black tracking-tight ${currentUserOverlay.name}`}>
+                    {profile.display_name || "User"}
+                  </div>
+                  {getTitleName(user.id) && (
+                    <div className={`text-sm px-3 py-1 rounded-full border bg-black/5 dark:bg-white/5 font-bold ${currentUserOverlay.name} ${currentUserOverlay.border}`}>
+                      {getTitleName(user.id)}
+                    </div>
+                  )}
                 </div>
                 <div className="text-sm font-bold mb-1 uppercase tracking-widest text-foreground/60">
                   <span className={`inline-block ${currentUserOverlay.name}`}>{currentRank.name} Rank</span>
@@ -414,12 +431,20 @@ export function ProgressTab() {
                       })()}
                     </div>
                     <div>
-                      <div className={`font-bold text-base ${lbOverlay.name}`}>
+                      <div className={`font-bold text-base flex flex-wrap items-center gap-2 ${lbOverlay.name}`}>
                         {lbProfile.display_name || 'Anonymous'}
-                        {isCurrentUser && <span className="ml-2 text-[10px] uppercase tracking-wider bg-amber-500 text-white px-2 py-0.5 rounded-full">You</span>}
+                        
+                        {getTitleName(lbProfile.id) && (
+                          <span className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border bg-black/5 dark:bg-white/5 ${lbOverlay.name} ${lbOverlay.border}`}>
+                            {getTitleName(lbProfile.id)}
+                          </span>
+                        )}
+
+                        {isCurrentUser && <span className="text-[10px] uppercase tracking-wider bg-amber-500 text-white px-2 py-0.5 rounded-full">You</span>}
                         {(isCurrentUser && user?.email === 'havish.naveen@gmail.com' || lbProfile.display_name?.toLowerCase().includes('havish')) && (
-                          <span className="ml-2 text-[10px] uppercase tracking-wider bg-indigo-500 text-white px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.4)] border border-indigo-400/50 flex items-center gap-1 inline-flex">
-                            <Sparkles className="w-3 h-3" /> Producer
+                          <span className="group relative w-5 h-5 rounded-full bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.4)] border border-indigo-400/50 flex items-center justify-center text-white cursor-help">
+                            <Headphones className="w-3 h-3" />
+                            <span className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 px-2 py-1 bg-indigo-900 text-indigo-100 text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">Producer</span>
                           </span>
                         )}
                       </div>
