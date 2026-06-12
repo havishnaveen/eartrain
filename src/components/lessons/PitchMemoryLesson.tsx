@@ -101,11 +101,11 @@ export function PitchMemoryLesson(_props: any) {
         
         <Button 
           variant="outline" 
-          className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-sky-200 dark:border-sky-900 hover:bg-sky-50 dark:hover:bg-sky-900/20"
+          className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-amber-200 dark:border-amber-900 hover:bg-amber-50 dark:hover:bg-amber-900/20"
           onClick={playDemo2}
           disabled={isPlaying}
         >
-          <div className="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-sky-600 dark:text-sky-400">
+          <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400">
             <Play className="w-6 h-6 ml-1" />
           </div>
           <span className="font-bold text-lg">Audio Demo: Different Note</span>
@@ -132,7 +132,7 @@ export function PitchMemoryLesson(_props: any) {
               size="lg"
               variant="outline"
               disabled={isPlaying}
-              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetDirection.current === 'Same' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDirection.current === 'Same' ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-orange-500'}`}
+              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetDirection.current === 'Same' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDirection.current === 'Same' ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-orange-500'}`}
               onClick={() => handleGuess("Same")}
             >
               Same
@@ -141,7 +141,7 @@ export function PitchMemoryLesson(_props: any) {
               size="lg"
               variant="outline"
               disabled={isPlaying}
-              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetDirection.current === 'Different' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDirection.current === 'Different' ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-sky-500'}`}
+              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetDirection.current === 'Different' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDirection.current === 'Different' ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-amber-500'}`}
               onClick={() => handleGuess("Different")}
             >
               Different
@@ -150,7 +150,7 @@ export function PitchMemoryLesson(_props: any) {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you guessed {targetDirection.current === "Same" ? "Different" : "Same"}, try listening again and comparing the notes.</p>
            </div>

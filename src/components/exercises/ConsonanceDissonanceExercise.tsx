@@ -115,7 +115,7 @@ export function ConsonanceDissonanceExercise({ onAnswer, onNext, showHint }: Con
       )}
 
       {showHint && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Dissonant intervals sound like they "want to resolve" or move to another note. Consonant intervals sound stable and relaxed.
         </p>
       )}

@@ -70,7 +70,7 @@ export function ExactNoteExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Try to develop absolute pitch or relative pitch by keeping a reference note in your head. A4 is 440Hz, a very common tuning standard. Middle C is C4.
         </p>
       )}

@@ -77,7 +77,7 @@ export function SeventhChordsExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Major 7th = jazzy/dreamy. Minor 7th = warm/soulful. Dominant 7th = bluesy/wants to resolve. Diminished 7th = very tense/symmetrical.
         </p>
       )}

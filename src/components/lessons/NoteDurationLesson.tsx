@@ -173,11 +173,11 @@ export function NoteDurationLesson({ extended = false }: { extended?: boolean })
 
             <Button 
               variant="outline" 
-              className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-sky-200 dark:border-sky-900 hover:bg-sky-50 dark:hover:bg-sky-900/20"
+              className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-amber-200 dark:border-amber-900 hover:bg-amber-50 dark:hover:bg-amber-900/20"
               onClick={() => playDemo(4)}
               disabled={isPlaying}
             >
-              <div className="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-sky-600 dark:text-sky-400">
+              <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400">
                 <Play className="w-6 h-6 ml-1" />
               </div>
               <span className="font-bold text-lg text-center">Whole Note<br/><span className="text-sm font-normal text-stone-500">(4 Beats)</span></span>
@@ -199,11 +199,11 @@ export function NoteDurationLesson({ extended = false }: { extended?: boolean })
             
             <Button 
               variant="outline" 
-              className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-sky-200 dark:border-sky-900 hover:bg-sky-50 dark:hover:bg-sky-900/20"
+              className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-amber-200 dark:border-amber-900 hover:bg-amber-50 dark:hover:bg-amber-900/20"
               onClick={() => playDemo(0.25)}
               disabled={isPlaying}
             >
-              <div className="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/50 flex items-center justify-center text-sky-600 dark:text-sky-400">
+              <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400">
                 <Play className="w-6 h-6 ml-1" />
               </div>
               <span className="font-bold text-lg text-center">Sixteenth Notes<br/><span className="text-sm font-normal text-stone-500">(4 per Beat)</span></span>
@@ -234,21 +234,21 @@ export function NoteDurationLesson({ extended = false }: { extended?: boolean })
               <>
                 <Button 
                   size="lg" variant="outline" disabled={isPlaying}
-                  className={`flex-1 sm:flex-none sm:w-28 border-2 ${quizStatus === 'correct' && targetDuration.current === 1 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 1 ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-orange-500'}`}
+                  className={`flex-1 sm:flex-none sm:w-28 border-2 ${quizStatus === 'correct' && targetDuration.current === 1 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 1 ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-orange-500'}`}
                   onClick={() => handleGuess(1)}
                 >
                   Quarter
                 </Button>
                 <Button 
                   size="lg" variant="outline" disabled={isPlaying}
-                  className={`flex-1 sm:flex-none sm:w-28 border-2 ${quizStatus === 'correct' && targetDuration.current === 2 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 2 ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-emerald-500'}`}
+                  className={`flex-1 sm:flex-none sm:w-28 border-2 ${quizStatus === 'correct' && targetDuration.current === 2 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 2 ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-emerald-500'}`}
                   onClick={() => handleGuess(2)}
                 >
                   Half
                 </Button>
                 <Button 
                   size="lg" variant="outline" disabled={isPlaying}
-                  className={`flex-1 sm:flex-none sm:w-28 border-2 ${quizStatus === 'correct' && targetDuration.current === 4 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 4 ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-sky-500'}`}
+                  className={`flex-1 sm:flex-none sm:w-28 border-2 ${quizStatus === 'correct' && targetDuration.current === 4 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 4 ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-amber-500'}`}
                   onClick={() => handleGuess(4)}
                 >
                   Whole
@@ -258,14 +258,14 @@ export function NoteDurationLesson({ extended = false }: { extended?: boolean })
               <>
                 <Button 
                   size="lg" variant="outline" disabled={isPlaying}
-                  className={`flex-1 sm:flex-none sm:w-32 border-2 ${quizStatus === 'correct' && targetDuration.current === 0.5 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 0.5 ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-orange-500'}`}
+                  className={`flex-1 sm:flex-none sm:w-32 border-2 ${quizStatus === 'correct' && targetDuration.current === 0.5 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 0.5 ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-orange-500'}`}
                   onClick={() => handleGuess(0.5)}
                 >
                   Eighths
                 </Button>
                 <Button 
                   size="lg" variant="outline" disabled={isPlaying}
-                  className={`flex-1 sm:flex-none sm:w-32 border-2 ${quizStatus === 'correct' && targetDuration.current === 0.25 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 0.25 ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-sky-500'}`}
+                  className={`flex-1 sm:flex-none sm:w-32 border-2 ${quizStatus === 'correct' && targetDuration.current === 0.25 ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetDuration.current === 0.25 ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-amber-500'}`}
                   onClick={() => handleGuess(0.25)}
                 >
                   Sixteenths
@@ -276,7 +276,7 @@ export function NoteDurationLesson({ extended = false }: { extended?: boolean })
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">
                {extended 

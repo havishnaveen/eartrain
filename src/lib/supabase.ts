@@ -20,4 +20,5 @@ export type Profile = {
   avatar_url?: string | null
   is_public?: boolean
   is_email_verified?: boolean
+  active_title?: string | null
 }

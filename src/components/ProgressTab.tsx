@@ -30,8 +30,11 @@ export function ProgressTab() {
     return () => window.removeEventListener('titleUpdate', handleUpdate);
   }, []);
 
-  const getTitleName = (userId: string) => {
-    const activeId = localStorage.getItem(`eartrain_active_title_${userId}`);
+  const getTitleName = (userId: string, profileActiveTitle?: string | null) => {
+    let activeId = profileActiveTitle;
+    if (user && userId === user.id) {
+       activeId = localStorage.getItem(`eartrain_active_title_${userId}`) || profileActiveTitle;
+    }
     if (!activeId) return null;
     const t = PROFILE_TITLES.find(t => t.id === activeId);
     return t ? t.name : null;
@@ -222,10 +225,10 @@ export function ProgressTab() {
             </div>
           </div>
           
-          {getTitleName(user.id) && (
+          {getTitleName(user.id, profile.active_title) && (
             <div className="flex-1 flex justify-center w-full md:w-auto my-4 md:my-0 px-2 lg:px-6">
               <div className={`w-full max-w-sm px-4 lg:px-8 py-3 rounded-2xl border-4 text-sm lg:text-lg font-black tracking-[0.2em] uppercase shadow-2xl flex items-center justify-center text-center backdrop-blur-sm ${currentUserOverlay.bgClass} ${currentUserOverlay.name} ${currentUserOverlay.border}`}>
-                <span className="relative z-10 drop-shadow-md">{getTitleName(user.id)}</span>
+                <span className="relative z-10 drop-shadow-md">{getTitleName(user.id, profile.active_title)}</span>
               </div>
             </div>
           )}
@@ -436,9 +439,9 @@ export function ProgressTab() {
                   </div>
 
                   <div className="flex items-center gap-2 px-3 flex-shrink-0">
-                    {getTitleName(lbProfile.id) && (
+                    {getTitleName(lbProfile.id, lbProfile.active_title) && (
                       <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border-2 border-current font-black opacity-80 ${lbOverlay.name}`}>
-                        {getTitleName(lbProfile.id)}
+                        {getTitleName(lbProfile.id, lbProfile.active_title)}
                       </span>
                     )}
 

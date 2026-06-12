@@ -170,7 +170,7 @@ export function SecondsThirdsLesson() {
               size="lg"
               variant="outline"
               disabled={isPlaying}
-              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetInterval.current === '2nd' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetInterval.current === '2nd' ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-orange-500'}`}
+              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetInterval.current === '2nd' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetInterval.current === '2nd' ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-orange-500'}`}
               onClick={() => handleGuess("2nd")}
             >
               2nd
@@ -179,7 +179,7 @@ export function SecondsThirdsLesson() {
               size="lg"
               variant="outline"
               disabled={isPlaying}
-              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetInterval.current === '3rd' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetInterval.current === '3rd' ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-emerald-500'}`}
+              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetInterval.current === '3rd' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetInterval.current === '3rd' ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-emerald-500'}`}
               onClick={() => handleGuess("3rd")}
             >
               3rd
@@ -188,7 +188,7 @@ export function SecondsThirdsLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was a {targetInterval.current === "2nd" ? "3rd" : "2nd"}, you might have been guessing based on pitch instead of tension. Replay the audio and listen closely to the very first chord. Does it sound tight and crunchy, rubbing against itself (2nd)? Or does it sound relatively harmonious and bright, like a doorbell (3rd)?</p>
            </div>

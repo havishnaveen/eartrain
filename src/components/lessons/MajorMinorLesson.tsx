@@ -165,7 +165,7 @@ export function MajorMinorLesson() {
               size="lg"
               variant="outline"
               disabled={isPlaying}
-              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetChord.current === 'Major' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetChord.current === 'Major' ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-orange-500'}`}
+              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetChord.current === 'Major' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetChord.current === 'Major' ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-orange-500'}`}
               onClick={() => handleGuess("Major")}
             >
               Major
@@ -174,7 +174,7 @@ export function MajorMinorLesson() {
               size="lg"
               variant="outline"
               disabled={isPlaying}
-              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetChord.current === 'Minor' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetChord.current === 'Minor' ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-emerald-500'}`}
+              className={`flex-1 sm:w-32 border-2 ${quizStatus === 'correct' && targetChord.current === 'Minor' ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetChord.current === 'Minor' ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-emerald-500'}`}
               onClick={() => handleGuess("Minor")}
             >
               Minor
@@ -183,7 +183,7 @@ export function MajorMinorLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was a {targetChord.current === "Major" ? "Minor" : "Major"} chord, you might have been distracted by the top or bottom note. Replay the audio and listen closely to the middle note when the chord is broken apart. Does it sound slightly lowered and melancholic (Minor), or bright and stable (Major)?</p>
            </div>

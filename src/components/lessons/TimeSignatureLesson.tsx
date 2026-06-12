@@ -218,7 +218,7 @@ export function TimeSignatureLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetTime.current === sig ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetTime.current === sig ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetTime.current === sig ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetTime.current === sig ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(sig)}
               >
                 {sig}
@@ -228,7 +228,7 @@ export function TimeSignatureLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was {targetTime.current}, try to find the "ONE" - the strongest, most accented note where the pattern repeats. Once you find "ONE", count every beat until the next "ONE". If you count "ONE, two, three, ONE", it's 3/4. If you count "ONE, two, three, four, ONE", it's 4/4. Listen closely to the dots as they light up!</p>
            </div>

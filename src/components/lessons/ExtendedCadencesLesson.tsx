@@ -86,7 +86,7 @@ export function ExtendedCadencesLesson() {
 
   return (
     <div className="space-y-10">
-      <div className="prose prose-purple dark:prose-invert max-w-none">
+      <div className="prose prose-orange dark:prose-invert max-w-none">
         <p className="text-lg md:text-xl leading-relaxed text-stone-700 dark:text-stone-300 mb-6">
           In real music, cadences are often the end of longer <strong>chord progressions</strong>. Listening to the sequence of chords leading up to the final cadence helps contextualize the resolution. Can you identify these common 4-chord loops?
           <br /><br />
@@ -103,11 +103,11 @@ export function ExtendedCadencesLesson() {
           <Button
             key={type}
             variant="outline"
-            className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-purple-200 dark:border-purple-900 hover:bg-purple-50 dark:hover:bg-purple-900/20"
+            className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-orange-200 dark:border-orange-900 hover:bg-orange-50 dark:hover:bg-orange-900/20"
             onClick={() => playDemo(type)}
             disabled={isPlaying}
           >
-            <div className="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center text-purple-600 dark:text-purple-400">
+            <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center text-orange-600 dark:text-orange-400">
               <Play className="w-6 h-6 ml-1" />
             </div>
             <span className="font-bold text-lg">{type}</span>
@@ -124,7 +124,7 @@ export function ExtendedCadencesLesson() {
         <div className="flex flex-wrap gap-4 mb-8">
           <Button
             size="lg"
-            className="bg-orange-500 dark:bg-indigo-600 hover:bg-orange-600 dark:hover:bg-indigo-700 text-white rounded-full px-8"
+            className="bg-orange-500 dark:bg-orange-600 hover:bg-orange-600 dark:hover:bg-orange-700 text-white rounded-full px-8"
             onClick={playQuiz}
             disabled={isPlaying}
           >

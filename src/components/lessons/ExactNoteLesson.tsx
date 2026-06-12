@@ -136,7 +136,7 @@ export function ExactNoteLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`w-14 h-14 border-2 ${quizStatus === 'correct' && targetNote.current === n ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetNote.current === n ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`w-14 h-14 border-2 ${quizStatus === 'correct' && targetNote.current === n ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetNote.current === n ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(n)}
               >
                 {n}
@@ -146,7 +146,7 @@ export function ExactNoteLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was {targetNote.current}, try humming the mystery note out loud. Keep humming it while you press the "Reference C" button above. Sing the scale upwards from C until you hit the note you were humming. Count how many steps you took!</p>
            </div>

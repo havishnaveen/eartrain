@@ -161,7 +161,7 @@ export function ChordQualityLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetQuality.current === quality ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetQuality.current === quality ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetQuality.current === quality ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetQuality.current === quality ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(quality)}
               >
                 {quality}
@@ -171,7 +171,7 @@ export function ChordQualityLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was {targetQuality.current}, listen specifically to the outside notes (the 5th). If it sounds perfectly stable, it's Major or Minor. If it sounds "crushed" and tense, it's Diminished. If it sounds "stretched" and floating, it's Augmented. Listen to the broken version to clearly hear the 5th!</p>
            </div>

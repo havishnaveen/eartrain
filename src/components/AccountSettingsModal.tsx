@@ -4,13 +4,16 @@ import { supabase } from "@/lib/supabase";
 import { toast } from "sonner";
 import { Filter } from "bad-words";
 const filter = new Filter();
-import { X, Settings, User, Mail, Lock, Shield, ArrowRight, Pencil, Sun, Moon, ZoomIn, ZoomOut } from "lucide-react";
+import { X, Settings, User, Mail, Lock, Shield, ArrowRight, Pencil, Sun, Moon, ZoomIn, ZoomOut, Sparkles } from "lucide-react";
 import Cropper from "react-easy-crop";
 import type { Area } from "react-easy-crop";
 import { getCroppedImg } from "@/lib/cropImage";
+import { PROFILE_TITLES } from "@/lib/titles";
 
 export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, tab: 'account' | 'preferences' | 'help' }) {
   const { user, profile, updateProfile } = useAuth();
+  
+  const activeTitleObj = profile?.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -156,7 +159,20 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
             </label>
             
             <h2 className="text-2xl font-serif font-bold text-foreground">{displayName || "User"}</h2>
-            <p className="text-muted-foreground mt-1 text-sm">{email}</p>
+            
+            {activeTitleObj && (
+              <div className="mt-2 px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 font-bold tracking-widest uppercase text-[10px] border border-orange-200 dark:border-orange-500/30">
+                {activeTitleObj.name}
+              </div>
+            )}
+            {displayName.toLowerCase().includes('havish') && !activeTitleObj && (
+              <div className="mt-2 px-3 py-1 rounded-full bg-orange-500 text-white font-bold tracking-widest uppercase text-[10px] shadow-[0_0_10px_rgba(249,115,22,0.5)] border border-orange-400/50 flex items-center gap-1.5">
+                <Sparkles className="w-3 h-3" />
+                PRODUCER
+              </div>
+            )}
+            
+            <p className="text-muted-foreground mt-2 text-sm">{email}</p>
           </div>
           
           {tab === 'account' && (

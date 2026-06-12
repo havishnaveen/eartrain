@@ -190,7 +190,7 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
         <Trophy className="w-24 h-24 text-yellow-400 mx-auto mb-8 animate-bounce" />
         <h2 className="text-4xl font-serif font-bold mb-4">Quiz Complete!</h2>
         <p className="text-xl text-muted-foreground mb-8">
-          You earned <strong className="text-orange-500">{score} XP</strong> and <strong className="text-pink-500">{Math.max(0, gemsEarned)} Gems</strong> for completing the {name}.
+          You earned <strong className="text-orange-500">{score} XP</strong> and <strong className="text-amber-500">{Math.max(0, gemsEarned)} Gems</strong> for completing the {name}.
         </p>
         <Button size="lg" className="w-full sm:w-auto px-12 h-14 text-lg rounded-full bg-orange-500 hover:bg-orange-600 text-white" onClick={onExit}>
           Return to Stage {stage}
@@ -213,7 +213,7 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
           <div className="px-4 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 font-bold flex items-center gap-2">
             <Trophy className="w-4 h-4" /> {score} XP
           </div>
-          <div className="px-4 py-2 rounded-lg bg-pink-500/10 border border-pink-500/30 text-pink-500 font-bold flex items-center gap-2">
+          <div className="px-4 py-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 font-bold flex items-center gap-2">
             <Gem className="w-4 h-4" /> {gemsEarned}
           </div>
         </div>

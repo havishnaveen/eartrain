@@ -31,7 +31,7 @@ function MainLayout() {
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[-20%] left-[-10%] w-[70%] h-[70%] bg-orange-300/20 dark:bg-orange-600/10 rounded-full blur-[120px] mix-blend-multiply dark:mix-blend-screen animate-blob" style={{ animationDuration: '20s' }} />
         <div className="absolute top-[10%] right-[-20%] w-[80%] h-[80%] bg-amber-300/15 dark:bg-red-700/8 rounded-full blur-[140px] mix-blend-multiply dark:mix-blend-screen animate-blob" style={{ animationDuration: '25s', animationDelay: '2s' }} />
-        <div className="absolute bottom-[-20%] left-[20%] w-[60%] h-[60%] bg-rose-300/15 dark:bg-amber-600/8 rounded-full blur-[130px] mix-blend-multiply dark:mix-blend-screen animate-blob" style={{ animationDuration: '22s', animationDelay: '5s' }} />
+        <div className="absolute bottom-[-20%] left-[20%] w-[60%] h-[60%] bg-amber-300/15 dark:bg-amber-600/8 rounded-full blur-[130px] mix-blend-multiply dark:mix-blend-screen animate-blob" style={{ animationDuration: '22s', animationDelay: '5s' }} />
         <div className="absolute inset-0 bg-white/70 dark:bg-black/60 backdrop-blur-[60px]" />
       </div>
 

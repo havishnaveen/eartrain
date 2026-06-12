@@ -160,7 +160,7 @@ export function ScaleTypeLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetScale.current === scale ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetScale.current === scale ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetScale.current === scale ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetScale.current === scale ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(scale)}
               >
                 {scale}
@@ -170,7 +170,7 @@ export function ScaleTypeLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was {targetScale.current}, focus completely on the very end of the scale right before it hits the top octave. If the end sounds totally normal and sad, it's Natural. If there's an unmistakably huge, middle-eastern sounding gap before the last note, it's Harmonic. If the last few notes sound almost like a happy Major scale but it started Minor, it's Melodic!</p>
            </div>

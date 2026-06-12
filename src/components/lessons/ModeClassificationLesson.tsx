@@ -158,7 +158,7 @@ export function ModeClassificationLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetMode.current === mode ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetMode.current === mode ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetMode.current === mode ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetMode.current === mode ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(mode)}
               >
                 {mode}
@@ -168,7 +168,7 @@ export function ModeClassificationLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was {targetMode.current}, compare your guess to the actual flavor of the scale. Does the scale sound fundamentally Happy (Major) or Sad (Minor)? That will narrow your choices significantly! Replay the scale and listen to the final resolving note.</p>
            </div>

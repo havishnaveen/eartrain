@@ -63,7 +63,7 @@ export function Header() {
                   const count = getUnclaimedBadgesCount(profile, claimedBadges);
                   if (count > 0) {
                     return (
-                      <div className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 bg-rose-500 text-white text-[10px] font-black rounded-full shadow-sm animate-pulse border-2 border-white dark:border-[#050608]">
+                      <div className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 bg-amber-500 text-white text-[10px] font-black rounded-full shadow-sm animate-pulse border-2 border-white dark:border-[#050608]">
                         {count > 9 ? '9+' : count}
                       </div>
                     );

@@ -90,7 +90,7 @@ export function IntervalTrainingExercise({ onAnswer, showHint , onNext}: any) {
       )}
 
       {showHint && !isRetry && (
-        <div className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <div className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           <p className="mb-2 font-bold">Quick Guide:</p>
           <ul className="text-left grid grid-cols-2 gap-x-4 gap-y-1">
             <li><strong>m2:</strong> Jaws</li>
@@ -111,7 +111,7 @@ export function IntervalTrainingExercise({ onAnswer, showHint , onNext}: any) {
       <button 
         onClick={playSequence}
         disabled={isPlaying}
-        className="w-24 h-24 rounded-full bg-orange-500 dark:bg-cyan-500 flex items-center justify-center shadow-lg shadow-orange-500/30 dark:shadow-cyan-500/30 hover:scale-105 active:scale-95 transition-all mb-8 disabled:opacity-50"
+        className="w-24 h-24 rounded-full bg-orange-500 dark:bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/30 dark:shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all mb-8 disabled:opacity-50"
       >
         <Music className={`w-10 h-10 text-white ${isPlaying ? 'animate-pulse' : ''}`} />
       </button>

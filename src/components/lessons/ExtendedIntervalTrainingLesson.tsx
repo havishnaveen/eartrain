@@ -74,7 +74,7 @@ export function ExtendedIntervalTrainingLesson() {
 
   return (
     <div className="space-y-10">
-      <div className="prose prose-blue dark:prose-invert max-w-none">
+      <div className="prose prose-orange dark:prose-invert max-w-none">
         <p className="text-lg md:text-xl leading-relaxed text-stone-700 dark:text-stone-300 mb-6">
           We've covered seconds, thirds, fourths, fifths, sixths, and sevenths separately. Now it's time to put all your knowledge together in one big challenge. Being able to distinguish between all diatonic and common chromatic intervals is the foundation of relative pitch.
           <br /><br />
@@ -91,11 +91,11 @@ export function ExtendedIntervalTrainingLesson() {
           <Button
             key={type}
             variant="outline"
-            className="h-auto py-4 flex flex-col items-center justify-center gap-2 border-blue-200 dark:border-blue-900 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+            className="h-auto py-4 flex flex-col items-center justify-center gap-2 border-orange-200 dark:border-orange-900 hover:bg-orange-50 dark:hover:bg-orange-900/20"
             onClick={() => playDemo(type)}
             disabled={isPlaying}
           >
-            <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <div className="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-900/50 flex items-center justify-center text-orange-600 dark:text-orange-400">
               <Play className="w-5 h-5 ml-1" />
             </div>
             <span className="font-semibold text-sm text-center">{type}</span>
@@ -112,7 +112,7 @@ export function ExtendedIntervalTrainingLesson() {
         <div className="flex flex-wrap gap-4 mb-8">
           <Button
             size="lg"
-            className="bg-orange-500 dark:bg-indigo-600 hover:bg-orange-600 dark:hover:bg-indigo-700 text-white rounded-full px-8"
+            className="bg-orange-500 dark:bg-orange-600 hover:bg-orange-600 dark:hover:bg-orange-700 text-white rounded-full px-8"
             onClick={playQuiz}
             disabled={isPlaying}
           >

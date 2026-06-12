@@ -23,7 +23,7 @@ export function MetronomeDots({ activeBeat, subdivisions = "quarter", accentFirs
                 "w-4 h-4 sm:w-6 sm:h-6 rounded-full transition-all duration-75",
                 isMainActive ? "bg-orange-500 scale-125 shadow-[0_0_15px_rgba(249,115,22,0.8)]" : "bg-stone-200 dark:bg-stone-800",
                 accentFirstBeat && beat === 1 && !isMainActive && "bg-stone-300 dark:bg-stone-700 w-5 h-5 sm:w-7 sm:h-7",
-                accentFirstBeat && beat === 1 && isMainActive && "bg-rose-500 shadow-[0_0_15px_rgba(244,63,94,0.8)] scale-150"
+                accentFirstBeat && beat === 1 && isMainActive && "bg-amber-500 shadow-[0_0_15px_rgba(244,63,94,0.8)] scale-150"
               )}
             />
             

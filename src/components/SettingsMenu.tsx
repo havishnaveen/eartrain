@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { LogOut, Settings, SlidersHorizontal } from "lucide-react";
+import { LogOut, Settings, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useAuth } from "@/lib/useAuth";
 import { AccountSettingsModal } from "./AccountSettingsModal";
 import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
+import { PROFILE_TITLES } from "@/lib/titles";
 
 export function SettingsMenu() {
   const { user, profile, signOut } = useAuth();
@@ -25,6 +26,8 @@ export function SettingsMenu() {
 
   const rankData = getRankForXP(profile.xp);
   const overlay = getRankTierOverlay(rankData.id);
+  
+  const activeTitleObj = profile?.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
 
   return (
     <div className="relative" ref={menuRef}>
@@ -50,9 +53,23 @@ export function SettingsMenu() {
             <div className={`absolute inset-0 opacity-20 pointer-events-none ${overlay.avatarOuter}`}></div>
             <span className={`inline-block text-base font-bold truncate relative z-10 ${overlay.name}`}>{profile.display_name || 'User'}</span>
             <p className="text-sm text-foreground/70 dark:text-white/70 font-semibold truncate mb-1 relative z-10">{user.email}</p>
-            <div className="mt-2 relative z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10">
-              <rankData.icon className={`w-3.5 h-3.5 ${overlay.name}`} />
-              <p className={`text-[10px] font-black uppercase tracking-widest ${overlay.name}`}>{rankData.name} RANK</p>
+            <div className="mt-2 relative z-10 flex flex-wrap items-center gap-1.5">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10">
+                <rankData.icon className={`w-3.5 h-3.5 ${overlay.name}`} />
+                <p className={`text-[10px] font-black uppercase tracking-widest ${overlay.name}`}>{rankData.name} RANK</p>
+              </div>
+              
+              {activeTitleObj && (
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10">
+                  <p className={`text-[10px] font-black uppercase tracking-widest ${overlay.name}`}>{activeTitleObj.name}</p>
+                </div>
+              )}
+              {profile.display_name?.toLowerCase().includes('havish') && !activeTitleObj && (
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10">
+                  <Sparkles className={`w-3 h-3 ${overlay.name}`} />
+                  <p className={`text-[10px] font-black uppercase tracking-widest ${overlay.name}`}>PRODUCER</p>
+                </div>
+              )}
             </div>
           </div>
           

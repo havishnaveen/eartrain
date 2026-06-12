@@ -165,7 +165,7 @@ export function SeventhChordsLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetChord.current === chord ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetChord.current === chord ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetChord.current === chord ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetChord.current === chord ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(chord)}
               >
                 {chord}
@@ -175,7 +175,7 @@ export function SeventhChordsLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was {targetChord.current}, focus on the base triad first! Does it sound happy (Major/Dominant), sad (Minor), or scary/tense (Half-Dim/Full-Dim)? Once you have the base triad, listen to the very top note. If it clashes beautifully with the root, it's a Major 7th. If it's a bit flatter and bluesy, it's a Minor 7th!</p>
            </div>

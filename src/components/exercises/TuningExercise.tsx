@@ -101,7 +101,7 @@ export function TuningExercise({ onAnswer, onNext, showHint }: TuningExercisePro
       )}
 
       {showHint && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: A sharp note feels strained and slightly "above" the pitch center. A flat note feels heavy and slightly "below" the pitch center.
         </p>
       )}

@@ -79,7 +79,7 @@ export function AdvancedScalesLesson() {
 
   return (
     <div className="space-y-10">
-      <div className="prose prose-pink dark:prose-invert max-w-none">
+      <div className="prose prose-amber dark:prose-invert max-w-none">
         <p className="text-lg md:text-xl leading-relaxed text-stone-700 dark:text-stone-300 mb-6">
           Beyond major and minor scales, there are many colorful scales used in different styles of music.
           <br /><br />
@@ -96,11 +96,11 @@ export function AdvancedScalesLesson() {
           <Button
             key={type}
             variant="outline"
-            className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-pink-200 dark:border-pink-900 hover:bg-pink-50 dark:hover:bg-pink-900/20"
+            className="h-auto p-6 flex flex-col items-center justify-center gap-3 border-amber-200 dark:border-amber-900 hover:bg-amber-50 dark:hover:bg-amber-900/20"
             onClick={() => playDemo(type)}
             disabled={isPlaying}
           >
-            <div className="w-12 h-12 rounded-full bg-pink-100 dark:bg-pink-900/50 flex items-center justify-center text-pink-600 dark:text-pink-400">
+            <div className="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400">
               <Play className="w-6 h-6 ml-1" />
             </div>
             <span className="font-bold text-lg">{SCALE_NAMES[type]}</span>
@@ -117,7 +117,7 @@ export function AdvancedScalesLesson() {
         <div className="flex flex-wrap gap-4 mb-8">
           <Button
             size="lg"
-            className="bg-orange-500 dark:bg-indigo-600 hover:bg-orange-600 dark:hover:bg-indigo-700 text-white rounded-full px-8"
+            className="bg-orange-500 dark:bg-orange-600 hover:bg-orange-600 dark:hover:bg-orange-700 text-white rounded-full px-8"
             onClick={playQuiz}
             disabled={isPlaying}
           >

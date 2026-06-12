@@ -103,11 +103,11 @@ const SONG_REGISTRY: Record<string, SongDefinition> = {
     { id: 3, name: "Minor 3rd", dir: "↑ ascending", song: "Greensleeves", desc: 'The opening melody "A-las my love"', icon: Crown, iconColor: "text-amber-700 dark:text-amber-200", bg: "bg-amber-500/10 dark:bg-amber-500/30", border: "border-amber-400/30" },
     { id: 4, name: "Major 3rd", dir: "↑ ascending", song: "When the Saints", desc: '"Oh when the saints" — first leap', icon: Sun, iconColor: "text-yellow-700 dark:text-yellow-200", bg: "bg-yellow-500/10 dark:bg-yellow-500/30", border: "border-yellow-400/30" },
     { id: 5, name: "Perfect 4th", dir: "↑ ascending", song: "Here Comes the Bride", desc: 'The iconic wedding march opening', icon: Heart, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
-    { id: 7, name: "Perfect 5th", dir: "↑ ascending", song: "Star Wars Theme", desc: 'The heroic opening jump', icon: Star, iconColor: "text-blue-600 dark:text-blue-300", bg: "bg-blue-500/10 dark:bg-blue-500/30", border: "border-blue-400/30" },
-    { id: 8, name: "Minor 6th", dir: "↑ ascending", song: "The Entertainer", desc: 'The upbeat ragtime leap', icon: Music, iconColor: "text-purple-600 dark:text-purple-300", bg: "bg-purple-500/10 dark:bg-purple-500/30", border: "border-purple-400/30" },
-    { id: 9, name: "Major 6th", dir: "↑ ascending", song: "NBC Chimes", desc: 'The famous three-note broadcast tone', icon: Tv, iconColor: "text-indigo-600 dark:text-indigo-300", bg: "bg-indigo-500/10 dark:bg-indigo-500/30", border: "border-indigo-400/30" },
-    { id: 10, name: "Minor 7th", dir: "↑ ascending", song: "Somewhere (West Side Story)", desc: '"There\'s a place for us"', icon: Star, iconColor: "text-cyan-600 dark:text-cyan-300", bg: "bg-cyan-500/10 dark:bg-cyan-500/30", border: "border-cyan-400/30" },
-    { id: 11, name: "Major 7th", dir: "↑ ascending", song: "Take On Me (Chorus)", desc: '"Taaake onn meeeee"', icon: Heart, iconColor: "text-pink-600 dark:text-pink-300", bg: "bg-pink-500/10 dark:bg-pink-500/30", border: "border-pink-400/30" },
+    { id: 7, name: "Perfect 5th", dir: "↑ ascending", song: "Star Wars Theme", desc: 'The heroic opening jump', icon: Star, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 8, name: "Minor 6th", dir: "↑ ascending", song: "The Entertainer", desc: 'The upbeat ragtime leap', icon: Music, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 9, name: "Major 6th", dir: "↑ ascending", song: "NBC Chimes", desc: 'The famous three-note broadcast tone', icon: Tv, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 10, name: "Minor 7th", dir: "↑ ascending", song: "Somewhere (West Side Story)", desc: '"There\'s a place for us"', icon: Star, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 11, name: "Major 7th", dir: "↑ ascending", song: "Take On Me (Chorus)", desc: '"Taaake onn meeeee"', icon: Heart, iconColor: "text-amber-600 dark:text-amber-300", bg: "bg-amber-500/10 dark:bg-amber-500/30", border: "border-amber-400/30" },
     { id: 12, name: "Perfect Octave", dir: "↑ ascending", song: "Over the Rainbow", desc: '"Some-where over the rainbow"', icon: Cloud, iconColor: "text-emerald-600 dark:text-emerald-300", bg: "bg-emerald-500/10 dark:bg-emerald-500/30", border: "border-emerald-400/30" },
     { id: 13, name: "Tritone", dir: "↑ ascending", song: "The Simpsons Theme", desc: '"The Simp-sons" — the opening leap', icon: Tv, iconColor: "text-red-600 dark:text-red-300", bg: "bg-red-500/10 dark:bg-red-500/30", border: "border-red-400/30" },
   ];
@@ -118,11 +118,11 @@ const SONG_REGISTRY: Record<string, SongDefinition> = {
     { id: 3, name: "Minor 3rd", dir: "↓ descending", song: "This Old Man", desc: '"This old man" opening', icon: Crown, iconColor: "text-amber-700 dark:text-amber-200", bg: "bg-amber-500/10 dark:bg-amber-500/30", border: "border-amber-400/30" },
     { id: 4, name: "Major 3rd", dir: "↓ descending", song: "Beethoven's 5th Symphony", desc: 'The famous "Da-da-da-DUM"', icon: Sun, iconColor: "text-yellow-700 dark:text-yellow-200", bg: "bg-yellow-500/10 dark:bg-yellow-500/30", border: "border-yellow-400/30" },
     { id: 5, name: "Perfect 4th", dir: "↓ descending", song: "Hallelujah Chorus", desc: '"Hal-le-lu-jah" drop', icon: Heart, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
-    { id: 7, name: "Perfect 5th", dir: "↓ descending", song: "Flintstones Theme", desc: 'The "Flint-stones" drop', icon: Star, iconColor: "text-blue-600 dark:text-blue-300", bg: "bg-blue-500/10 dark:bg-blue-500/30", border: "border-blue-400/30" },
-    { id: 8, name: "Minor 6th", dir: "↓ descending", song: "Across the Stars (Star Wars)", desc: 'The sweeping romantic melody', icon: Heart, iconColor: "text-purple-600 dark:text-purple-300", bg: "bg-purple-500/10 dark:bg-purple-500/30", border: "border-purple-400/30" },
-    { id: 9, name: "Major 6th", dir: "↓ descending", song: "NBC Chimes", desc: 'The famous broadcast tone', icon: Music, iconColor: "text-indigo-600 dark:text-indigo-300", bg: "bg-indigo-500/10 dark:bg-indigo-500/30", border: "border-indigo-400/30" },
-    { id: 10, name: "Minor 7th", dir: "↓ descending", song: "Till There Was You", desc: 'The jazz standard drop', icon: Star, iconColor: "text-cyan-600 dark:text-cyan-300", bg: "bg-cyan-500/10 dark:bg-cyan-500/30", border: "border-cyan-400/30" },
-    { id: 11, name: "Major 7th", dir: "↓ descending", song: "Fantasy Leap", desc: 'A dreamy scalar drop', icon: Heart, iconColor: "text-pink-600 dark:text-pink-300", bg: "bg-pink-500/10 dark:bg-pink-500/30", border: "border-pink-400/30" },
+    { id: 7, name: "Perfect 5th", dir: "↓ descending", song: "Flintstones Theme", desc: 'The "Flint-stones" drop', icon: Star, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 8, name: "Minor 6th", dir: "↓ descending", song: "Across the Stars (Star Wars)", desc: 'The sweeping romantic melody', icon: Heart, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 9, name: "Major 6th", dir: "↓ descending", song: "NBC Chimes", desc: 'The famous broadcast tone', icon: Music, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 10, name: "Minor 7th", dir: "↓ descending", song: "Till There Was You", desc: 'The jazz standard drop', icon: Star, iconColor: "text-orange-600 dark:text-orange-300", bg: "bg-orange-500/10 dark:bg-orange-500/30", border: "border-orange-400/30" },
+    { id: 11, name: "Major 7th", dir: "↓ descending", song: "Fantasy Leap", desc: 'A dreamy scalar drop', icon: Heart, iconColor: "text-amber-600 dark:text-amber-300", bg: "bg-amber-500/10 dark:bg-amber-500/30", border: "border-amber-400/30" },
     { id: 12, name: "Perfect Octave", dir: "↓ descending", song: "Show Business", desc: '"There\'s no bus-i-ness"', icon: Cloud, iconColor: "text-emerald-600 dark:text-emerald-300", bg: "bg-emerald-500/10 dark:bg-emerald-500/30", border: "border-emerald-400/30" },
     { id: 13, name: "Tritone", dir: "↓ descending", song: "Danse Macabre", desc: 'The spooky classical drop', icon: Tv, iconColor: "text-red-600 dark:text-red-300", bg: "bg-red-500/10 dark:bg-red-500/30", border: "border-red-400/30" },
   ];
@@ -288,18 +288,18 @@ const SONG_REGISTRY: Record<string, SongDefinition> = {
         const darkGradients = [
           "dark:from-red-900 dark:via-orange-900 dark:to-yellow-900 dark:border-orange-500/40",
           "dark:from-orange-900 dark:via-amber-900 dark:to-yellow-900 dark:border-yellow-500/40",
-          "dark:from-rose-900 dark:via-red-900 dark:to-orange-900 dark:border-red-500/40",
+          "dark:from-amber-900 dark:via-red-900 dark:to-orange-900 dark:border-red-500/40",
           "dark:from-amber-900 dark:via-yellow-900 dark:to-orange-900 dark:border-amber-500/40",
-          "dark:from-red-950 dark:via-rose-900 dark:to-red-800 dark:border-rose-500/40",
+          "dark:from-red-950 dark:via-amber-900 dark:to-red-800 dark:border-amber-500/40",
           "dark:from-yellow-900 dark:via-orange-900 dark:to-red-900 dark:border-orange-500/40",
         ];
         
         const lightGradients = [
           "from-orange-100 to-amber-100 border-orange-200",
           "from-amber-100 to-yellow-100 border-amber-200",
-          "from-rose-100 to-orange-100 border-rose-200",
+          "from-amber-100 to-orange-100 border-amber-200",
           "from-yellow-100 to-amber-100 border-yellow-200",
-          "from-red-100 to-rose-100 border-red-200",
+          "from-red-100 to-amber-100 border-red-200",
           "from-amber-100 to-orange-100 border-amber-200",
         ];
 

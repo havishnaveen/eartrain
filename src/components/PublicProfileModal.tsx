@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getTopBadges } from "@/lib/badges";
 import { BadgesModal } from "./BadgesModal";
 import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
+import { PROFILE_TITLES } from "@/lib/titles";
 
 export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profile: Profile, onClose: () => void, isCurrentUser?: boolean }) {
   const isPublic = profile.is_public !== false; // Defaults to true if undefined
@@ -29,6 +30,8 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
   const topBadges = getTopBadges(profile, 3);
   const rankData = getRankForXP(profile.xp);
   const overlay = getRankTierOverlay(rankData.id);
+  
+  const activeTitleObj = profile.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in" onClick={onClose}>
@@ -81,7 +84,14 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
             </div>
           </div>
           <h2 className={`text-3xl font-bold tracking-tight relative z-10 inline-block ${overlay.name}`}>{profile.display_name || "Anonymous"}</h2>
-          {profile.display_name?.toLowerCase().includes('havish') && (
+          
+          {activeTitleObj && (
+            <div className={`relative z-10 mt-2 px-4 py-1.5 rounded-full font-black tracking-widest uppercase text-xs shadow-md border-2 flex items-center gap-2 ${overlay.bgClass} ${overlay.name} ${overlay.border}`}>
+              {activeTitleObj.name}
+            </div>
+          )}
+          
+          {profile.display_name?.toLowerCase().includes('havish') && !activeTitleObj && (
             <div className="relative z-10 mt-2 px-3 py-1 rounded-full bg-orange-500 text-white font-bold tracking-widest uppercase text-xs shadow-[0_0_15px_rgba(249,115,22,0.6)] border border-orange-400/50 flex items-center gap-2">
               <Sparkles className="w-4 h-4" />
               PRODUCER

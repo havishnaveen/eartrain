@@ -117,7 +117,7 @@ export function PitchMemoryExercise({ onAnswer, onNext, showHint }: PitchMemoryE
       )}
 
       {showHint && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Try humming the note softly to yourself during the silence!
         </p>
       )}

@@ -9,8 +9,8 @@ type StageSelectorProps = {
 
 const STAGES = [
   { id: 1, title: "Stage 1", desc: "Starting Out", gradient: "from-orange-400 to-amber-400", darkBg: "bg-[#1a1210]", darkAccentColor: "bg-orange-600/15", glow: "shadow-[0_0_30px_rgba(234,88,12,0.15)] dark:shadow-[0_0_15px_rgba(234,88,12,0.1)]" },
-  { id: 2, title: "Stage 2", desc: "Slight Experience", gradient: "from-amber-400 to-yellow-400", darkBg: "bg-[#171012]", darkAccentColor: "bg-rose-600/15", glow: "shadow-[0_0_30px_rgba(245,158,11,0.15)] dark:shadow-[0_0_15px_rgba(225,29,72,0.1)]" },
-  { id: 3, title: "Stage 3", desc: "Certificate of Merit", gradient: "from-rose-400 to-orange-400", darkBg: "bg-[#150e10]", darkAccentColor: "bg-red-700/15", glow: "shadow-[0_0_30px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(185,28,28,0.1)]" },
+  { id: 2, title: "Stage 2", desc: "Slight Experience", gradient: "from-amber-400 to-yellow-400", darkBg: "bg-[#171012]", darkAccentColor: "bg-amber-600/15", glow: "shadow-[0_0_30px_rgba(245,158,11,0.15)] dark:shadow-[0_0_15px_rgba(225,29,72,0.1)]" },
+  { id: 3, title: "Stage 3", desc: "Certificate of Merit", gradient: "from-amber-400 to-orange-400", darkBg: "bg-[#150e10]", darkAccentColor: "bg-red-700/15", glow: "shadow-[0_0_30px_rgba(244,63,94,0.15)] dark:shadow-[0_0_15px_rgba(185,28,28,0.1)]" },
   { id: 4, title: "Stage 4", desc: "Advanced Techniques", gradient: "from-yellow-400 to-orange-400", darkBg: "bg-[#18140e]", darkAccentColor: "bg-amber-500/15", glow: "shadow-[0_0_30px_rgba(250,204,21,0.15)] dark:shadow-[0_0_15px_rgba(245,158,11,0.1)]" },
 ]
 
@@ -76,7 +76,7 @@ export function StageSelector({ activeStage, onSelectStage, activeLevel, onSelec
                 <button
                   key={l.id}
                   onClick={() => onSelectLevel(l.id)}
-                  className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all border-2 ${isActive ? 'bg-white border-orange-500 text-orange-600 shadow-md dark:bg-transparent dark:bg-gradient-to-r dark:from-rose-500 dark:to-orange-500 dark:text-white dark:border-black dark:shadow-[0_0_20px_rgba(0,0,0,0.5)]' : 'bg-card border-transparent text-muted-foreground hover:bg-orange-50 dark:hover:bg-white/5 hover:text-orange-950 dark:hover:text-white hover:border-orange-200 dark:hover:border-white/10'}`}
+                  className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all border-2 ${isActive ? 'bg-white border-orange-500 text-orange-600 shadow-md dark:bg-transparent dark:bg-gradient-to-r dark:from-amber-500 dark:to-orange-500 dark:text-white dark:border-black dark:shadow-[0_0_20px_rgba(0,0,0,0.5)]' : 'bg-card border-transparent text-muted-foreground hover:bg-orange-50 dark:hover:bg-white/5 hover:text-orange-950 dark:hover:text-white hover:border-orange-200 dark:hover:border-white/10'}`}
                 >
                   {l.label}
                 </button>

@@ -133,8 +133,8 @@ export function ExerciseContainer({ id, name, stage, onExit, children }: Exercis
         <h2 className="text-4xl font-serif font-bold text-center mb-12">{name}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Card className="p-8 cursor-pointer hover:bg-white/5 hover:border-orange-500/50 transition-all text-center flex flex-col items-center gap-4 group" onClick={() => { initAudio(); preloadAllNotes(); setMode("practice"); }}>
-            <div className="w-16 h-16 rounded-full bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20">
-              <BookOpen className="w-8 h-8 text-cyan-400" />
+            <div className="w-16 h-16 rounded-full bg-orange-500/10 flex items-center justify-center group-hover:bg-orange-500/20">
+              <BookOpen className="w-8 h-8 text-orange-400" />
             </div>
             <div>
               <h3 className="text-2xl font-bold mb-2">Practice</h3>
@@ -155,7 +155,7 @@ export function ExerciseContainer({ id, name, stage, onExit, children }: Exercis
     );
   }
 
-  const borderColors = ["border-orange-300 dark:border-cyan-500/30", "border-orange-300 dark:border-emerald-500/30", "border-orange-400 dark:border-orange-500/30", "border-orange-400 dark:border-purple-500/30"];
+  const borderColors = ["border-orange-300 dark:border-orange-500/30", "border-orange-300 dark:border-emerald-500/30", "border-orange-400 dark:border-orange-500/30", "border-orange-400 dark:border-orange-500/30"];
   const pct = totalCount === 0 ? 0 : Math.round((correctCount / totalCount) * 100);
 
   return (
@@ -164,7 +164,7 @@ export function ExerciseContainer({ id, name, stage, onExit, children }: Exercis
         <Button variant="outline" onClick={handleExit}><ArrowLeft className="w-4 h-4 mr-2" /> {mode === "practice" ? "Leave" : "Save & Exit"}</Button>
         <div className="flex flex-wrap items-center gap-3">
           <div className="px-4 py-2 rounded-lg bg-card border border-border flex items-center gap-2 text-sm font-bold">
-            {mode === "practice" ? <BookOpen className="w-4 h-4 text-cyan-400" /> : <Swords className="w-4 h-4 text-orange-400" />}
+            {mode === "practice" ? <BookOpen className="w-4 h-4 text-orange-400" /> : <Swords className="w-4 h-4 text-orange-400" />}
             <span className="capitalize">{mode}</span>
           </div>
           {mode === "practice" && (

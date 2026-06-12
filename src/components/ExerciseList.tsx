@@ -94,21 +94,21 @@ export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListPro
       color: "text-amber-600 dark:text-white", bgIcon: "bg-amber-500/10 dark:bg-white/20",
       lightBg: "absolute inset-0 bg-white/80 dark:hidden",
       darkBg: "absolute inset-0 bg-[#171012] hidden dark:block",
-      darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-rose-600/20 rounded-full blur-3xl hidden dark:block",
+      darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-amber-600/20 rounded-full blur-3xl hidden dark:block",
       darkAccent2: "absolute -top-10 -left-10 w-32 h-32 bg-red-500/10 rounded-full blur-3xl hidden dark:block",
       glowClass: "hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] dark:hover:shadow-[0_0_20px_rgba(225,29,72,0.15)]",
-      lightBorder: "border-amber-200 dark:border-rose-800/40",
+      lightBorder: "border-amber-200 dark:border-amber-800/40",
       topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-yellow-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
     };
     if (s === 3) return {
-      color: "text-rose-600 dark:text-white", bgIcon: "bg-rose-500/10 dark:bg-white/20",
+      color: "text-amber-600 dark:text-white", bgIcon: "bg-amber-500/10 dark:bg-white/20",
       lightBg: "absolute inset-0 bg-white/80 dark:hidden",
       darkBg: "absolute inset-0 bg-[#150e10] hidden dark:block",
       darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-red-700/20 rounded-full blur-3xl hidden dark:block",
       darkAccent2: "absolute -top-10 -left-10 w-32 h-32 bg-orange-600/10 rounded-full blur-3xl hidden dark:block",
       glowClass: "hover:shadow-[0_0_30px_rgba(244,63,94,0.1)] dark:hover:shadow-[0_0_20px_rgba(185,28,28,0.15)]",
-      lightBorder: "border-rose-200 dark:border-red-800/40",
-      topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-400 to-orange-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
+      lightBorder: "border-amber-200 dark:border-red-800/40",
+      topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
     };
     return {
       color: "text-yellow-600 dark:text-white", bgIcon: "bg-yellow-500/10 dark:bg-white/20",

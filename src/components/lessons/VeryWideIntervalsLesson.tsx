@@ -174,7 +174,7 @@ export function VeryWideIntervalsLesson() {
                 size="lg"
                 variant="outline"
                 disabled={isPlaying}
-                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetInterval.current === interval ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetInterval.current === interval ? 'border-rose-500 bg-rose-50 text-rose-600' : 'hover:border-stone-400'}`}
+                className={`border-2 h-auto py-3 ${quizStatus === 'correct' && targetInterval.current === interval ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : quizStatus === 'wrong' && targetInterval.current === interval ? 'border-amber-500 bg-amber-50 text-amber-600' : 'hover:border-stone-400'}`}
                 onClick={() => handleGuess(interval)}
               >
                 {interval}
@@ -184,7 +184,7 @@ export function VeryWideIntervalsLesson() {
         </div>
         
         {quizStatus === "wrong" && (
-           <div className="mt-4 text-rose-600 font-medium animate-in fade-in slide-in-from-top-2">
+           <div className="mt-4 text-amber-600 font-medium animate-in fade-in slide-in-from-top-2">
              <p className="font-bold mb-1"><X className="w-4 h-4 inline-block mr-1 mb-0.5" /> Incorrect! Let's break it down.</p>
              <p className="text-sm">If you thought that was a {targetInterval.current}, you might be letting the massive gap confuse you. Replay the audio. Try humming the top note, and then literally singing it down an octave until it's right next to the bottom note. Does it sound like a tight 2nd (9th), a sweet 3rd (10th), a floating 4th (11th), or a powerful 5th (12th)?</p>
            </div>

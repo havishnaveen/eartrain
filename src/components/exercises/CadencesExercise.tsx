@@ -91,7 +91,7 @@ export function CadencesExercise({ onAnswer, showHint, extended , onNext}: any) 
       )}
 
       {showHint && !isRetry && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Authentic (V→I) sounds final. Plagal (IV→I) is the "Amen" cadence. Half (I→V) sounds incomplete. Deceptive (V→vi) surprises you with a minor chord.
         </p>
       )}

@@ -25,7 +25,7 @@ export function RankInfoModal({ customTrigger }: RankInfoModalProps) {
                 <X className="w-5 h-5" />
               </button>
               <h2 className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-3">
-                <Info className="w-7 h-7 text-blue-500" /> Rank Escalation
+                <Info className="w-7 h-7 text-orange-500" /> Rank Escalation
               </h2>
               <p className="text-muted-foreground mt-2">
                 Gain XP by practicing to unlock higher ranks. Higher tiers come with exclusive profile badges, colorful animated avatars, and expansive 3D backgrounds that spin around your profile picture!

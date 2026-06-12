@@ -41,6 +41,7 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
     if (!user?.id) return;
     setActiveTitle(id);
     localStorage.setItem(`eartrain_active_title_${user.id}`, id);
+    updateProfile({ active_title: id });
     toast.success("Title equipped!");
     window.dispatchEvent(new Event('titleUpdate'));
   };

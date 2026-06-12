@@ -25,7 +25,7 @@ export function LessonContainer({ name, stage, onExit, children }: LessonContain
     switch (s) {
       case 1: return "text-orange-600 dark:text-orange-400";
       case 2: return "text-amber-600 dark:text-amber-400";
-      case 3: return "text-rose-600 dark:text-rose-400";
+      case 3: return "text-amber-600 dark:text-amber-400";
       case 4: return "text-yellow-600 dark:text-yellow-400";
       default: return "text-orange-600 dark:text-orange-400";
     }

@@ -86,8 +86,8 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false , on
     0.25: "Sixteenth Note (1/4 beat)"
   };
 
-  const gradient = extended ? "bg-emerald-500" : "from-orange-500 to-orange-400 dark:from-cyan-500 dark:to-blue-500";
-  const shadow = extended ? "shadow-emerald-500/30" : "shadow-orange-500/30 dark:shadow-cyan-500/30";
+  const gradient = extended ? "bg-emerald-500" : "from-orange-500 to-orange-400 dark:from-orange-500 dark:to-orange-500";
+  const shadow = extended ? "shadow-emerald-500/30" : "shadow-orange-500/30 dark:shadow-orange-500/30";
 
   return (
     <div className="p-8 flex flex-col items-center relative overflow-hidden">
@@ -112,7 +112,7 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false , on
       )}
 
       {showHint && !isRetry && (
-        <p className="text-orange-600 dark:text-cyan-400 bg-orange-500/10 dark:bg-cyan-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
+        <p className="text-orange-600 dark:text-orange-400 bg-orange-500/10 dark:bg-orange-500/10 p-4 rounded-xl text-sm font-medium mb-8 max-w-lg text-center">
           Hint: Listen to the metronome clicks. Does the note last through 4 clicks, 2 clicks, or stop immediately after the first click?
         </p>
       )}
@@ -132,7 +132,7 @@ export function NoteDurationExercise({ onAnswer, showHint, extended = false , on
             {visibleSteps.map((syllable, i) => (
               <span 
                 key={i} 
-                className={`transition-all duration-75 w-8 md:w-10 text-center ${i === activeStep ? 'text-orange-600 dark:text-cyan-400 scale-125 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]' : 'text-white/20'}`}
+                className={`transition-all duration-75 w-8 md:w-10 text-center ${i === activeStep ? 'text-orange-600 dark:text-orange-400 scale-125 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]' : 'text-white/20'}`}
               >
                 {syllable}
               </span>
