@@ -11,9 +11,12 @@ import { getCroppedImg } from "@/lib/cropImage";
 import { PROFILE_TITLES } from "@/lib/titles";
 
 export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, tab: 'account' | 'preferences' | 'help' }) {
-  const { user, profile, updateProfile } = useAuth();
-  
-  const activeTitleObj = profile?.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
+  const { user, profile, updateProfile, syncUserSettings } = useAuth();
+  let effectiveTitleId = profile?.active_title;
+  if (user && profile && profile.id === user.id) {
+    effectiveTitleId = localStorage.getItem(`eartrain_active_title_${profile.id}`) || profile.active_title;
+  }
+  const activeTitleObj = effectiveTitleId ? PROFILE_TITLES.find(t => t.id === effectiveTitleId) : null;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -222,7 +225,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                 </p>
                 <button 
                   onClick={async () => {
-                    localStorage.removeItem('tour_done_v13');
+                    syncUserSettings({ tour_done_v13: null });
                     if (user && !user.id.startsWith('mock')) {
                       await supabase.auth.updateUser({ data: { has_seen_tour: false } });
                     }
@@ -338,7 +341,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                 <button 
                   onClick={() => {
                     document.documentElement.classList.remove('dark');
-                    localStorage.setItem('theme', 'light');
+                    syncUserSettings({ theme: 'light' });
                     window.dispatchEvent(new Event('theme_changed'));
                     setLocalTheme('light');
                   }}
@@ -349,7 +352,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                 <button 
                   onClick={() => {
                     document.documentElement.classList.add('dark');
-                    localStorage.setItem('theme', 'dark');
+                    syncUserSettings({ theme: 'dark' });
                     window.dispatchEvent(new Event('theme_changed'));
                     setLocalTheme('dark');
                   }}
@@ -369,7 +372,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                     key={s}
                     onClick={() => {
                       setPrefStage(s);
-                      localStorage.setItem('eartrain_preferred_stage', s.toString());
+                      syncUserSettings({ eartrain_preferred_stage: s.toString() });
                       window.dispatchEvent(new CustomEvent('stage_changed', { detail: s }));
                       toast.success(`Stage ${s} set as active!`);
                     }}

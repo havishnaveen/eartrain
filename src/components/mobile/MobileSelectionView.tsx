@@ -11,7 +11,7 @@ import { ActiveExerciseRouter } from "../ActiveExerciseRouter";
 import { ALL_EXERCISES } from "../ExerciseList";
 
 export function MobileSelectionView() {
-  const { user } = useAuth();
+  const { user, syncUserSettings } = useAuth();
   const [activeStage, setActiveStage] = useState(1);
   const [activeLevel, setActiveLevel] = useState(1);
   const [activeExercise, setActiveExercise] = useState<{id: string, name: string} | null>(null);
@@ -45,16 +45,16 @@ export function MobileSelectionView() {
 
   const handleStageChange = (stage: number) => {
     setActiveStage(stage);
-    localStorage.setItem('eartrain_active_stage', stage.toString());
+    syncUserSettings({ eartrain_active_stage: stage.toString() });
     if (stage === 3 && (activeLevel < 6 || activeLevel > 10)) {
       setActiveLevel(6);
-      localStorage.setItem('eartrain_active_level', '6');
+      syncUserSettings({ eartrain_active_level: '6' });
     }
   };
 
   const handleLevelChange = (level: number) => {
     setActiveLevel(level);
-    localStorage.setItem('eartrain_active_level', level.toString());
+    syncUserSettings({ eartrain_active_level: level.toString() });
   };
 
   const selectExercise = (id: string, _name: string) => {

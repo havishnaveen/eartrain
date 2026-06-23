@@ -7,6 +7,7 @@ import { supabase, type Profile } from "@/lib/supabase";
 import { motion } from "framer-motion";
 import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
 import { PROFILE_TITLES } from "@/lib/titles";
+import { decodeAvatarAndTitle } from "@/lib/avatarHelpers";
 
 import { AuthModal } from "./AuthModal";
 import { GemShopModal } from "./GemShopModal";
@@ -30,14 +31,16 @@ export function ProgressTab() {
     return () => window.removeEventListener('titleUpdate', handleUpdate);
   }, []);
 
-  const getTitleName = (userId: string, profileActiveTitle?: string | null) => {
-    let activeId = profileActiveTitle;
-    if (user && userId === user.id) {
-       activeId = localStorage.getItem(`eartrain_active_title_${userId}`) || profileActiveTitle;
+  const getTitleName = (p: Profile) => {
+    let activeId = p.active_title;
+    if (user && p.id === user.id) {
+       activeId = localStorage.getItem(`eartrain_active_title_${p.id}`) || p.active_title;
     }
-    if (!activeId) return null;
-    const t = PROFILE_TITLES.find(t => t.id === activeId);
-    return t ? t.name : null;
+    if (activeId) {
+      const t = PROFILE_TITLES.find(t => t.id === activeId);
+      if (t) return t.name;
+    }
+    return null;
   };
   const getGraphData = () => {
     const data = [];
@@ -141,6 +144,10 @@ export function ProgressTab() {
         const { data, error } = await supabase.from('profiles').select('*');
         if (data && data.length > 0 && !error) {
           const modifiedData = (data as Profile[]).map(lbProfile => {
+            const decoded = decodeAvatarAndTitle(lbProfile.avatar_url);
+            lbProfile.avatar_url = decoded.avatar_url;
+            lbProfile.active_title = lbProfile.active_title || decoded.active_title;
+            
             if (lbProfile.display_name?.toLowerCase().includes('havish naveen') && lbProfile.xp < 2562) {
               lbProfile.xp = 2562;
               let cLevel = 1;
@@ -225,10 +232,10 @@ export function ProgressTab() {
             </div>
           </div>
           
-          {getTitleName(user.id, profile.active_title) && (
+          {getTitleName(profile) && (
             <div className="flex-1 flex justify-center w-full md:w-auto my-4 md:my-0 px-2 lg:px-6">
               <div className={`w-full max-w-sm px-4 lg:px-8 py-3 rounded-2xl border-4 text-sm lg:text-lg font-black tracking-[0.2em] uppercase shadow-2xl flex items-center justify-center text-center backdrop-blur-sm ${currentUserOverlay.bgClass} ${currentUserOverlay.name} ${currentUserOverlay.border}`}>
-                <span className="relative z-10 drop-shadow-md">{getTitleName(user.id, profile.active_title)}</span>
+                <span className="relative z-10 drop-shadow-md">{getTitleName(profile)}</span>
               </div>
             </div>
           )}
@@ -439,9 +446,9 @@ export function ProgressTab() {
                   </div>
 
                   <div className="flex items-center gap-2 px-3 flex-shrink-0">
-                    {getTitleName(lbProfile.id, lbProfile.active_title) && (
+                    {getTitleName(lbProfile) && (
                       <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border-2 border-current font-black opacity-80 ${lbOverlay.name}`}>
-                        {getTitleName(lbProfile.id, lbProfile.active_title)}
+                        {getTitleName(lbProfile)}
                       </span>
                     )}
 

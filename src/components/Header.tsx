@@ -11,27 +11,38 @@ import { toast } from "sonner"
 export function Header() {
   const { user, profile } = useAuth()
   const [isBadgesModalOpen, setIsBadgesModalOpen] = useState(false)
+  const [unclaimedCount, setUnclaimedCount] = useState(0)
   const lastToastCount = useRef(-1)
 
   useEffect(() => {
-    if (user && profile && !isBadgesModalOpen) {
-      const claimedStr = localStorage.getItem(`claimedBadges_${user.id}`);
-      const claimedBadges = claimedStr ? JSON.parse(claimedStr) : [];
-      const count = getUnclaimedBadgesCount(profile, claimedBadges);
-      
-      if (count > 0 && count !== lastToastCount.current) {
-        lastToastCount.current = count;
-        toast.success(`You have ${count} unclaimed badge${count > 1 ? 's' : ''}!`, {
-          icon: '🏆',
-          description: 'Click the badges icon to claim your gems!',
-          duration: 6000,
-          action: {
-            label: 'View',
-            onClick: () => setIsBadgesModalOpen(true)
-          }
-        });
+    const updateCount = () => {
+      if (user && profile && !isBadgesModalOpen) {
+        const claimedStr = localStorage.getItem(`claimedBadges_${user.id}`);
+        const claimedBadges = claimedStr ? JSON.parse(claimedStr) : [];
+        const count = getUnclaimedBadgesCount(profile, claimedBadges);
+        setUnclaimedCount(count);
+        
+        if (count > 0 && count !== lastToastCount.current) {
+          lastToastCount.current = count;
+          toast.success(`You have ${count} unclaimed badge${count > 1 ? 's' : ''}!`, {
+            icon: '🏆',
+            description: 'Click the badges icon to claim your gems!',
+            duration: 6000,
+            action: {
+              label: 'View',
+              onClick: () => setIsBadgesModalOpen(true)
+            }
+          });
+        }
+      } else if (user && profile) {
+        const claimedStr = localStorage.getItem(`claimedBadges_${user.id}`);
+        const claimedBadges = claimedStr ? JSON.parse(claimedStr) : [];
+        setUnclaimedCount(getUnclaimedBadgesCount(profile, claimedBadges));
       }
-    }
+    };
+    updateCount();
+    window.addEventListener('syncDataUpdate', updateCount);
+    return () => window.removeEventListener('syncDataUpdate', updateCount);
   }, [user, profile, isBadgesModalOpen]);
 
   return (
@@ -58,13 +69,10 @@ export function Header() {
               >
                 <Award className="w-5 h-5" />
                 {(() => {
-                  const claimedStr = localStorage.getItem(`claimedBadges_${user.id}`);
-                  const claimedBadges = claimedStr ? JSON.parse(claimedStr) : [];
-                  const count = getUnclaimedBadgesCount(profile, claimedBadges);
-                  if (count > 0) {
+                  if (unclaimedCount > 0) {
                     return (
                       <div className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 bg-amber-500 text-white text-[10px] font-black rounded-full shadow-sm animate-pulse border-2 border-white dark:border-[#050608]">
-                        {count > 9 ? '9+' : count}
+                        {unclaimedCount > 9 ? '9+' : unclaimedCount}
                       </div>
                     );
                   }

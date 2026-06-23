@@ -26,8 +26,11 @@ export function SettingsMenu() {
 
   const rankData = getRankForXP(profile.xp);
   const overlay = getRankTierOverlay(rankData.id);
-  
-  const activeTitleObj = profile?.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
+  let effectiveTitleId = profile?.active_title;
+  if (user && profile && profile.id === user.id) {
+    effectiveTitleId = localStorage.getItem(`eartrain_active_title_${profile.id}`) || profile.active_title;
+  }
+  const activeTitleObj = effectiveTitleId ? PROFILE_TITLES.find(t => t.id === effectiveTitleId) : null;
 
   return (
     <div className="relative" ref={menuRef}>

@@ -18,7 +18,7 @@ export type ExerciseContainerProps = {
 };
 
 export function ExerciseContainer({ id, name, stage, onExit, children }: ExerciseContainerProps) {
-  const { user, profile, updateProfile } = useAuth();
+  const { user, profile, updateProfile, syncUserSettings } = useAuth();
   const [mode, setMode] = useState<"practice" | "performance" | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -74,7 +74,7 @@ export function ExerciseContainer({ id, name, stage, onExit, children }: Exercis
       }
       
       if (saved.history.length > 10) saved.history = saved.history.slice(-10);
-      localStorage.setItem(statsKey, JSON.stringify(saved));
+      syncUserSettings({ [statsKey]: saved });
     }
   };
 

@@ -23,6 +23,7 @@
     "bad-words": "^4.0.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
+    "dotenv": "^17.4.2",
     "framer-motion": "^11.0.3",
     "jpeg-js": "^0.4.4",
     "lucide-react": "^0.323.0",

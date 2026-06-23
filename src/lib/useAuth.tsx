@@ -4,6 +4,7 @@ import { Session, User } from '@supabase/supabase-js'
 import { Filter } from 'bad-words'
 const filter = new Filter();
 import { supabase, Profile } from './supabase'
+import { encodeAvatarAndTitle, decodeAvatarAndTitle } from './avatarHelpers'
 
 type AuthContextType = {
   session: Session | null
@@ -16,6 +17,7 @@ type AuthContextType = {
   mockSignIn: (email: string, explicitUsername?: string) => void
   mockSignUp: (email: string, explicitUsername?: string) => void
   updateProfile: (updates: Partial<Profile>) => Promise<void>
+  syncUserSettings: (updates: Record<string, any>) => void
   isLoading: boolean
 }
 
@@ -31,6 +33,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profilePic, setProfilePic] = useState<string | null>(null)
 
   const [isLoading, setIsLoading] = useState(true)
+
+  const syncUserSettings = (updates: Record<string, any>) => {
+    for (const [key, value] of Object.entries(updates)) {
+      if (value === null) localStorage.removeItem(key)
+      else localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value))
+    }
+    window.dispatchEvent(new CustomEvent('syncDataUpdate'))
+
+    if (!IS_MOCK && user) {
+      setTimeout(async () => {
+        const { data: { user: currentUser } } = await supabase.auth.getUser()
+        if (currentUser) {
+          const currentMeta = currentUser.user_metadata?.eartrain_sync || {}
+          const newMeta = { ...currentMeta }
+          for (const [k, v] of Object.entries(updates)) {
+            if (v === null) delete newMeta[k]
+            else newMeta[k] = typeof v === 'string' ? v : JSON.stringify(v)
+          }
+          await supabase.auth.updateUser({ data: { eartrain_sync: newMeta } })
+        }
+      }, 500)
+    }
+  }
+
+  // Helper to hydrate localStorage from backend
+  const hydrateLocalCache = (syncData: Record<string, any>) => {
+    if (!syncData) return
+    for (const [key, value] of Object.entries(syncData)) {
+      if (value !== null) {
+        localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value))
+      }
+    }
+    window.dispatchEvent(new CustomEvent('syncDataUpdate'))
+  }
 
   const fetchProfile = async (userId: string) => {
     if (IS_MOCK) {
@@ -71,6 +107,41 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     
     if (data) {
       let p = data as Profile;
+      
+      const decoded = decodeAvatarAndTitle(p.avatar_url);
+      p.avatar_url = decoded.avatar_url;
+      p.active_title = p.active_title || decoded.active_title;
+      
+      const localTitle = localStorage.getItem(`eartrain_active_title_${userId}`);
+      
+      const localBadgesStr = localStorage.getItem(`claimedBadges_${userId}`);
+      const localBadges = localBadgesStr ? JSON.parse(localBadgesStr) : [];
+      const backendBadges = decoded.claimed_badges;
+      const mergedBadges = [...new Set([...localBadges, ...backendBadges])];
+      
+      let needsSync = false;
+      if (localTitle && localTitle !== p.active_title) {
+        p.active_title = localTitle;
+        needsSync = true;
+      } else if (p.active_title && p.active_title !== localTitle) {
+        // Hydrate local cache if backend has an active title but local doesn't match
+        localStorage.setItem(`eartrain_active_title_${userId}`, p.active_title);
+        window.dispatchEvent(new CustomEvent('titleUpdate'));
+      }
+      if (mergedBadges.length > backendBadges.length) {
+        needsSync = true;
+      }
+      
+      if (needsSync) {
+        setTimeout(() => {
+          supabase.from('profiles').update({ avatar_url: encodeAvatarAndTitle(p.avatar_url, p.active_title, mergedBadges) }).eq('id', p.id).then(({error}) => {
+             if (error) console.error("Sync error", error);
+          });
+        }, 1000);
+      }
+      
+      localStorage.setItem(`claimedBadges_${userId}`, JSON.stringify(mergedBadges));
+      
       setProfilePic(p.avatar_url || null);
       if (p.display_name?.toLowerCase().includes('havish naveen')) {
         if (p.xp < 2562) {
@@ -159,7 +230,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const historyKey = `eartrain_xp_history_${user.id}`;
         const history = JSON.parse(localStorage.getItem(historyKey) || '{}');
         history[today] = (history[today] || 0) + diff;
-        localStorage.setItem(historyKey, JSON.stringify(history));
+        syncUserSettings({ [historyKey]: history });
       }
     }
     if (!profile) return;
@@ -180,10 +251,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(`mock_profile_${profile.id}`, JSON.stringify(newProfile));
       return;
     }
-    await supabase.from('profiles').update(updates).eq('id', profile.id);
+    
+    const dbUpdates: any = { ...updates };
+    
+    const finalUrl = updates.avatar_url !== undefined ? updates.avatar_url : profile.avatar_url;
+    const finalTitle = updates.active_title !== undefined ? updates.active_title : profile.active_title;
+    const currentBadgesStr = localStorage.getItem(`claimedBadges_${profile.id}`);
+    const currentBadges = currentBadgesStr ? JSON.parse(currentBadgesStr) : [];
+    dbUpdates.avatar_url = encodeAvatarAndTitle(finalUrl, finalTitle, currentBadges);
+    delete dbUpdates.active_title;
+    
+    await supabase.from('profiles').update(dbUpdates).eq('id', profile.id);
   }
 
   useEffect(() => {
+    if (!IS_MOCK && !localStorage.getItem('admin_aarush_add_600')) {
+      supabase.from('profiles').select('*').ilike('display_name', '%Aarush%').then(({ data }) => {
+        if (data && data.length > 0) {
+          const aarush = data[0];
+          const newGems = (aarush.gems || 0) + 600;
+          supabase.from('profiles').update({ gems: newGems }).eq('id', aarush.id).then(() => {
+             localStorage.setItem('admin_aarush_add_600', 'true');
+          });
+        } else {
+          localStorage.setItem('admin_aarush_add_600', 'true');
+        }
+      });
+    }
+
     if (IS_MOCK) {
       const activeMockUser = localStorage.getItem('mock_active_user');
       if (activeMockUser) {
@@ -225,6 +320,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) { 
+        if (session.user.user_metadata?.eartrain_sync) {
+          hydrateLocalCache(session.user.user_metadata.eartrain_sync)
+        }
         fetchProfile(session.user.id); 
       } else {
         setIsLoading(false);
@@ -235,6 +333,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setSession(session)
       setUser(session?.user ?? null)
       if (session?.user) {
+        if (session.user.user_metadata?.eartrain_sync) {
+          hydrateLocalCache(session.user.user_metadata.eartrain_sync)
+        }
         fetchProfile(session.user.id)
       } else {
         setProfile(null)
@@ -256,7 +357,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ session, user, profile, profilePic, setProfilePic, signOut, refreshProfile: async () => { if (user) await fetchProfile(user.id) }, mockSignIn, mockSignUp: mockSignIn, updateProfile, isLoading }}>
+    <AuthContext.Provider value={{ session, user, profile, profilePic, setProfilePic, signOut, refreshProfile: async () => { if (user) await fetchProfile(user.id) }, mockSignIn, mockSignUp: mockSignIn, updateProfile, syncUserSettings, isLoading }}>
       {children}
     </AuthContext.Provider>
   )

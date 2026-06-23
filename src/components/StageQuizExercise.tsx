@@ -41,7 +41,7 @@ type StageQuizExerciseProps = {
 };
 
 export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerciseProps) {
-  const { updateProfile, profile, user } = useAuth();
+  const { updateProfile, profile, user, syncUserSettings } = useAuth();
   const [questions, setQuestions] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -136,7 +136,7 @@ export function StageQuizExercise({ stage, level, name, onExit }: StageQuizExerc
     saved.history.push({ attempt: saved.attempts, score: scorePct });
     
     if (saved.history.length > 10) saved.history = saved.history.slice(-10);
-    localStorage.setItem(statsKey, JSON.stringify(saved));
+    syncUserSettings({ [statsKey]: saved });
   };
 
   const renderActiveExercise = () => {

@@ -18,25 +18,30 @@ export function BadgesModal({
   isPublicView?: boolean,
   publicClaimedBadges?: string[]
 }) {
-  const { user, updateProfile } = useAuth();
+  const { user, updateProfile, syncUserSettings } = useAuth();
   const [claimedBadges, setClaimedBadges] = useState<string[]>(isPublicView ? publicClaimedBadges : []);
 
   useEffect(() => {
-    if (!isPublicView && user) {
-      const stored = localStorage.getItem(`claimedBadges_${user.id}`);
-      if (stored) {
-        try {
-          setClaimedBadges(JSON.parse(stored));
-        } catch(e) {}
+    const loadClaimed = () => {
+      if (!isPublicView && user) {
+        const stored = localStorage.getItem(`claimedBadges_${user.id}`);
+        if (stored) {
+          try {
+            setClaimedBadges(JSON.parse(stored));
+          } catch(e) {}
+        }
       }
-    }
+    };
+    loadClaimed();
+    window.addEventListener('syncDataUpdate', loadClaimed);
+    return () => window.removeEventListener('syncDataUpdate', loadClaimed);
   }, [user, isPublicView]);
 
   const claimBadge = (badgeId: string, gems: number) => {
     if (isPublicView || claimedBadges.includes(badgeId) || !profile || !user || !updateProfile) return;
     const newClaimed = [...claimedBadges, badgeId];
     setClaimedBadges(newClaimed);
-    localStorage.setItem(`claimedBadges_${user.id}`, JSON.stringify(newClaimed));
+    syncUserSettings({ [`claimedBadges_${user.id}`]: newClaimed });
     updateProfile({ gems: profile.gems + gems });
     toast.success(`Badge Claimed! +${gems} Gems`, { icon: <Gem className="text-emerald-500" /> });
   };

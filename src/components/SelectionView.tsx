@@ -17,7 +17,7 @@ import { ALL_EXERCISES } from "./ExerciseList";
 import { LESSONS } from "@/lib/lessons";
 
 export function SelectionView() {
-  const { user, profile } = useAuth();
+  const { user, profile, syncUserSettings } = useAuth();
   const [activeStage, setActiveStage] = useState(1);
   const [activeLevel, setActiveLevel] = useState(1);
   const [activeExercise, setActiveExercise] = useState<{id: string, name: string} | null>(null);
@@ -71,11 +71,11 @@ export function SelectionView() {
     const handleStageChanged = (e: any) => {
       const newStage = e.detail;
       setActiveStage(newStage);
-      localStorage.setItem('eartrain_active_stage', newStage.toString());
+      syncUserSettings({ eartrain_active_stage: newStage.toString() });
       
       setActiveLevel(prev => {
         if (newStage === 3 && (prev < 6 || prev > 10)) {
-          localStorage.setItem('eartrain_active_level', '6');
+          syncUserSettings({ eartrain_active_level: '6' });
           return 6;
         }
         return prev;
@@ -90,10 +90,10 @@ export function SelectionView() {
 
   const handleStageChange = (stage: number) => {
     setActiveStage(stage);
-    localStorage.setItem('eartrain_active_stage', stage.toString());
+    syncUserSettings({ eartrain_active_stage: stage.toString() });
     setActiveLevel(prev => {
       if (stage === 3 && (prev < 6 || prev > 10)) {
-        localStorage.setItem('eartrain_active_level', '6');
+        syncUserSettings({ eartrain_active_level: '6' });
         return 6;
       }
       return prev;
@@ -102,7 +102,7 @@ export function SelectionView() {
 
   const handleLevelChange = (level: number) => {
     setActiveLevel(level);
-    localStorage.setItem('eartrain_active_level', level.toString());
+    syncUserSettings({ eartrain_active_level: level.toString() });
   };
 
   const selectExercise = (id: string, _name: string) => {
@@ -321,7 +321,7 @@ export function SelectionView() {
           onComplete={async () => {
             const closeBtn = document.querySelector('#badges-modal-content button');
             if (closeBtn) (closeBtn as HTMLButtonElement).click();
-            localStorage.setItem('tour_done_v13', 'true');
+            syncUserSettings({ tour_done_v13: 'true' });
             if (user && !user.id.startsWith('mock')) {
               await supabase.auth.updateUser({ data: { has_seen_tour: true } });
             }
@@ -331,7 +331,7 @@ export function SelectionView() {
           onSkip={async () => {
             const closeBtn = document.querySelector('#badges-modal-content button');
             if (closeBtn) (closeBtn as HTMLButtonElement).click();
-            localStorage.setItem('tour_done_v13', 'true');
+            syncUserSettings({ tour_done_v13: 'true' });
             if (user && !user.id.startsWith('mock')) {
               await supabase.auth.updateUser({ data: { has_seen_tour: true } });
             }
