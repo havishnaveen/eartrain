@@ -7,7 +7,6 @@ import { supabase, type Profile } from "@/lib/supabase";
 import { motion } from "framer-motion";
 import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
 import { PROFILE_TITLES } from "@/lib/titles";
-import { decodeAvatarAndTitle } from "@/lib/avatarHelpers";
 
 import { AuthModal } from "./AuthModal";
 import { GemShopModal } from "./GemShopModal";
@@ -15,6 +14,11 @@ import { PublicProfileModal } from "./PublicProfileModal";
 import { RankInfoModal } from "./RankInfoModal";
 
 import { useState, useEffect } from "react";
+
+function levelForXP(xp: number): number {
+  const safeXP = Number.isFinite(xp) ? Math.max(0, xp) : 0;
+  return Math.floor(safeXP / 50) + 1;
+}
 
 export function ProgressTab() {
   const { user, profile, profilePic } = useAuth();
@@ -31,16 +35,14 @@ export function ProgressTab() {
     return () => window.removeEventListener('titleUpdate', handleUpdate);
   }, []);
 
-  const getTitleName = (p: Profile) => {
-    let activeId = p.active_title;
-    if (user && p.id === user.id) {
-       activeId = localStorage.getItem(`eartrain_active_title_${p.id}`) || p.active_title;
+  const getTitleName = (userId: string, profileActiveTitle?: string | null) => {
+    let activeId = profileActiveTitle;
+    if (user && userId === user.id) {
+       activeId = localStorage.getItem(`eartrain_active_title_${userId}`) || profileActiveTitle;
     }
-    if (activeId) {
-      const t = PROFILE_TITLES.find(t => t.id === activeId);
-      if (t) return t.name;
-    }
-    return null;
+    if (!activeId) return null;
+    const t = PROFILE_TITLES.find(t => t.id === activeId);
+    return t ? t.name : null;
   };
   const getGraphData = () => {
     const data = [];
@@ -144,15 +146,10 @@ export function ProgressTab() {
         const { data, error } = await supabase.from('profiles').select('*');
         if (data && data.length > 0 && !error) {
           const modifiedData = (data as Profile[]).map(lbProfile => {
-            const decoded = decodeAvatarAndTitle(lbProfile.avatar_url);
-            lbProfile.avatar_url = decoded.avatar_url;
-            lbProfile.active_title = lbProfile.active_title || decoded.active_title;
-            
+            // Owner account override — intentional (see useAuth.tsx)
             if (lbProfile.display_name?.toLowerCase().includes('havish naveen') && lbProfile.xp < 2562) {
               lbProfile.xp = 2562;
-              let cLevel = 1;
-              while (lbProfile.xp >= cLevel * 50) cLevel++;
-              lbProfile.level = cLevel;
+              lbProfile.level = levelForXP(lbProfile.xp);
             }
             return lbProfile;
           }).sort((a, b) => b.xp - a.xp).slice(0, 10);
@@ -181,8 +178,7 @@ export function ProgressTab() {
 
   // Level Logic
   const currentXP = profile.xp;
-  let calcLevel = 1;
-  while (currentXP >= calcLevel * 50) calcLevel++;
+  const calcLevel = levelForXP(currentXP);
   
   const levelStartXP = (calcLevel - 1) * 50;
   const xpIntoLevel = currentXP - levelStartXP;
@@ -232,10 +228,10 @@ export function ProgressTab() {
             </div>
           </div>
           
-          {getTitleName(profile) && (
+          {getTitleName(user.id, profile.active_title) && (
             <div className="flex-1 flex justify-center w-full md:w-auto my-4 md:my-0 px-2 lg:px-6">
               <div className={`w-full max-w-sm px-4 lg:px-8 py-3 rounded-2xl border-4 text-sm lg:text-lg font-black tracking-[0.2em] uppercase shadow-2xl flex items-center justify-center text-center backdrop-blur-sm ${currentUserOverlay.bgClass} ${currentUserOverlay.name} ${currentUserOverlay.border}`}>
-                <span className="relative z-10 drop-shadow-md">{getTitleName(profile)}</span>
+                <span className="relative z-10 drop-shadow-md">{getTitleName(user.id, profile.active_title)}</span>
               </div>
             </div>
           )}
@@ -446,9 +442,9 @@ export function ProgressTab() {
                   </div>
 
                   <div className="flex items-center gap-2 px-3 flex-shrink-0">
-                    {getTitleName(lbProfile) && (
+                    {getTitleName(lbProfile.id, lbProfile.active_title) && (
                       <span className={`text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border-2 border-current font-black opacity-80 ${lbOverlay.name}`}>
-                        {getTitleName(lbProfile)}
+                        {getTitleName(lbProfile.id, lbProfile.active_title)}
                       </span>
                     )}
 

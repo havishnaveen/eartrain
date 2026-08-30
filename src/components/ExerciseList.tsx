@@ -1,277 +1,159 @@
 import { useState } from "react";
-import { Card } from "./ui/card";
-import { useAuth } from "@/lib/useAuth";
-import { ArrowUpDown, Music, Timer, Piano, Target, Compass, Rainbow, Home, ChevronDown, ChevronUp, BarChart, TrendingUp, Brain, Activity } from "lucide-react";
-import { LineChart, Line, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer } from "recharts";
+import { Hand, Lock, ChevronDown, ChevronUp, CheckCircle, Music, Compass, Layers, Award, Ruler, Target } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 type ExerciseListProps = {
   stage: number;
-  level: number;
   onSelectExercise: (id: string, name: string) => void;
 }
 
-export const EXERCISES = [
-  // Stage 1
-  { id: "direction", stage: 1, name: "Note Direction", desc: "Determine if sequence moves up or down.", icon: ArrowUpDown },
-  { id: "melodic-contour", stage: 1, name: "Melodic Contour", desc: "Determine if melody goes Up-Down or Down-Up.", icon: ArrowUpDown },
-  { id: "single-chord", stage: 1, name: "Single vs Chord", desc: "Identify a single note or a chord.", icon: Music },
-  { id: "pitch-memory", stage: 1, name: "Pitch Memory", desc: "Internalize and remember a target note.", icon: Brain },
-  { id: "interval-2-3", stage: 1, name: "Seconds vs Thirds", desc: "Identify 2nd vs 3rd interval.", icon: Music },
-  { id: "note-duration-basic", stage: 1, name: "Note Duration (Basic)", desc: "Whole, Half, or Quarter note.", icon: Timer },
-  
-  // Stage 2
-  { id: "major-minor", stage: 2, name: "Major vs Minor", desc: "Identify major or minor scale melody.", icon: Piano },
-  { id: "consonance-dissonance", stage: 2, name: "Consonance vs Dissonance", desc: "Identify consonant or dissonant intervals.", icon: Activity },
-  { id: "tuning", stage: 2, name: "Tuning", desc: "Identify if note is in tune, sharp, or flat.", icon: Target },
-  { id: "note-duration-extended", stage: 2, name: "Note Duration (Extended)", desc: "Includes eighth and sixteenth notes.", icon: Timer },
-  { id: "interval-4-5", stage: 2, name: "Fourths vs Fifths", desc: "Identify 4th vs 5th interval.", icon: Music },
-  
-  // Stage 3
-  { id: "interval-training", stage: 3, level: 6, name: "Interval Training", desc: "2nd through 7th intervals.", icon: ArrowUpDown },
-  { id: "chord-quality", stage: 3, level: 6, name: "Chord Quality", desc: "Major, Minor, Augmented, Diminished triads.", icon: Piano },
-  { id: "scale-type", stage: 3, level: 6, name: "Scale Type", desc: "Major and various minor scales.", icon: Rainbow },
-  { id: "time-sig", stage: 3, level: 6, name: "Time Signature", desc: "Identify time signature from a melody.", icon: Timer },
-  { id: "seventh-chords", stage: 3, level: 7, name: "7th Chord Quality", desc: "Add 7ths to chord recognition.", icon: Piano },
-  { id: "chord-inversions", stage: 3, level: 8, name: "Chord Inversions", desc: "Identify inverted chords.", icon: Piano },
-  { id: "cadences", stage: 3, level: 8, name: "Cadences", desc: "Authentic, Plagal, Deceptive, Half.", icon: Home },
-  { id: "interval-extended", stage: 3, level: 9, name: "Extended Intervals", desc: "Intervals across multiple octaves.", icon: ArrowUpDown },
-  { id: "cadences-extended", stage: 3, level: 9, name: "Extended Cadences", desc: "Longer cadence resolution.", icon: Home },
-  { id: "advanced-scales", stage: 3, level: 10, name: "Advanced Scales", desc: "Pentatonic, Blues, Whole Tone.", icon: Rainbow },
-  { id: "wide-intervals", stage: 3, level: 10, name: "Wide Intervals", desc: "Intervals up to two octaves.", icon: ArrowUpDown },
-  
-  // Stage 4
-  { id: "exact-note", stage: 4, name: "Exact Note Recognition", desc: "Identify the exact note being played.", icon: Target },
-  { id: "mode-classification", stage: 4, name: "Mode Classification", desc: "Identify Dorian, Phrygian, Lydian, etc.", icon: Compass },
-  { id: "very-wide-intervals", stage: 4, name: "Very Wide Intervals", desc: "Intervals across 3 octaves.", icon: ArrowUpDown },
-];
-
-const STAGE_1_2_4_QUIZZES = [1, 2, 4].map(stage => ({
-    id: `stage-${stage}-quiz`,
-    stage,
-    name: `Stage ${stage} Quiz`,
-    desc: "Test your mastery of all topics in this stage! 20 questions, XP rewards.",
-    icon: Target,
-    isQuiz: true,
-}));
-
-const STAGE_3_QUIZZES = [6, 7, 8, 9, 10].map(level => ({
-    id: `stage-3-level-${level}-quiz`,
-    stage: 3,
-    level,
-    name: `Level ${level} Quiz`,
-    desc: `Test your mastery of all Level ${level} topics! 20 questions, XP rewards.`,
-    icon: Target,
-    isQuiz: true,
-}));
-
 export const ALL_EXERCISES = [
-  ...STAGE_1_2_4_QUIZZES,
-  ...STAGE_3_QUIZZES,
-  ...EXERCISES
+  // Phase 1
+  { id: "major-minor-intro", name: "Lesson 1: Major vs Minor Basics", desc: "Listen to the melody. Is it Major (Happy) or Minor (Sad)?", phase: "Phase 1: Hand Positions", icon: Music },
+  { id: "major-anchor", name: "Lesson 2: The Major Anchor", desc: "Map a full 5-finger position and lock it in.", phase: "Phase 1: Hand Positions", icon: Hand },
+  { id: "minor-adjustment", name: "Lesson 3: The Minor Adjustment", desc: "Adjust your fingers to match minor key signatures.", phase: "Phase 1: Hand Positions", icon: Hand },
+  { id: "neighborhood-leap", name: "Lesson 4: High vs Low Neighborhoods", desc: "Leap between C and G treble positions.", phase: "Phase 1: Hand Positions", icon: Hand },
+  
+  // Phase 2
+  { id: "step-skip", name: "Lesson 5: Step or Skip?", desc: "Differentiate between steps (2nds) and skips (3rds).", phase: "Phase 2: Intervals Inside the Hand", icon: Music },
+  { id: "boundary-jump", name: "Lesson 6: The Boundary Jump", desc: "Identify internal skips (3rds) vs full hand jumps (5ths).", phase: "Phase 2: Intervals Inside the Hand", icon: Music },
+
+  // Phase 3
+  { id: "high-out-of-bounds", name: "Lesson 7: High Out-of-Bounds", desc: "Hear when a melody reaches above the 5-finger range to A.", phase: "Phase 3: Catching Out-of-Bounds Notes", icon: Compass },
+  { id: "low-out-of-bounds", name: "Lesson 8: Low Out-of-Bounds", desc: "Hear when a melody dips below G position to F#.", phase: "Phase 3: Catching Out-of-Bounds Notes", icon: Compass },
+
+  // Phase 4
+  { id: "neighbor-shift", name: "Lesson 9: The Neighbor Shift", desc: "Hear key center shifts up 1 step (C Major to D Minor).", phase: "Phase 4: Gentle Shifting", icon: Layers },
+  { id: "i-to-v-leap", name: "Lesson 10: The I to V Jump", desc: "Hear leaps from the Home key (I) to Dominant (V).", phase: "Phase 4: Gentle Shifting", icon: Layers },
+  { id: "melody-tracker", name: "Lesson 11: The Position Tracker", desc: "Track key shifts and reaches in real-time with F\u00FCr Elise.", phase: "Phase 4: Gentle Shifting", icon: Award },
+
+  // Phase 5
+  { id: "fourth-vs-fifth", name: "Lesson 12: 4th vs 5th", desc: "Distinguish between the compact 4th and the full-stretch 5th.", phase: "Phase 5: Expanding the Map", icon: Ruler },
+  { id: "sixth-vs-seventh", name: "Lesson 13: 6th vs 7th", desc: "Differentiate between the large 6th leap and the dissonant 7th stretch.", phase: "Phase 5: Expanding the Map", icon: Ruler },
+  { id: "octave-teleport", name: "Lesson 14: Octave (8th)", desc: "Hear when a melody jumps to the same note in a new register.", phase: "Phase 5: Expanding the Map", icon: Target },
+  { id: "thumb-tuck", name: "Lesson 15: Tuck & Cross", desc: "Recognize scale runs that go beyond 5 fingers.", phase: "Phase 5: Expanding the Map", icon: Hand },
+
+  // Phase 6
+  { id: "parallel-slide", name: "Lesson 16: Parallel Shift", desc: "Hear the entire hand shift up or down one step.", phase: "Phase 6: Seamless Navigation", icon: Layers },
+  { id: "triad-tracking", name: "Lesson 17: Tonic (I) & Dominant (V)", desc: "Identify I, IV, and V chord zones by ear.", phase: "Phase 6: Seamless Navigation", icon: Music },
+
+  // Phase 7
+  { id: "degrees-123", name: "Lesson 18: I, II, III", desc: "Identify the Tonic, Supertonic, and Mediant degrees.", phase: "Phase 7: Scale Degrees", icon: Music },
+  { id: "degrees-45", name: "Lesson 19: IV, V", desc: "Identify the Subdominant and Dominant degrees.", phase: "Phase 7: Scale Degrees", icon: Music },
+  { id: "degrees-67", name: "Lesson 20: VI, VII", desc: "Identify the Submediant and Leading Tone degrees.", phase: "Phase 7: Scale Degrees", icon: Music },
+  { id: "master-navigator", name: "Lesson 21: Master Navigator", desc: "Final Challenge: Track complex movements in a complete composition.", phase: "Phase 7: Scale Degrees", icon: Award },
 ];
 
-export function ExerciseList({ stage, level, onSelectExercise }: ExerciseListProps) {
-  const filtered = ALL_EXERCISES.filter(ex => {
-    if (ex.stage !== stage) return false;
-    if (stage === 3 && (ex as any).level && (ex as any).level > level) return false;
-    if (stage === 3 && (ex as any).isQuiz && (ex as any).level !== level) return false;
-    return true;
-  }).sort((a: any, b: any) => (b.level || 0) - (a.level || 0));
+export function ExerciseList({ onSelectExercise }: ExerciseListProps) {
+  const [isExpanded, setIsExpanded] = useState(true);
 
-  // Light mode: vibrant gradients per stage. Dark mode: warm dark base with unique accent glow per stage.
-  const getStageClasses = (s: number) => {
-    if (s === 1) return {
-      color: "text-orange-600 dark:text-white", bgIcon: "bg-orange-500/10 dark:bg-white/20",
-      lightBg: "absolute inset-0 bg-white/80 dark:hidden",
-      darkBg: "absolute inset-0 bg-[#1a1210] hidden dark:block",
-      darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-orange-600/20 rounded-full blur-3xl hidden dark:block",
-      darkAccent2: "absolute -top-10 -left-10 w-32 h-32 bg-amber-500/10 rounded-full blur-3xl hidden dark:block",
-      glowClass: "hover:shadow-[0_0_30px_rgba(234,88,12,0.1)] dark:hover:shadow-[0_0_20px_rgba(234,88,12,0.15)]",
-      lightBorder: "border-orange-200 dark:border-orange-800/40",
-      topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-amber-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
-    };
-    if (s === 2) return {
-      color: "text-amber-600 dark:text-white", bgIcon: "bg-amber-500/10 dark:bg-white/20",
-      lightBg: "absolute inset-0 bg-white/80 dark:hidden",
-      darkBg: "absolute inset-0 bg-[#171012] hidden dark:block",
-      darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-amber-600/20 rounded-full blur-3xl hidden dark:block",
-      darkAccent2: "absolute -top-10 -left-10 w-32 h-32 bg-red-500/10 rounded-full blur-3xl hidden dark:block",
-      glowClass: "hover:shadow-[0_0_30px_rgba(245,158,11,0.1)] dark:hover:shadow-[0_0_20px_rgba(225,29,72,0.15)]",
-      lightBorder: "border-amber-200 dark:border-amber-800/40",
-      topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-yellow-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
-    };
-    if (s === 3) return {
-      color: "text-amber-600 dark:text-white", bgIcon: "bg-amber-500/10 dark:bg-white/20",
-      lightBg: "absolute inset-0 bg-white/80 dark:hidden",
-      darkBg: "absolute inset-0 bg-[#150e10] hidden dark:block",
-      darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-red-700/20 rounded-full blur-3xl hidden dark:block",
-      darkAccent2: "absolute -top-10 -left-10 w-32 h-32 bg-orange-600/10 rounded-full blur-3xl hidden dark:block",
-      glowClass: "hover:shadow-[0_0_30px_rgba(244,63,94,0.1)] dark:hover:shadow-[0_0_20px_rgba(185,28,28,0.15)]",
-      lightBorder: "border-amber-200 dark:border-red-800/40",
-      topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
-    };
-    return {
-      color: "text-yellow-600 dark:text-white", bgIcon: "bg-yellow-500/10 dark:bg-white/20",
-      lightBg: "absolute inset-0 bg-white/80 dark:hidden",
-      darkBg: "absolute inset-0 bg-[#18140e] hidden dark:block",
-      darkAccent: "absolute -bottom-10 -right-10 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl hidden dark:block",
-      darkAccent2: "absolute -top-10 -left-10 w-32 h-32 bg-yellow-600/10 rounded-full blur-3xl hidden dark:block",
-      glowClass: "hover:shadow-[0_0_30px_rgba(250,204,21,0.1)] dark:hover:shadow-[0_0_20px_rgba(245,158,11,0.15)]",
-      lightBorder: "border-yellow-200 dark:border-amber-800/40",
-      topAccent: "absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-400 to-orange-400 dark:from-orange-500/40 dark:via-amber-500/20 dark:to-transparent",
-    };
-  }
+  const checkUnlocked = (_index: number) => {
+    const ex = ALL_EXERCISES[_index];
+    if (ex.id === "master-navigator") {
+      return false; // TEMPORARILY LOCK LESSON 21
+    }
+    return true; // TEMPORARILY UNLOCKED ALL OTHER LESSONS
+    /*
+    if (_index === 0) return true;
+    
+    // Unlock if the previous exercise has been completed
+    const prevExercise = ALL_EXERCISES[_index - 1];
+    return prevExercise ? checkCompleted(prevExercise.id) : false;
+    */
+  };
 
-  const { color, bgIcon, lightBg, darkBg, darkAccent, darkAccent2, glowClass, lightBorder, topAccent } = getStageClasses(stage);
-  
-  const [expandedStatsId, setExpandedStatsId] = useState<string | null>(null);
-  const { user } = useAuth();
-
-  const getExerciseStats = (id: string) => {
-    if (!user) return null;
-    const saved = localStorage.getItem(`eartrain_stats_${user.id}_${id}`);
-    if (!saved) return null;
-    const parsed = JSON.parse(saved);
-    if (!parsed || !parsed.attempts || parsed.attempts === 0) return null;
-
-    const history = parsed.history as { attempt: number, score: number }[];
-    const avg = Math.round(history.reduce((acc, curr) => acc + curr.score, 0) / history.length);
-    const best = Math.max(...history.map(h => h.score));
-
-    return {
-      attempts: parsed.attempts,
-      average: `${avg}%`,
-      best: `${best}%`,
-      history
-    };
+  const checkCompleted = (id: string) => {
+    return localStorage.getItem(`et_v3_completed_${id}`) === 'true';
   };
 
   return (
-    <div>
-      <h3 className="text-muted-foreground text-sm font-bold uppercase tracking-widest mb-5 ml-1">Available Exercises</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-        {filtered.map((ex) => {
-          const Icon = ex.icon;
-          return (
-            <Card key={ex.id} onClick={() => onSelectExercise(ex.id, ex.name)} className={`group cursor-pointer border flex flex-col justify-between min-h-[240px] transition-all duration-500 relative overflow-hidden hover:scale-[1.02] ${glowClass} ${lightBorder} ${(ex as any).isQuiz ? 'ring-2 ring-orange-500 shadow-xl shadow-orange-500/20' : ''}`}>
-              {/* Light mode: white bg */}
-              {(ex as any).isQuiz && <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-amber-500/10 dark:from-orange-500/20 dark:to-amber-500/20" />}
-              <div className={lightBg} />
-              {/* Dark mode: warm dark base + subtle colored accent blobs */}
-              <div className={darkBg} />
-              <div className={darkAccent} />
-              <div className={darkAccent2} />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-transparent group-hover:bg-black/5 dark:group-hover:bg-transparent transition-colors" />
-              {/* Top accent line */}
-              <div className={topAccent} />
-              
-              {(ex as any).isQuiz && (
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] font-black tracking-widest shadow-md z-30 animate-pulse">
-                  QUIZ
-                </div>
-              )}
-              
-              <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-orange-500/10 dark:bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all group-hover:scale-110 border border-orange-200 dark:border-white/10 z-20">
-                <div className={`w-0 h-0 border-t-[6px] border-t-transparent border-l-[10px] border-l-orange-500 dark:border-l-white border-b-[6px] border-b-transparent ml-1`}></div>
-              </div>
-              <div className="p-8 z-10 relative">
-                <div className="flex justify-between items-start mb-6">
-                  <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${bgIcon} dark:bg-white/5 dark:border dark:border-white/10 shadow-inner`}>
-                    <Icon className={`w-7 h-7 ${color} dark:text-orange-300`} />
+    <div className="max-w-3xl mx-auto w-full space-y-6">
+      <div 
+        className="bg-orange-500/10 border-2 border-orange-200 dark:border-orange-500/30 rounded-xl p-4 flex justify-between items-center cursor-pointer hover:bg-orange-500/20 transition-colors"
+        onClick={() => setIsExpanded(!isExpanded)}
+      >
+        <div>
+          <h3 className="text-xl font-serif font-bold text-orange-950 dark:text-orange-100">Keyboard Position Ear Training (21 Lessons)</h3>
+          <p className="text-sm text-orange-800/70 dark:text-orange-200/60 font-medium mt-1">Master anchoring, intervals, stretches, and key center shifts by ear.</p>
+        </div>
+        <div>
+          {isExpanded ? <ChevronUp className="w-6 h-6 text-orange-500" /> : <ChevronDown className="w-6 h-6 text-orange-500" />}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {isExpanded && (
+          <motion.div 
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden space-y-4"
+          >
+            {(() => {
+              // Group exercises by phase
+              const grouped: Record<string, typeof ALL_EXERCISES> = {};
+              ALL_EXERCISES.forEach(ex => {
+                if (!grouped[ex.phase]) grouped[ex.phase] = [];
+                grouped[ex.phase].push(ex);
+              });
+
+              return Object.entries(grouped).map(([phaseName, phaseExercises]) => (
+                <div key={phaseName} className="mb-8 last:mb-0">
+                  <h4 className="text-sm font-bold text-orange-700/60 dark:text-orange-300/50 uppercase tracking-widest mb-4 px-2 border-b-2 border-orange-200/50 dark:border-orange-500/20 pb-2">
+                    {phaseName}
+                  </h4>
+                  <div className="space-y-4">
+                    {phaseExercises.map((ex) => {
+                      const globalIndex = ALL_EXERCISES.findIndex(e => e.id === ex.id);
+                      const unlocked = checkUnlocked(globalIndex);
+                      const completed = checkCompleted(ex.id);
+                      const Icon = unlocked ? ex.icon : Lock;
+                      
+                      return (
+                        <div 
+                          key={ex.id}
+                          onClick={() => unlocked && onSelectExercise(ex.id, ex.name)}
+                          className={`relative overflow-hidden rounded-xl border-2 transition-all duration-300 flex items-center p-4 sm:p-6 ${
+                            unlocked 
+                              ? "cursor-pointer bg-white dark:bg-card border-orange-200 dark:border-orange-500/30 hover:border-orange-500 hover:shadow-lg hover:-translate-y-1" 
+                              : "cursor-not-allowed bg-stone-100 dark:bg-stone-900 border-stone-200 dark:border-stone-800 opacity-60 grayscale"
+                          }`}
+                        >
+                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center mr-6 shrink-0 ${
+                            unlocked 
+                              ? "bg-orange-500/10 text-orange-600 dark:text-orange-400" 
+                              : "bg-stone-200 dark:bg-stone-800 text-stone-500"
+                          }`}>
+                            <Icon className="w-6 h-6" />
+                          </div>
+                          
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3">
+                              <h4 className={`font-serif text-xl font-bold ${
+                                unlocked ? "text-orange-950 dark:text-white" : "text-stone-700 dark:text-stone-400"
+                              }`}>{ex.name}</h4>
+                              {completed && <CheckCircle className="w-5 h-5 text-green-500" />}
+                            </div>
+                            <p className={`text-sm mt-1 font-medium ${
+                              unlocked ? "text-orange-800/70 dark:text-white/60" : "text-stone-500 dark:text-stone-500"
+                            }`}>{ex.desc}</p>
+                          </div>
+                          
+                          {!unlocked && (
+                            <div className="absolute right-6 text-stone-400 font-bold uppercase tracking-widest text-xs hidden sm:block">
+                              Locked
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
                 </div>
-                <h4 className="font-serif text-2xl font-bold text-orange-950 dark:text-white mb-3 tracking-tight leading-tight group-hover:text-orange-900 dark:group-hover:text-white transition-colors">{ex.name}</h4>
-                <p className="text-sm text-orange-800/70 dark:text-white/60 mb-5 font-semibold leading-relaxed">{ex.desc}</p>
-                
-                {(ex as any).level && (
-                  <span className="inline-block px-3 py-1.5 rounded-md text-xs font-extrabold text-orange-500 bg-orange-500/10">
-                    Level {(ex as any).level}+
-                  </span>
-                )}
-              </div>
-              
-              {/* View Stats Section */}
-              <div 
-                className="relative z-20 border-t border-black/5 dark:border-white/5 bg-black/5 dark:bg-black/40 backdrop-blur-sm mt-auto"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setExpandedStatsId(expandedStatsId === ex.id ? null : ex.id);
-                }}
-              >
-                <div className="py-3 px-4 flex items-center justify-center gap-2 text-sm font-bold text-orange-800/60 dark:text-white/50 hover:text-orange-900 dark:hover:text-white transition-colors">
-                  <BarChart className="w-4 h-4" />
-                  {expandedStatsId === ex.id ? 'Hide Stats' : 'View Stats'}
-                  {expandedStatsId === ex.id ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </div>
-                
-                {expandedStatsId === ex.id && (
-                  (() => {
-                    const stats = getExerciseStats(ex.id);
-                    if (!stats) {
-                      return (
-                        <div className="p-6 border-t border-black/5 dark:border-white/5 animate-in slide-in-from-top-2 relative overflow-hidden" onClick={e => e.stopPropagation()}>
-                          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/5 dark:bg-white/5 backdrop-blur-md">
-                            <span className="px-4 py-2 bg-white/80 dark:bg-black/60 rounded-xl font-black text-orange-900 dark:text-orange-200 shadow-xl border border-orange-200 dark:border-orange-500/30">
-                              You haven't done this exercise yet.
-                            </span>
-                          </div>
-                          <div className="opacity-20 pointer-events-none select-none filter blur-sm">
-                            <div className="grid grid-cols-4 gap-3 mb-6">
-                              {[1, 2, 3, 4].map(i => (
-                                <div key={i} className="bg-white dark:bg-white/5 rounded-xl p-3 text-center shadow-sm h-16"></div>
-                              ))}
-                            </div>
-                            <div className="h-32 w-full bg-white dark:bg-white/5 rounded-xl"></div>
-                          </div>
-                        </div>
-                      );
-                    }
-                    
-                    return (
-                      <div className="p-6 border-t border-black/5 dark:border-white/5 animate-in slide-in-from-top-2" onClick={e => e.stopPropagation()}>
-                        <div className="grid grid-cols-4 gap-3 mb-6">
-                          <div className="bg-white dark:bg-white/5 rounded-xl p-3 text-center shadow-sm">
-                            <div className="text-xl font-black text-orange-950 dark:text-white">{stats.attempts}</div>
-                            <div className="text-[10px] uppercase font-bold text-orange-800/60 dark:text-white/50">Attempts</div>
-                          </div>
-                          <div className="bg-white dark:bg-white/5 rounded-xl p-3 text-center shadow-sm">
-                            <div className="text-xl font-black text-orange-950 dark:text-white">{stats.average}</div>
-                            <div className="text-[10px] uppercase font-bold text-orange-800/60 dark:text-white/50">Average</div>
-                          </div>
-                          <div className="bg-white dark:bg-emerald-500/10 rounded-xl p-3 text-center shadow-sm border border-emerald-100 dark:border-emerald-500/20">
-                            <div className="text-xl font-black text-emerald-600 dark:text-emerald-400">{stats.best}</div>
-                            <div className="text-[10px] uppercase font-bold text-emerald-700/60 dark:text-emerald-500/60">Best</div>
-                          </div>
-                          <div className="bg-white dark:bg-white/5 rounded-xl p-3 flex flex-col items-center justify-center shadow-sm">
-                            <TrendingUp className="w-5 h-5 text-emerald-500 mb-1" />
-                            <div className="text-[10px] uppercase font-bold text-orange-800/60 dark:text-white/50">Trend</div>
-                          </div>
-                        </div>
-                        
-                        <div className="h-32 w-full">
-                          <ResponsiveContainer width="100%" height="100%">
-                            <LineChart data={stats.history}>
-                              <XAxis dataKey="attempt" axisLine={false} tickLine={false} tick={{fontSize: 10, fill: '#888'}} />
-                              <YAxis axisLine={false} tickLine={false} tick={{fontSize: 10, fill: '#888'}} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} />
-                              <RechartsTooltip 
-                                contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px', fontWeight: 'bold' }}
-                                itemStyle={{ color: '#fff' }}
-                                formatter={(value: number) => [`${value}%`, 'Score']}
-                              />
-                              <Line type="monotone" dataKey="score" stroke="#f97316" strokeWidth={3} dot={{r: 4, fill: '#f97316', strokeWidth: 0}} activeDot={{r: 6}} />
-                            </LineChart>
-                          </ResponsiveContainer>
-                        </div>
-                      </div>
-                    );
-                  })()
-                )}
-              </div>
-            </Card>
-          )
-        })}
-      </div>
+              ));
+            })()}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -9,6 +9,15 @@ const SAMPLE_MAP: Record<string, string> = {
 
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
+const FLAT_TO_SHARP: Record<string, string> = {
+  "Db": "C#", "Eb": "D#", "Gb": "F#", "Ab": "G#", "Bb": "A#"
+};
+
+const normalizeNote = (note: string) => {
+  const n = note.replace(/[0-9]/g, '');
+  return FLAT_TO_SHARP[n] || n;
+};
+
 let audioCtx: AudioContext | null = null;
 const activeSources = new Set<AudioBufferSourceNode>();
 const loadingPromises = new Map<string, Promise<AudioBuffer | null>>();
@@ -26,12 +35,12 @@ export const waitAudio = (ms: number) => {
   });
 };
 
-export const initAudio = () => {
+export const initAudio = async () => {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
   }
   if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
+    await audioCtx.resume();
   }
 };
 
@@ -58,8 +67,8 @@ const getSampleUrl = (note: string, octave: number) => {
 };
 
 export const loadSample = async (note: string, octave: number): Promise<AudioBuffer | null> => {
-  if (!audioCtx) initAudio();
-  note = note.replace(/[0-9]/g, '');
+  if (!audioCtx) await initAudio();
+  note = normalizeNote(note);
   const key = `${note}${octave}`;
   
   if (bufferCache.has(key)) return bufferCache.get(key)!;
@@ -97,7 +106,7 @@ const playSynthNote = (freq: number, duration: number, vol: number) => {
 };
 
 const noteToFreq = (note: string, octave: number) => {
-  note = note.replace(/[0-9]/g, '');
+  note = normalizeNote(note);
   let semitones = NOTE_NAMES.indexOf(note);
   if (semitones === -1) semitones = 0;
   return 440 * Math.pow(2, (octave - 4) + (semitones - 9) / 12);
@@ -116,7 +125,7 @@ export const preloadAllNotes = async () => {
 
 export const playNote = async (note: string, octave: number, duration: number = 2, vol: number = 1, delayMs: number = 0, detuneCents: number = 0) => {
   const session = currentAudioSession;
-  note = note.replace(/[0-9]/g, '');
+  note = normalizeNote(note);
   if (!audioCtx) initAudio();
   const buffer = await loadSample(note, octave);
   
@@ -157,7 +166,7 @@ export const playNote = async (note: string, octave: number, duration: number = 
 
 export const scheduleNote = async (note: string, octave: number, duration: number, vol: number, startTime: number) => {
   const session = currentAudioSession;
-  note = note.replace(/[0-9]/g, '');
+  note = normalizeNote(note);
   if (!audioCtx) initAudio();
   const buffer = await loadSample(note, octave);
   
@@ -263,7 +272,8 @@ export const playSequenceWithUI = async (
   onActiveNotes: (notes: string[]) => void
 ) => {
   const session = currentAudioSession;
-  if (!audioCtx) initAudio();
+  if (!audioCtx) await initAudio();
+  if (audioCtx?.state === 'suspended') await audioCtx.resume();
   
   const loadPromises: Promise<any>[] = [];
   events.forEach(ev => {

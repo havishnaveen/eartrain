@@ -5,7 +5,7 @@ import { X, Shield, Diamond, Store, Tag } from "lucide-react";
 import { PROFILE_TITLES } from "@/lib/titles";
 
 export function GemShopModal({ onClose }: { onClose: () => void }) {
-  const { profile, updateProfile, user, syncUserSettings } = useAuth();
+  const { profile, updateProfile, user } = useAuth();
   const [isBuying, setIsBuying] = useState(false);
   const [unlockedTitles, setUnlockedTitles] = useState<string[]>([]);
   const [activeTitle, setActiveTitle] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
     
     const newUnlocked = [...unlockedTitles, id];
     setUnlockedTitles(newUnlocked);
-    syncUserSettings({ [`eartrain_unlocked_titles_${user.id}`]: newUnlocked });
+    localStorage.setItem(`eartrain_unlocked_titles_${user.id}`, JSON.stringify(newUnlocked));
     
     setIsBuying(false);
     toast.success("Title purchased!");
@@ -40,7 +40,7 @@ export function GemShopModal({ onClose }: { onClose: () => void }) {
   const handleEquipTitle = (id: string) => {
     if (!user?.id) return;
     setActiveTitle(id);
-    syncUserSettings({ [`eartrain_active_title_${user.id}`]: id });
+    localStorage.setItem(`eartrain_active_title_${user.id}`, id);
     updateProfile({ active_title: id });
     toast.success("Title equipped!");
     window.dispatchEvent(new Event('titleUpdate'));

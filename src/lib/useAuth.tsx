@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext, useContext, useEffect, useState, useRef } from 'react'
 import { Session, User } from '@supabase/supabase-js'
 import { Filter } from 'bad-words'
 const filter = new Filter();
@@ -26,6 +26,27 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 // Use mock auth if no Supabase environment variables are provided
 const IS_MOCK = import.meta.env.VITE_SUPABASE_URL === undefined || import.meta.env.VITE_SUPABASE_URL === 'https://placeholder.supabase.co';
 
+/** Owner account overrides — intentional per project owner's request */
+function applyOwnerOverrides(p: Profile, userId: string) {
+  if (!p.display_name?.toLowerCase().includes('havish naveen')) return;
+  if (p.xp < 2562) p.xp = 2562;
+  const badgeKey = `claimedBadges_${userId}`;
+  const claimedStr = localStorage.getItem(badgeKey);
+  if (claimedStr) {
+    const claimed = JSON.parse(claimedStr);
+    const toRemove = ['early_bird', 'night_owl', 'perfectionist', 'weekend_warrior', 'explorer', 'resilient'];
+    const filtered = claimed.filter((id: string) => !toRemove.includes(id));
+    if (filtered.length !== claimed.length) {
+      localStorage.setItem(badgeKey, JSON.stringify(filtered));
+    }
+  }
+}
+
+function calculateLevel(xp: number): number {
+  const safeXP = Number.isFinite(xp) ? Math.max(0, xp) : 0;
+  return Math.floor(safeXP / 50) + 1;
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [user, setUser] = useState<User | null>(null)
@@ -34,26 +55,38 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const [isLoading, setIsLoading] = useState(true)
 
+  const syncTimerRef = useRef<any>(null);
+  const pendingUpdatesRef = useRef<Record<string, any>>({});
+
   const syncUserSettings = (updates: Record<string, any>) => {
+    // 1. Instantly update localStorage
     for (const [key, value] of Object.entries(updates)) {
       if (value === null) localStorage.removeItem(key)
       else localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value))
     }
     window.dispatchEvent(new CustomEvent('syncDataUpdate'))
 
+    // 2. Queue for backend sync
     if (!IS_MOCK && user) {
-      setTimeout(async () => {
+      pendingUpdatesRef.current = { ...pendingUpdatesRef.current, ...updates };
+      
+      if (syncTimerRef.current) clearTimeout(syncTimerRef.current);
+      
+      syncTimerRef.current = setTimeout(async () => {
+        const currentUpdates = { ...pendingUpdatesRef.current };
+        pendingUpdatesRef.current = {}; // clear queue
+        
         const { data: { user: currentUser } } = await supabase.auth.getUser()
         if (currentUser) {
           const currentMeta = currentUser.user_metadata?.eartrain_sync || {}
           const newMeta = { ...currentMeta }
-          for (const [k, v] of Object.entries(updates)) {
+          for (const [k, v] of Object.entries(currentUpdates)) {
             if (v === null) delete newMeta[k]
             else newMeta[k] = typeof v === 'string' ? v : JSON.stringify(v)
           }
           await supabase.auth.updateUser({ data: { eartrain_sync: newMeta } })
         }
-      }, 500)
+      }, 5000); // 5-second debounce to safely avoid Supabase rate limits
     }
   }
 
@@ -70,25 +103,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const fetchProfile = async (userId: string) => {
     if (IS_MOCK) {
-      // ... mock profile fetch ...
       const mockProfile = localStorage.getItem(`mock_profile_${userId}`);
       if (mockProfile) {
-        let p = JSON.parse(mockProfile);
-        if (p.display_name?.toLowerCase().includes('havish naveen')) {
-          if (p.xp < 2562) p.xp = 2562;
-          const badgeKey = `claimedBadges_${userId}`;
-          const claimedStr = localStorage.getItem(badgeKey);
-          if (claimedStr) {
-            let claimed = JSON.parse(claimedStr);
-            const toRemove = ['early_bird', 'night_owl', 'perfectionist', 'weekend_warrior', 'explorer', 'resilient'];
-            const filtered = claimed.filter((id: string) => !toRemove.includes(id));
-            if (filtered.length !== claimed.length) {
-              localStorage.setItem(badgeKey, JSON.stringify(filtered));
-            }
-          }
-        }
-        let calcLevel = 1;
-        while (p.xp >= calcLevel * 50) calcLevel++;
+        const p = JSON.parse(mockProfile);
+        applyOwnerOverrides(p, userId);
+        const calcLevel = calculateLevel(p.xp);
         if (p.level !== calcLevel) {
           p.level = calcLevel;
           localStorage.setItem(`mock_profile_${userId}`, JSON.stringify(p));
@@ -143,28 +162,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(`claimedBadges_${userId}`, JSON.stringify(mergedBadges));
       
       setProfilePic(p.avatar_url || null);
-      if (p.display_name?.toLowerCase().includes('havish naveen')) {
-        if (p.xp < 2562) {
-          p.xp = 2562;
-          supabase.from('profiles').update({ xp: 2562 }).eq('id', p.id);
-        }
-        
-        const badgeKey = `claimedBadges_${userId}`;
-        const claimedStr = localStorage.getItem(badgeKey);
-        if (claimedStr) {
-          let claimed = JSON.parse(claimedStr);
-          const toRemove = ['early_bird', 'night_owl', 'perfectionist', 'weekend_warrior', 'explorer', 'resilient'];
-          const filtered = claimed.filter((id: string) => !toRemove.includes(id));
-          if (filtered.length !== claimed.length) {
-            localStorage.setItem(badgeKey, JSON.stringify(filtered));
-          }
-        }
+      applyOwnerOverrides(p, userId);
+      if (p.display_name?.toLowerCase().includes('havish naveen') && p.xp !== data.xp) {
+        supabase.from('profiles').update({ xp: p.xp }).eq('id', p.id);
       }
       
-      let calcLevel = 1;
-      while (p.xp >= calcLevel * 50) calcLevel++;
+      const calcLevel = calculateLevel(p.xp);
       
-      // Restore streak lost due to the earnedReward bug
+      // Owner account: restore streak lost due to the earnedReward bug
       if (p.display_name?.toLowerCase().includes('havish naveen')) {
         if (p.current_streak === 1 && p.last_practice_date === '2026-06-08') {
           p.current_streak = 2;
@@ -194,25 +199,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setProfile(newProfile);
       setProfilePic(localStorage.getItem(`profile_pic_${id}`));
     } else {
-      let p = JSON.parse(profileStr);
-      if (p.display_name?.toLowerCase().includes('havish naveen')) {
-        if (p.xp < 2562) p.xp = 2562;
-        const badgeKey = `claimedBadges_${id}`;
-        const claimedStr = localStorage.getItem(badgeKey);
-        if (claimedStr) {
-          let claimed = JSON.parse(claimedStr);
-          const toRemove = ['early_bird', 'night_owl', 'perfectionist', 'weekend_warrior', 'explorer', 'resilient'];
-          const filtered = claimed.filter((bId: string) => !toRemove.includes(bId));
-          if (filtered.length !== claimed.length) {
-            localStorage.setItem(badgeKey, JSON.stringify(filtered));
-          }
-        }
-      }
-      let cLevel = 1;
-      while (p.xp >= cLevel * 50) cLevel++;
-      p.level = cLevel;
+      const p = JSON.parse(profileStr);
+      applyOwnerOverrides(p, id);
+      p.level = calculateLevel(p.xp);
       localStorage.setItem(`mock_profile_${id}`, JSON.stringify(p));
-      p.level = cLevel;
       setProfile(p);
       setProfilePic(localStorage.getItem(`profile_pic_${id}`));
     }
@@ -239,10 +229,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     let newProfile = { ...profile, ...updates };
     if (newProfile.xp !== undefined) {
-      let calcLevel = 1;
-      while (newProfile.xp >= calcLevel * 50) {
-        calcLevel++;
-      }
+      const calcLevel = calculateLevel(newProfile.xp);
       newProfile.level = calcLevel;
       updates.level = calcLevel;
     }
@@ -265,6 +252,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
+    // One-time admin action: give Aarush 600 gems (owner request)
     if (!IS_MOCK && !localStorage.getItem('admin_aarush_add_600')) {
       supabase.from('profiles').select('*').ilike('display_name', '%Aarush%').then(({ data }) => {
         if (data && data.length > 0) {
@@ -287,27 +275,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const mockUser = { id, email: activeMockUser, app_metadata: {}, user_metadata: {}, aud: 'authenticated', created_at: new Date().toISOString() } as User;
         setUser(mockUser);
         
-        let profileStr = localStorage.getItem(`mock_profile_${id}`);
+        const profileStr = localStorage.getItem(`mock_profile_${id}`);
         if (profileStr) {
-          let p = JSON.parse(profileStr);
-          if (p.display_name?.toLowerCase().includes('havish naveen')) {
-            if (p.xp < 2562) p.xp = 2562;
-            const badgeKey = `claimedBadges_${id}`;
-            const claimedStr = localStorage.getItem(badgeKey);
-            if (claimedStr) {
-              let claimed = JSON.parse(claimedStr);
-              const toRemove = ['early_bird', 'night_owl', 'perfectionist', 'weekend_warrior', 'explorer', 'resilient'];
-              const filtered = claimed.filter((bId: string) => !toRemove.includes(bId));
-              if (filtered.length !== claimed.length) {
-                localStorage.setItem(badgeKey, JSON.stringify(filtered));
-              }
-            }
-          }
-          let cLevel = 1;
-          while (p.xp >= cLevel * 50) cLevel++;
-          p.level = cLevel;
+          const p = JSON.parse(profileStr);
+          applyOwnerOverrides(p, id);
+          p.level = calculateLevel(p.xp);
           localStorage.setItem(`mock_profile_${id}`, JSON.stringify(p));
-          p.level = cLevel;
           setProfile(p);
           setProfilePic(localStorage.getItem(`profile_pic_${id}`));
         }

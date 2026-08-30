@@ -25,6 +25,8 @@ export default {
     },
     extend: {
       colors: {
+        brandOrange: "#f97316",
+        brandPurple: "#f97316",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

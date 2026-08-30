@@ -1,0 +1,30 @@
+import type { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  appId: 'app.eartrain.mobile',
+  appName: 'EarTrain',
+  webDir: 'dist',
+
+  ios: {
+    contentInset: 'never',
+    backgroundColor: '#050608',
+  },
+
+  plugins: {
+    SplashScreen: {
+      launchShowDuration: 800,
+      backgroundColor: '#050608',
+      showSpinner: false,
+    },
+  },
+};
+
+export default config;import type { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  appId: 'app.eartrain.mobile',
+  appName: 'EarTrain',
+  webDir: 'dist'
+};
+
+export default config;

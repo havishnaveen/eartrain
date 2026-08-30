@@ -11,12 +11,9 @@ import { getCroppedImg } from "@/lib/cropImage";
 import { PROFILE_TITLES } from "@/lib/titles";
 
 export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, tab: 'account' | 'preferences' | 'help' }) {
-  const { user, profile, updateProfile, syncUserSettings } = useAuth();
-  let effectiveTitleId = profile?.active_title;
-  if (user && profile && profile.id === user.id) {
-    effectiveTitleId = localStorage.getItem(`eartrain_active_title_${profile.id}`) || profile.active_title;
-  }
-  const activeTitleObj = effectiveTitleId ? PROFILE_TITLES.find(t => t.id === effectiveTitleId) : null;
+  const { user, profile, updateProfile } = useAuth();
+  
+  const activeTitleObj = profile?.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,11 +33,6 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
     
   
   const [isSaving, setIsSaving] = useState(false);
-  const [prefStage, setPrefStage] = useState(parseInt(localStorage.getItem('eartrain_preferred_stage') || "1"));
-
-  useEffect(() => {
-    setPrefStage(parseInt(localStorage.getItem('eartrain_preferred_stage') || "1"));
-  }, [profile?.id]);
 
   const [localTheme, setLocalTheme] = useState(localStorage.theme || 'light');
 
@@ -225,7 +217,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                 </p>
                 <button 
                   onClick={async () => {
-                    syncUserSettings({ tour_done_v13: null });
+                    localStorage.removeItem('tour_done_v13');
                     if (user && !user.id.startsWith('mock')) {
                       await supabase.auth.updateUser({ data: { has_seen_tour: false } });
                     }
@@ -341,7 +333,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                 <button 
                   onClick={() => {
                     document.documentElement.classList.remove('dark');
-                    syncUserSettings({ theme: 'light' });
+                    localStorage.setItem('theme', 'light');
                     window.dispatchEvent(new Event('theme_changed'));
                     setLocalTheme('light');
                   }}
@@ -352,7 +344,7 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
                 <button 
                   onClick={() => {
                     document.documentElement.classList.add('dark');
-                    syncUserSettings({ theme: 'dark' });
+                    localStorage.setItem('theme', 'dark');
                     window.dispatchEvent(new Event('theme_changed'));
                     setLocalTheme('dark');
                   }}
@@ -364,24 +356,27 @@ export function AccountSettingsModal({ onClose, tab }: { onClose: () => void, ta
             </div>
 
             <div className="space-y-4">
-              <label className="text-lg font-bold text-foreground">Active Stage</label>
-              <p className="text-sm text-muted-foreground mb-4">Select which stage you want to practice. This sets your default dashboard.</p>
-              <div className="grid grid-cols-2 gap-4">
-                {[1, 2, 3, 4].map(s => (
-                  <button 
-                    key={s}
-                    onClick={() => {
-                      setPrefStage(s);
-                      syncUserSettings({ eartrain_preferred_stage: s.toString() });
-                      window.dispatchEvent(new CustomEvent('stage_changed', { detail: s }));
-                      toast.success(`Stage ${s} set as active!`);
-                    }}
-                    className={`p-4 rounded-xl border-2 transition-all font-bold text-lg ${prefStage === s ? 'border-orange-500 bg-orange-500/10 text-orange-700 dark:text-orange-400' : 'border-border bg-card hover:bg-black/5 dark:hover:bg-white/5 text-muted-foreground'}`}
-                  >
-                    Stage {s}
-                  </button>
-                ))}
-              </div>
+              <label className="text-lg font-bold text-foreground text-red-500">Danger Zone</label>
+              <p className="text-sm text-muted-foreground mb-4">Reset all of your exercise progress across the entire app. This cannot be undone.</p>
+              <button 
+                onClick={() => {
+                  if (confirm("Are you sure you want to reset all your progress?")) {
+                    const keysToRemove = [];
+                    for (let i = 0; i < localStorage.length; i++) {
+                      const key = localStorage.key(i);
+                      if (key && key.startsWith('eartrain_completed_')) {
+                        keysToRemove.push(key);
+                      }
+                    }
+                    keysToRemove.forEach(k => localStorage.removeItem(k));
+                    toast.success("Progress reset successfully!");
+                    window.location.reload();
+                  }
+                }}
+                className="w-full p-4 rounded-xl border-2 border-red-500/30 bg-red-500/10 text-red-600 font-bold text-lg hover:bg-red-500/20 transition-all"
+              >
+                Reset All Progress
+              </button>
             </div>
 
             <div className="pt-6 border-t border-border">

@@ -1,15 +1,13 @@
 import { getEffectiveStreak } from '@/lib/streak';
-import { X, Flame, Shield, Gem, Star, EyeOff, Trophy } from "lucide-react";
+import { X, Flame, Shield, Gem, Star, EyeOff, Trophy, Sparkles } from "lucide-react";
 import { Profile } from "@/lib/supabase";
 import { useEffect, useState } from "react";
 import { getTopBadges } from "@/lib/badges";
 import { BadgesModal } from "./BadgesModal";
 import { getRankForXP, getRankTierOverlay } from "@/lib/ranks";
 import { PROFILE_TITLES } from "@/lib/titles";
-import { useAuth } from "@/lib/useAuth";
 
 export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profile: Profile, onClose: () => void, isCurrentUser?: boolean }) {
-  const { user } = useAuth();
   const isPublic = profile.is_public !== false; // Defaults to true if undefined
   const [isBadgesViewOpen, setIsBadgesViewOpen] = useState(false);
 
@@ -33,12 +31,7 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
   const rankData = getRankForXP(profile.xp);
   const overlay = getRankTierOverlay(rankData.id);
   
-  let effectiveTitleId = profile.active_title;
-  if (user && profile.id === user.id) {
-    effectiveTitleId = localStorage.getItem(`eartrain_active_title_${profile.id}`) || profile.active_title;
-  }
-  
-  const activeTitleObj = effectiveTitleId ? PROFILE_TITLES.find(t => t.id === effectiveTitleId) : null;
+  const activeTitleObj = profile.active_title ? PROFILE_TITLES.find(t => t.id === profile.active_title) : null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in" onClick={onClose}>
@@ -98,6 +91,12 @@ export function PublicProfileModal({ profile, onClose, isCurrentUser }: { profil
             </div>
           )}
           
+          {profile.display_name?.toLowerCase().includes('havish') && !activeTitleObj && (
+            <div className="relative z-10 mt-2 px-3 py-1 rounded-full bg-orange-500 text-white font-bold tracking-widest uppercase text-xs shadow-[0_0_15px_rgba(249,115,22,0.6)] border border-orange-400/50 flex items-center gap-2">
+              <Sparkles className="w-4 h-4" />
+              PRODUCER
+            </div>
+          )}
           <p className="text-orange-900/60 dark:text-white/50 font-semibold mt-1 relative z-10">Level {profile.level}</p>
         </div>
         

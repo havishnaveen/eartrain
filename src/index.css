@@ -106,12 +106,7 @@
 }
 
 
-.quiz-incorrect-state .eartrain-ui-btn:not(.quiz-continue-btn) {
-    opacity: 0 !important;
-    pointer-events: none !important;
-}
-
-/* Quiz Incorrect State: Hide answer options */
+/* Quiz Incorrect State: Hide answer options when wrong */
 .quiz-incorrect-state button[variant="outline"],
 .quiz-incorrect-state button.variant-outline,
 .quiz-incorrect-state .grid > button,
